@@ -1,3 +1,4 @@
+import { Cta } from '@/components/shell/Cta'
 import { Dune } from '@/components/shell/Dune'
 import { Eyebrow } from '@/components/shell/Eyebrow'
 import { HourTimeline } from '@/components/webinaire/HourTimeline'
@@ -5,6 +6,7 @@ import { MailText } from '@/components/webinaire/MailText'
 import { PlanDrawing } from '@/components/webinaire/PlanDrawing'
 import { StatFigure } from '@/components/webinaire/StatFigure'
 import WebinaireForm from '@/components/webinaire/WebinaireForm'
+import { WhenUpcoming } from '@/content/session-bar'
 import {
   CONSTAT,
   HERO,
@@ -14,8 +16,10 @@ import {
   PREUVE,
   PROGRAMME,
   SESSION,
+  SESSION_PASSEE,
 } from '@/content/webinaire'
 import { pageMetadata } from '@/lib/seo'
+import { site } from '@/lib/site'
 import '@/components/shell/cta.css'
 import '@/components/webinaire/webinaire.css'
 
@@ -29,8 +33,21 @@ export const metadata = pageMetadata({
  * `/webinaire`: registration to the « Bureaux d'études » session of 03/12 (US-86). Every readable
  * line is in the static HTML (SSR content rule) and comes from `src/content/webinaire.ts`; the
  * motion only stages it (the plan sheet draws itself, the branch figures count up, the hour fills
- * with sand). One action on the page: the form at `#inscription`.
+ * with sand). One action on the page: the form at `#inscription`. From the session start
+ * (`WhenUpcoming`), the hero button and the form give way to `SESSION_PASSEE`.
  */
+function Byline() {
+  return (
+    <p className="wbn-by">
+      {/* biome-ignore lint/performance/noImgElement: static export, no image optimizer */}
+      <img src="/brand/badge.svg" alt="" width={28} height={28} />
+      <span>
+        {HERO.byline} <strong>{INTERVENANT.name}</strong>, Sablia
+      </span>
+    </p>
+  )
+}
+
 export default function WebinairePage() {
   return (
     <main id="contenu" className="v2-webinaire">
@@ -40,18 +57,31 @@ export default function WebinairePage() {
             <Eyebrow>{HERO.eyebrow}</Eyebrow>
             <h1>{SESSION.title}</h1>
             <p className="wbn-lede">{HERO.lede}</p>
-            <div className="wbn-hero-actions">
-              <a href="#inscription" className="v2-cta is-dark is-lg">
-                {HERO.cta}
-              </a>
-              <p className="wbn-by">
-                {/* biome-ignore lint/performance/noImgElement: static export, no image optimizer */}
-                <img src="/brand/badge.svg" alt="" width={28} height={28} />
-                <span>
-                  {HERO.byline} <strong>{INTERVENANT.name}</strong>, Sablia
-                </span>
-              </p>
-            </div>
+            <WhenUpcoming
+              upcoming={
+                <div className="wbn-hero-actions">
+                  <a href="#inscription" className="v2-cta is-dark is-lg">
+                    {HERO.cta}
+                  </a>
+                  <Byline />
+                </div>
+              }
+              past={
+                <div className="wbn-past" data-zone="hero">
+                  <h2>{SESSION_PASSEE.title}</h2>
+                  <p>{SESSION_PASSEE.line}</p>
+                  <div className="wbn-hero-actions">
+                    <Cta size="lg" href={SESSION_PASSEE.newsletter.href}>
+                      {SESSION_PASSEE.newsletter.label}
+                    </Cta>
+                    <Cta size="lg" variant="light" url={site.formationBookingUrl}>
+                      {SESSION_PASSEE.booking.label}
+                    </Cta>
+                  </div>
+                  <Byline />
+                </div>
+              }
+            />
           </div>
           <div className="wbn-ticket">
             <PlanDrawing />
@@ -123,31 +153,36 @@ export default function WebinairePage() {
         </div>
       </section>
 
-      <section id="inscription" className="wbn-band wbn-signup">
-        <Dune back="#C68A8E" front="#161B29" />
-        <div className="wrap wbn-signup-grid">
-          <div className="wbn-signup-copy">
-            <Eyebrow onDark>{INSCRIPTION.eyebrow}</Eyebrow>
-            <h2>{INSCRIPTION.title}</h2>
-            <p className="wbn-signup-when">
-              {SESSION.date}, {SESSION.hours}
-            </p>
-            <ol className="wbn-next">
-              {INSCRIPTION.next.map((line, index) => (
-                <li key={line}>
-                  <span className="wbn-next-num">{String(index + 1).padStart(2, '0')}</span>
-                  <span>
-                    <MailText text={line} />
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="wbn-card wbn-form-card">
-            <WebinaireForm />
-          </div>
-        </div>
-      </section>
+      <WhenUpcoming
+        upcoming={
+          <section id="inscription" className="wbn-band wbn-signup">
+            <Dune back="#C68A8E" front="#161B29" />
+            <div className="wrap wbn-signup-grid">
+              <div className="wbn-signup-copy">
+                <Eyebrow onDark>{INSCRIPTION.eyebrow}</Eyebrow>
+                <h2>{INSCRIPTION.title}</h2>
+                <p className="wbn-signup-when">
+                  {SESSION.date}, {SESSION.hours}
+                </p>
+                <ol className="wbn-next">
+                  {INSCRIPTION.next.map((line, index) => (
+                    <li key={line}>
+                      <span className="wbn-next-num">{String(index + 1).padStart(2, '0')}</span>
+                      <span>
+                        <MailText text={line} />
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="wbn-card wbn-form-card">
+                <WebinaireForm />
+              </div>
+            </div>
+          </section>
+        }
+        past={null}
+      />
     </main>
   )
 }

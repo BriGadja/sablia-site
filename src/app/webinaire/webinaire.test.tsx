@@ -15,7 +15,9 @@ import {
   PREUVE,
   PROGRAMME,
   SESSION,
+  SESSION_PASSEE,
 } from '@/content/webinaire'
+import { site } from '@/lib/site'
 import ApresPage, { metadata as apresMeta } from './apres-reservation/page'
 import MerciPage, { metadata as merciMeta } from './merci/page'
 import WebinairePage, { metadata } from './page'
@@ -26,6 +28,15 @@ import WebinairePage, { metadata } from './page'
  * `api/webinaire.ts` and reads its answers: 200 and 204 = registered, 429 = busy, 400 = the field.
  */
 vi.mock('@/lib/analytics', () => ({ track: vi.fn() }))
+
+/**
+ * The page reads the session clock (`WhenUpcoming`): every block below renders the day BEFORE the
+ * session, whatever the real date; the « session passée » block pins its own instant.
+ */
+const BEFORE_SESSION = new Date('2026-12-02T10:00:00+01:00')
+const AT_SESSION_START = new Date('2026-12-03T12:00:00+01:00')
+vi.useFakeTimers({ toFake: ['Date'] })
+vi.setSystemTime(BEFORE_SESSION)
 
 /** The text a reader sees: inline tags vanish, block tags separate words. */
 const text = (html: string) =>
@@ -472,5 +483,34 @@ describe('« prochain webinaire » banner, shipped OFF', () => {
     )
     expect(text(html)).toContain(NEXT_WEBINAR_BANNER.text)
     expect(html).toContain('href="/webinaire"')
+  })
+})
+
+describe('/webinaire from the session start (Brice 02/12: no second session yet)', () => {
+  afterEach(() => vi.setSystemTime(BEFORE_SESSION))
+
+  it('before the start: the hero button and the form, no « session passée » block', () => {
+    const t = text(renderToString(<WebinairePage />))
+    expect(t).toContain("Je m'inscris")
+    expect(t).not.toContain(SESSION_PASSEE.title)
+  })
+
+  it('from the start: the block replaces the hero button and the whole #inscription section', () => {
+    vi.setSystemTime(AT_SESSION_START)
+    const html = renderToString(<WebinairePage />)
+    const t = text(html)
+    expect(t).toContain('La session du 3 décembre a eu lieu')
+    expect(t).toContain(
+      'La prochaine date sera annoncée dans la newsletter. Vous voulez parler de votre équipe sans attendre ? Réservons 30 minutes.',
+    )
+    expect(t).toContain('Recevoir la newsletter')
+    expect(t).toContain('Réserver 30 min')
+    expect(html).toContain('href="/newsletter?via=webinaire-passe"')
+    expect(html).not.toContain('id="inscription"')
+    expect(html).not.toContain('href="#inscription"')
+    expect(html).not.toMatch(/<form[\s>]/)
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
+    expect(site.formationBookingUrl).toContain('echange-30-minutes')
+    expect(t).not.toMatch(FORBIDDEN)
   })
 })

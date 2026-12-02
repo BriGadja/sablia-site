@@ -1,6 +1,18 @@
 import { createHash, createHmac } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import handler, { decide, ipHashFor, leadRow, registrationRow } from './webinaire'
+import { SESSION_START } from '../src/content/session-clock'
+import handler, {
+  decide,
+  ipHashFor,
+  leadRow,
+  registrationRow,
+  SESSION_STARTS_AT,
+} from './webinaire'
+
+/** Every case runs the day before the session; the closed-registration case pins its own instant. */
+const BEFORE_SESSION = new Date('2026-12-02T10:00:00+01:00')
+vi.useFakeTimers({ toFake: ['Date'] })
+vi.setSystemTime(BEFORE_SESSION)
 
 /**
  * US-86. The checkbox is the business rule (consent + lead intention); the rest pins the abuse
@@ -623,5 +635,30 @@ describe('case newsletter (D6: « Recevoir aussi la lettre du mardi », plan sab
     expect(writes(calls, 'site_webinar_registrations', 'PATCH')[0]?.body).toEqual({
       lead_id: 'lead-old',
     })
+  })
+})
+
+describe('registration closes at the session start', () => {
+  afterEach(() => vi.setSystemTime(BEFORE_SESSION))
+
+  it('the API start instant is the site clock (one date, two files)', () => {
+    expect(Date.parse(SESSION_STARTS_AT)).toBe(Date.parse(SESSION_START))
+  })
+
+  it('410 session_passee with NO I/O from the start second on', async () => {
+    env()
+    const calls = world()
+    vi.setSystemTime(new Date(SESSION_STARTS_AT))
+    const response = await handler.fetch(post(payload()))
+    expect(response.status).toBe(410)
+    expect((await response.json()).code).toBe('session_passee')
+    expect(calls).toHaveLength(0)
+  })
+
+  it('one second before the start, a registration still goes through', async () => {
+    env()
+    world()
+    vi.setSystemTime(new Date(Date.parse(SESSION_STARTS_AT) - 1000))
+    expect((await handler.fetch(post(payload()))).status).toBe(200)
   })
 })

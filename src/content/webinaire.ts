@@ -137,6 +137,17 @@ export const INTERVENANT = {
   photoAlt: 'Brice Gachadoat anime une formation IA devant un public',
 } as const
 
+/**
+ * What `/webinaire` says from the session start on (Brice, 02/12: no second session decided yet). It
+ * replaces the hero button and the whole `#inscription` section; the newsletter carries the next date.
+ */
+export const SESSION_PASSEE = {
+  title: 'La session du 3 décembre a eu lieu',
+  line: 'La prochaine date sera annoncée dans la newsletter. Vous voulez parler de votre équipe sans attendre ? Réservons 30 minutes.',
+  newsletter: { label: 'Recevoir la newsletter', href: '/newsletter?via=webinaire-passe' },
+  booking: { label: 'Réserver 30 min' },
+} as const
+
 export const INSCRIPTION = {
   eyebrow: 'Gratuit',
   title: "S'inscrire à la session du 3 décembre",
