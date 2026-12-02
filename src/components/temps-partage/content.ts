@@ -62,7 +62,7 @@ export interface InlineLink {
 
 export const META = {
   title: 'Responsable IA externalisé pour PME, à Rouen · Sablia',
-  description: `Responsable IA externalisé à Rouen : je construis vos outils d'IA, je forme votre équipe, j'entretiens ce qui tourne. ${MONTHLY}.`,
+  description: `Responsable IA externalisé à Rouen\u00a0: je construis vos outils d'IA, je forme votre équipe, j'entretiens ce qui tourne. ${MONTHLY}.`,
 } as const
 
 const FACTS: readonly Fact[] = [
@@ -102,7 +102,7 @@ export const ROLE = {
     {
       key: 'dsi',
       term: 'DSI externalisé',
-      text: "Comme un DSI externalisé le fait pour l'informatique, je tiens le rôle dans la durée : deux jours de travail par mois, pour une entreprise qui n'a personne en interne pour s'en occuper.",
+      text: "Comme un DSI externalisé le fait pour l'informatique, je tiens le rôle dans la durée\u00a0: deux jours de travail par mois, pour une entreprise qui n'a personne en interne pour s'en occuper.",
     },
   ],
   pillars:
@@ -118,11 +118,11 @@ export const PREMIER_MOIS: Section & { readonly crm: InlineLink } = {
   items: [
     {
       key: 'diagnostic',
-      text: "Un diagnostic chiffré de votre parcours client : combien de personnes vous découvrent, combien vous contactent, combien signent, combien reviennent. On repère l'étape qui coince le plus.",
+      text: "Un diagnostic chiffré de votre parcours client\u00a0: combien de personnes vous découvrent, combien vous contactent, combien signent, combien reviennent. On repère l'étape qui coince le plus.",
     },
     {
       key: 'premier-outil',
-      text: "Un premier outil construit sur cette étape, et utilisé par votre équipe avant la fin du mois. Par exemple : répondre aux demandes entrantes dans l'heure, ranger le compte rendu de chaque appel dans votre CRM, préparer les relances.",
+      text: "Un premier outil construit sur cette étape, et utilisé par votre équipe avant la fin du mois. Par exemple\u00a0: répondre aux demandes entrantes dans l'heure, ranger le compte rendu de chaque appel dans votre CRM, préparer les relances.",
     },
   ],
   /** One line under the two items: the call-report tool of the example also sells on its own page. */
@@ -160,11 +160,11 @@ export const CHAQUE_MOIS: Section = {
     { key: 'deux-jours', text: "Deux jours de travail sur l'étape suivante." },
     {
       key: 'seance',
-      text: "Une séance avec votre équipe : ce qui marche chez l'un devient l'outil de tous.",
+      text: "Une séance avec votre équipe\u00a0: ce qui marche chez l'un devient l'outil de tous.",
     },
     {
       key: 'suivi',
-      text: 'Le suivi de ce qui tourne : je vérifie, je corrige, je mets à jour quand les outils changent.',
+      text: 'Le suivi de ce qui tourne\u00a0: je vérifie, je corrige, je mets à jour quand les outils changent.',
     },
     { key: 'questions', text: 'Vos questions par mail, avec une réponse sous 48 heures ouvrées.' },
   ],
@@ -184,7 +184,7 @@ export const GARDEZ: Section = {
     },
     {
       key: 'rien-a-apprendre',
-      text: "Rien de technique à apprendre : je construis, votre équipe s'en sert.",
+      text: "Rien de technique à apprendre\u00a0: je construis, votre équipe s'en sert.",
     },
   ],
 }
@@ -198,7 +198,7 @@ export const CONDITIONS: Section & { readonly price: typeof PRICE } = {
     { key: 'mensuel', text: `${MONTHLY}.` },
     {
       key: 'ouverture',
-      text: `Prix d'ouverture : ${OPENING} pour les cinq premières entreprises, en échange d'un bilan avec moi à la fin du troisième mois.`,
+      text: `Prix d'ouverture\u00a0: ${OPENING} pour les cinq premières entreprises, en échange d'un bilan avec moi à la fin du troisième mois.`,
     },
     { key: 'engagement', text: 'Engagement de trois mois, puis résiliable chaque mois.' },
     {
@@ -239,27 +239,27 @@ export const QUESTIONS: Section<Question> = {
   title: "Ce qu'on me demande avant.",
   items: [
     {
-      q: 'Quelle différence avec un consultant IA ?',
+      q: 'Quelle différence avec un consultant IA\u00a0?',
       a: "Le diagnostic du premier mois repère l'étape qui coince, puis je construis l'outil sur cette étape, dans vos propres comptes, et votre équipe s'en sert avant la fin du mois. Ensuite, je l'entretiens et je passe chaque mois à l'étape suivante.",
     },
     {
-      q: 'Combien de temps ça prend à mon équipe ?',
+      q: 'Combien de temps ça prend à mon équipe\u00a0?',
       a: "C'est moi qui construis. De votre côté, une heure de séance par mois avec l'équipe, et vos questions par mail quand vous en avez, avec une réponse sous 48 heures ouvrées.",
     },
     {
-      q: "Deux jours par mois, c'est assez ?",
+      q: "Deux jours par mois, c'est assez\u00a0?",
       a: "Chaque mois, vous avez un outil de plus en service, une équipe qui s'en sert et le suivi de ce qui tourne. Pour une entreprise de votre taille, deux jours suffisent pour ça.",
     },
     {
-      q: 'Et si le premier mois ne me convient pas ?',
-      a: "Vous arrêtez là, et vous ne payez pas les deux mois suivants. On mesure avant et après : vous voyez ce qui a changé, chiffres à l'appui.",
+      q: 'Et si le premier mois ne me convient pas\u00a0?',
+      a: "Vous arrêtez là, et vous ne payez pas les deux mois suivants. On mesure avant et après\u00a0: vous voyez ce qui a changé, chiffres à l'appui.",
     },
     {
-      q: 'À qui appartiennent les outils et les données ?',
-      a: 'À vous. Tout est installé dans vos propres comptes : vous restez propriétaire des outils, et vos données restent chez vous.',
+      q: 'À qui appartiennent les outils et les données\u00a0?',
+      a: 'À vous. Tout est installé dans vos propres comptes\u00a0: vous restez propriétaire des outils, et vos données restent chez vous.',
     },
     {
-      q: 'Combien ça coûte ?',
+      q: 'Combien ça coûte\u00a0?',
       a: `${MONTHLY}, avec un engagement de trois mois, puis résiliable chaque mois. Pour les cinq premières entreprises, le prix d'ouverture est de ${OPENING}, en échange d'un bilan avec moi à la fin du troisième mois.`,
     },
   ],

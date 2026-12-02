@@ -39,7 +39,7 @@ const payload = (over: Partial<Record<string, unknown>> = {}) => ({
 
 const accepted = (over: Partial<Record<string, unknown>> = {}) => {
   const decision = decide(payload(over))
-  if (decision.kind !== 'accept') throw new Error(`payload rejeté : ${decision.kind}`)
+  if (decision.kind !== 'accept') throw new Error(`payload rejeté\u00a0: ${decision.kind}`)
   return decision.value
 }
 
@@ -201,7 +201,7 @@ describe('leadRow', () => {
     const row = leadRow(accepted({ contact: true, telephone: '06 12 34 56 78' }), RESSOURCE)
     expect(row.phone).toBe('+33612345678')
     expect(row.next_action).toBe(
-      'Rappeler au 06 12 34 56 78 : a demandé à être contacté depuis /ressources/demo-of1',
+      'Rappeler au 06 12 34 56 78\u00a0: a demandé à être contacté depuis /ressources/demo-of1',
     )
   })
 
@@ -209,7 +209,7 @@ describe('leadRow', () => {
     const row = leadRow(accepted({ contact: true }), RESSOURCE)
     expect(row.phone).toBeNull()
     expect(row.next_action).toBe(
-      'Écrire (aucun numéro laissé) : a demandé à être contacté depuis /ressources/demo-of1',
+      'Écrire (aucun numéro laissé)\u00a0: a demandé à être contacté depuis /ressources/demo-of1',
     )
   })
 
@@ -219,7 +219,7 @@ describe('leadRow', () => {
 
   it('carries the resource title into project_details', () => {
     expect(leadRow(accepted(), RESSOURCE).project_details).toBe(
-      "Ressource : Le template n8n du compte rendu d'appel",
+      "Ressource\u00a0: Le template n8n du compte rendu d'appel",
     )
   })
 })
@@ -310,7 +310,7 @@ describe('mailPayload', () => {
   it('box ticked + phone: tells the visitor they will be called, on which number', () => {
     const mail = mailPayload(accepted({ contact: true, telephone: '0612345678' }), RESSOURCE)
     const line =
-      'Vous avez demandé à être contacté : on vous appelle au 06 12 34 56 78 sous 24 h ouvrées.'
+      'Vous avez demandé à être contacté\u00a0: on vous appelle au 06 12 34 56 78 sous 24 h ouvrées.'
     expect(mail.text).toContain(line)
     expect(mail.html).toContain(line)
   })
@@ -318,7 +318,7 @@ describe('mailPayload', () => {
   it('box ticked, no phone: tells the visitor the answer comes by mail', () => {
     const mail = mailPayload(accepted({ contact: true }), RESSOURCE)
     expect(mail.text).toContain(
-      'Vous avez demandé à être contacté : on vous répond par mail sous 24 h ouvrées.',
+      'Vous avez demandé à être contacté\u00a0: on vous répond par mail sous 24 h ouvrées.',
     )
   })
 
@@ -340,12 +340,12 @@ describe('internalMailPayload', () => {
       RESSOURCE,
       'lead-1',
     )
-    expect(mail.text).toContain('Téléphone : 06 12 34 56 78')
+    expect(mail.text).toContain('Téléphone\u00a0: 06 12 34 56 78')
   })
 
   it('says to answer by mail when there is none', () => {
     const mail = internalMailPayload(accepted({ contact: true }), RESSOURCE, 'lead-1')
-    expect(mail.text).toContain('Téléphone : aucun, répondre par mail')
+    expect(mail.text).toContain('Téléphone\u00a0: aucun, répondre par mail')
   })
 })
 
@@ -796,7 +796,7 @@ describe('the newsletter box (US-82, US-84)', () => {
     expect(response.status).toBe(200)
     expect(calls.filter((c) => c.method === 'PATCH')).toHaveLength(0)
     const mail = visitorMail(calls)
-    expect(mail.text).toContain('Recevoir la lettre du mardi : https://sablia.io/newsletter')
+    expect(mail.text).toContain('Recevoir la lettre du mardi\u00a0: https://sablia.io/newsletter')
     expect(mail.html).toContain('<a href="https://sablia.io/newsletter">')
     expect(mail.text).not.toContain('Vous recevrez la lettre du mardi')
   })
@@ -827,7 +827,7 @@ describe('the newsletter box (US-82, US-84)', () => {
     const calls = stub({ person: [person('lead-new')] })
     await send({ newsletter: true })
     const mail = visitorMail(calls)
-    const line = 'Vous recevrez la lettre du mardi : la vidéo de la semaine poussée plus loin.'
+    const line = 'Vous recevrez la lettre du mardi\u00a0: la vidéo de la semaine poussée plus loin.'
     expect(mail.text).toContain(line)
     expect(mail.html).toContain(line)
     expect(mail.text).not.toContain('https://sablia.io/newsletter')
@@ -837,7 +837,7 @@ describe('the newsletter box (US-82, US-84)', () => {
     const calls = stub({ person: [] })
     await send({ newsletter: false })
     const mail = visitorMail(calls)
-    expect(mail.text).toContain('Recevoir la lettre du mardi : https://sablia.io/newsletter')
+    expect(mail.text).toContain('Recevoir la lettre du mardi\u00a0: https://sablia.io/newsletter')
     expect(mail.html).toContain('Recevoir la lettre du mardi')
     expect(mail.html).toContain('<a href="https://sablia.io/newsletter">')
     expect(mail.text).not.toContain('Vous recevrez la lettre du mardi')
@@ -850,7 +850,7 @@ describe('the newsletter box (US-82, US-84)', () => {
     expect(response.status).toBe(200)
     expect(calls.filter((c) => c.method === 'PATCH')).toHaveLength(0)
     expect(visitorMail(calls).text).toContain(
-      'Recevoir la lettre du mardi : https://sablia.io/newsletter',
+      'Recevoir la lettre du mardi\u00a0: https://sablia.io/newsletter',
     )
   })
 })

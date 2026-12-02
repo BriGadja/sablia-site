@@ -33,35 +33,35 @@ describe('content', () => {
   // questions whose answers hold for the training alone name the training (`/formations` keeps its own).
   it('holds the nine questions in the 01b order, the two training-only ones naming the training', () => {
     expect(FAQS.map((f) => f.q)).toEqual([
-      'Combien ça coûte ?',
+      'Combien ça coûte\u00a0?',
       'Mon équipe utilise déjà Copilot ou ChatGPT.',
-      'Où se passe la formation ?',
-      'Combien de personnes par formation ?',
-      'Que faut-il préparer pour la formation ?',
+      'Où se passe la formation\u00a0?',
+      'Combien de personnes par formation\u00a0?',
+      'Que faut-il préparer pour la formation\u00a0?',
       'Nos dossiers sont confidentiels.',
-      'Et après les trois jours ?',
-      'Qui anime ?',
+      'Et après les trois jours\u00a0?',
+      'Qui anime\u00a0?',
       "Mon équipe n'a jamais utilisé l'IA.",
     ])
   })
 
-  it('« Combien ça coûte ? » sends the price to the quote after the 30-minute call, with no amount', () => {
-    const { a } = byQ('Combien ça coûte ?')
+  it('« Combien ça coûte\u00a0? » sends the price to the quote after the 30-minute call, with no amount', () => {
+    const { a } = byQ('Combien ça coûte\u00a0?')
     expect(a).toContain('dépend de votre équipe et du format')
     expect(a).toContain("dans le devis, après l'échange de 30 minutes")
     expect(a).not.toMatch(PRICE)
   })
 
   // US-104 (copy deck B2 `home.faq.prix.a`): the monthly offer's price is public, on its own page.
-  it('« Combien ça coûte ? » says the monthly offer shows its price on its page, still with no amount', () => {
-    expect(byQ('Combien ça coûte ?').a).toBe(
+  it('« Combien ça coûte\u00a0? » says the monthly offer shows its price on its page, still with no amount', () => {
+    expect(byQ('Combien ça coûte\u00a0?').a).toBe(
       "Pour le responsable IA externalisé, le prix est affiché sur sa page. Pour une formation ou une conférence, le prix dépend de votre équipe et du format retenu. Il arrive dans le devis, après l'échange de 30 minutes. Le webinaire et l'échange sont gratuits.",
     )
   })
 
   // US-104, adversarial review K6 (tel-6): « sa page » is a link, on the answer's own words.
-  it('« Combien ça coûte ? » links the words « responsable IA externalisé » to the offer page', () => {
-    const f = byQ('Combien ça coûte ?')
+  it('« Combien ça coûte\u00a0? » links the words « responsable IA externalisé » to the offer page', () => {
+    const f = byQ('Combien ça coûte\u00a0?')
     expect(f.link).toEqual({
       text: 'responsable IA externalisé',
       href: '/responsable-ia-externalise',
@@ -72,8 +72,8 @@ describe('content', () => {
 
   // US-104 (copy deck B2 `home.faq.apres.a`): after the three days, the monthly offer, never the
   // retired « référent IA » nor its hours.
-  it('« Et après les trois jours ? » points to the monthly offer, without the référent', () => {
-    const { a } = byQ('Et après les trois jours ?')
+  it('« Et après les trois jours\u00a0? » points to the monthly offer, without the référent', () => {
+    const { a } = byQ('Et après les trois jours\u00a0?')
     expect(a).toBe(
       "Trente jours de questions par mail sont inclus, avec une réponse sous 48 h. Ensuite, si vous voulez que quelqu'un construise et entretienne vos outils chaque mois, c'est le rôle du responsable IA externalisé.",
     )
@@ -114,7 +114,7 @@ describe('content', () => {
       text: 'Vous me parlez de vos dossiers et de ce que vous avez déjà essayé, je vous dis par où commencer.',
       link: {
         href: '/webinaire',
-        label: 'Pas encore prêt ? Le webinaire gratuit du jeudi 3 décembre.',
+        label: 'Pas encore prêt\u00a0? Le webinaire gratuit du jeudi 3 décembre.',
       },
       bookingUrl: site.formationBookingUrl,
     })

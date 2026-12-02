@@ -9,7 +9,7 @@ import './hero.css'
 
 /** « Sur demande, prix sur devis » carries the weight; the rest of the sentence follows plainly. */
 function Demande() {
-  const cut = HERO.demande.indexOf(' : ')
+  const cut = HERO.demande.indexOf('\u00a0: ')
   if (cut < 0) return <p className="ch-demande">{typo(HERO.demande)}</p>
   return (
     <p className="ch-demande">

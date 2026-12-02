@@ -151,7 +151,7 @@ export const TILES = [
 export const BULLETINS = [
   "Concurrent A lance une offre d'entrée de gamme.",
   "Un appel d'offres dans votre région, clôture le 30.",
-  'Facture électronique : ce qui change pour vous.',
+  'Facture électronique\u00a0: ce qui change pour vous.',
 ]
 export const VEILLE_PILLS = ['Dans votre boîte', 'Sources citées', "Rien n'est publié seul"]
 
@@ -194,19 +194,19 @@ export const SCENE_TEXT: string[][] = [
   [],
   [
     ...LEADS.map((l) => `${l.name}, ${l.who}, ${l.src}, ${l.size}, ${l.city}, ${l.need}.`),
-    `Vos règles : ${RULES.join(', ')}.`,
-    `Votre équipe : ${TEAM.map((p) => p.name).join(', ')}.`,
+    `Vos règles\u00a0: ${RULES.join(', ')}.`,
+    `Votre équipe\u00a0: ${TEAM.map((p) => p.name).join(', ')}.`,
   ],
   [
-    `Vos sources : ${TILES.map((t) => t.t).join(', ')}.`,
-    `Votre veille du matin : ${BULLETINS.join(' ')}`,
+    `Vos sources\u00a0: ${TILES.map((t) => t.t).join(', ')}.`,
+    `Votre veille du matin\u00a0: ${BULLETINS.join(' ')}`,
   ],
   [
-    "Demande d'intervention du syndic : fuite au 3e étage.",
-    ...[FICHE, BON, FACTURE].map((rows) => rows.map(([k, v]) => `${k} : ${v}`).join(', ')),
+    "Demande d'intervention du syndic\u00a0: fuite au 3e étage.",
+    ...[FICHE, BON, FACTURE].map((rows) => rows.map(([k, v]) => `${k}\u00a0: ${v}`).join(', ')),
   ],
   [
-    `Compte rendu de séance : ${SEANCE_ROWS.map(([k, v]) => `${k} : ${v}`).join(', ')}.`,
+    `Compte rendu de séance\u00a0: ${SEANCE_ROWS.map(([k, v]) => `${k}\u00a0: ${v}`).join(', ')}.`,
     'Le mail de suivi est programmé le jeudi à 20 h 30.',
   ],
 ]

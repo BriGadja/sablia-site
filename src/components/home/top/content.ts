@@ -12,7 +12,7 @@ export const HERO = {
   h1: { lead: "L'IA mise en place dans votre PME, et ", mark: 'votre équipe formée', tail: '.' },
   sub: "Brice Gachadoat, fondateur de Sablia, à Rouen, pour les PME de 10 à 50 personnes qui n'ont personne en interne pour s'en occuper.",
   cta: {
-    webinaire: `Prochain webinaire : ${day.charAt(0).toLowerCase()}${day.slice(1)}`,
+    webinaire: `Prochain webinaire\u00a0: ${day.charAt(0).toLowerCase()}${day.slice(1)}`,
     book: 'Réserver 30 min',
   },
   reassure: 'Webinaire et échange gratuits, sans engagement.',

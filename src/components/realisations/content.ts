@@ -6,9 +6,9 @@
 
 /** Deck B5 `real.meta.title`, `real.meta.description`. */
 export const META = {
-  title: 'Réalisations : automatisations, sites, formations et conférences · Sablia',
+  title: 'Réalisations\u00a0: automatisations, sites, formations et conférences · Sablia',
   description:
-    'Ce que Sablia a construit depuis 2025 : automatisations, sites, applications, formations et conférences.',
+    'Ce que Sablia a construit depuis 2025\u00a0: automatisations, sites, applications, formations et conférences.',
 }
 
 /** The page h1 takes the role of the band's eyebrow, which is not rendered a second time. Deck B5 `real.head.intro`. */
@@ -23,8 +23,8 @@ export const HEAD = {
  * discreet place under the intro, without a price; the button books the 30-minute call on the formation Calendly.
  */
 export const BESOIN = {
-  title: 'Un besoin précis ? Je construis aussi à la demande.',
-  text: 'Un outil seul, sans contrat mensuel : on en parle trente minutes, puis vous recevez un devis écrit.',
+  title: 'Un besoin précis\u00a0? Je construis aussi à la demande.',
+  text: 'Un outil seul, sans contrat mensuel\u00a0: on en parle trente minutes, puis vous recevez un devis écrit.',
   cta: 'Réserver 30 min',
 }
 

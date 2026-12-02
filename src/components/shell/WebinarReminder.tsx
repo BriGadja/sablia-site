@@ -5,7 +5,7 @@ import './webinar-reminder.css'
 
 const day = SESSION.date.replace(/\s+\d{4}$/, '') // « Jeudi 3 décembre »
 const lead = 'Webinaire gratuit,'
-const rest = ` ${day.charAt(0).toLowerCase()}${day.slice(1)} ${SESSION.hours} : « ${SESSION.title} »`
+const rest = ` ${day.charAt(0).toLowerCase()}${day.slice(1)} ${SESSION.hours}\u00a0: « ${SESSION.title} »`
 
 /**
  * Copy deck B5 `reminder.*` (US-109, US-107): the date, the hours and the title come from `SESSION`

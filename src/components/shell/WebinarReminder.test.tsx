@@ -32,7 +32,7 @@ const css = readFileSync(join(__dirname, 'webinar-reminder.css'), 'utf8')
 describe('REMINDER copy', () => {
   it('is the deck sentence as rendered today, and the deck link', () => {
     expect(REMINDER.text).toBe(
-      "Webinaire gratuit, jeudi 3 décembre de 12 h à 13 h : « Bureaux d'études : votre équipe utilise déjà l'IA. Avec quelles règles ? »",
+      "Webinaire gratuit, jeudi 3 décembre de 12 h à 13 h\u00a0: « Bureaux d'études\u00a0: votre équipe utilise déjà l'IA. Avec quelles règles\u00a0? »",
     )
     expect(REMINDER.cta).toBe("Je m'inscris")
     expect(REMINDER.href).toBe('/webinaire')
@@ -41,7 +41,7 @@ describe('REMINDER copy', () => {
   it('derives the day, the hours and the title from SESSION, without the year', () => {
     const day = SESSION.date.replace(/\s+\d{4}$/, '')
     expect(REMINDER.text).toBe(
-      `Webinaire gratuit, ${day.charAt(0).toLowerCase()}${day.slice(1)} ${SESSION.hours} : « ${SESSION.title} »`,
+      `Webinaire gratuit, ${day.charAt(0).toLowerCase()}${day.slice(1)} ${SESSION.hours}\u00a0: « ${SESSION.title} »`,
     )
     expect(REMINDER.text).not.toMatch(/\d{4}/)
     expect(REMINDER.href).toBe(PATHS.page)
@@ -58,7 +58,7 @@ describe('WebinarReminder', () => {
     vi.stubEnv('NEXT_PUBLIC_BUILD_AT', BEFORE)
     clock(BEFORE)
     const html = decode(renderToString(<WebinarReminder />))
-    expect(textOf(html)).toContain(REMINDER.text)
+    expect(textOf(html)).toContain(textOf(REMINDER.text))
     const links = html.match(/<a [^>]*href="[^"]*"/g) ?? []
     expect(links).toEqual([expect.stringContaining('href="/webinaire"')])
     expect(html).toMatch(/<a [^>]*>[\s\S]*?Je m'inscris/)
@@ -87,7 +87,7 @@ describe('WebinarReminder', () => {
   it('keeps the closing guillemet with the last word of the title', () => {
     vi.stubEnv('NEXT_PUBLIC_BUILD_AT', BEFORE)
     clock(BEFORE)
-    expect(renderToString(<WebinarReminder />)).toContain('règles ?\u00a0»')
+    expect(renderToString(<WebinarReminder />)).toContain('règles\u00a0?\u00a0»')
   })
 })
 

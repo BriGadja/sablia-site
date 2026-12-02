@@ -115,18 +115,18 @@ export const CALL_LINES: readonly [
 ] = [
   {
     figure: null,
-    text: 'Appel passé sur votre téléphonie (Ringover, Aircall) : Claude lit la transcription, rien à dicter.',
+    text: 'Appel passé sur votre téléphonie (Ringover, Aircall)\u00a0: Claude lit la transcription, rien à dicter.',
   },
   {
     figure: '40 s',
-    text: 'Note vocale dictée, fiche remplie 40 secondes plus tard : mesuré sur notre démo HubSpot.',
+    text: 'Note vocale dictée, fiche remplie 40 secondes plus tard\u00a0: mesuré sur notre démo HubSpot.',
   },
 ]
 
 export const EYEBROW = 'Après chaque appel'
 export const TITLE = 'Ce qui se passe quand votre commercial raccroche.'
 export const SR_INTRO =
-  "Exemple animé : pendant l'appel, les phrases utiles sont repérées dans le transcript. Quand le commercial raccroche, Claude les reprend, rédige le compte rendu, remplit les champs du CRM et crée la relance datée."
+  "Exemple animé\u00a0: pendant l'appel, les phrases utiles sont repérées dans le transcript. Quand le commercial raccroche, Claude les reprend, rédige le compte rendu, remplit les champs du CRM et crée la relance datée."
 
 export const STEP_TITLES = [
   'Il raccroche.',
@@ -261,7 +261,7 @@ const STATUS: Record<CallState['st'], (c: CallCase) => string> = {
   write: () => 'Rédige le compte rendu…',
   plan: () => 'Prépare la relance…',
   send: () => 'Écrit dans votre CRM…',
-  done: () => 'Fait : fiche à jour',
+  done: () => 'Fait\u00a0: fiche à jour',
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')

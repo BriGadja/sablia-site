@@ -12,7 +12,7 @@ export const MENSUEL = {
       key: 'outil',
       text: "Un outil de plus en service chaque mois, en commençant par l'étape qui coince.",
     },
-    { key: 'equipe', text: "Votre équipe s'en sert : rien de technique à apprendre." },
+    { key: 'equipe', text: "Votre équipe s'en sert\u00a0: rien de technique à apprendre." },
     {
       key: 'comptes',
       text: 'Tout est installé dans vos comptes, et vos données restent chez vous.',

@@ -4,7 +4,7 @@
  * The order is Brice's decision (Google first).
  */
 
-export const FOUND_VIA_LABEL = 'Comment nous avez-vous trouvés ?'
+export const FOUND_VIA_LABEL = 'Comment nous avez-vous trouvés\u00a0?'
 
 /** Wording of the empty option (assumption A5: not in Brice's decision, shown at validation). */
 export const FOUND_VIA_EMPTY = 'Choisir (facultatif)'

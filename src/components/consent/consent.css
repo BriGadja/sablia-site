@@ -22,28 +22,33 @@
       display: flex;
       flex: 1;
       flex-direction: column;
-      gap: 0.75rem;
+      /* Wider than the link's 0.9rem target padding, so « En savoir plus » never reaches the answers. */
+      gap: 1rem;
       min-height: 0;
       max-width: 72rem;
       margin-inline: auto;
     }
-    /* On a phone the long text scrolls inside the banner; both answers stay in view. */
-    /* The painted text block stays small (a few lines, the rest scrolls) so that the page's own
-       server-rendered content, not this late-mounted banner, is the largest contentful paint. */
+    /* On a phone the banner says its purpose in one short sentence (the full text from 640 px), so
+       it fits without an inner scroll: a scrolled text ran its « En savoir plus » under the answers.
+       The painted text block stays small so that the page's own server-rendered content, not this
+       late-mounted banner, is the largest contentful paint. */
     .v2-consent-copy {
       flex: 1;
       min-height: 0;
-      max-height: 4.5rem;
       overflow-y: auto;
       overscroll-behavior: contain;
     }
     .v2-consent-title {
+      display: none;
       margin: 0;
       font-size: 0.875rem;
       font-weight: 500;
     }
+    .v2-consent-long {
+      display: none;
+    }
     .v2-consent-text {
-      margin: 0.25rem 0 0;
+      margin: 0;
       font-size: 0.75rem;
       line-height: 1.35;
       color: rgb(244 236 221 / 0.78);
@@ -52,6 +57,7 @@
       color: inherit;
       text-decoration: underline;
       text-underline-offset: 2px;
+      white-space: nowrap;
       /* Inline padding enlarges the target to 44 px without moving a line of text. */
       padding-block: 0.9rem;
     }
@@ -83,11 +89,7 @@
     .v2-consent-answer:hover {
       background: rgb(244 236 221 / 0.1);
     }
-    .v2-consent-answer:focus-visible,
-    .v2-consent-text a:focus-visible {
-      outline: 2px solid var(--color-sand);
-      outline-offset: 2px;
-    }
+    /* Focus ring: base.css draws it in signal gold here (dark-band override). */
   }
 
   @media (min-width: 640px) {
@@ -102,8 +104,19 @@
       }
       .v2-consent-copy {
         min-width: 0;
-        max-height: none;
         overflow: visible;
+      }
+      .v2-consent-title {
+        display: block;
+      }
+      .v2-consent-text {
+        margin-top: 0.25rem;
+      }
+      .v2-consent-short {
+        display: none;
+      }
+      .v2-consent-long {
+        display: inline;
       }
       .v2-consent-answers .v2-consent-answer {
         flex: none;

@@ -10,7 +10,7 @@ export const ALL_HREF = '/ressources'
 const MAX_TILES = 4
 
 /** Copy deck B2 `home.videos.besoin` and `home.videos.link` (US-104): custom builds, the Réalisations door. */
-export const BESOIN = 'Un besoin précis ? Je construis aussi à la demande.'
+export const BESOIN = 'Un besoin précis\u00a0? Je construis aussi à la demande.'
 export const REALISATIONS_LABEL = 'Voir les réalisations'
 export const REALISATIONS_HREF = '/realisations'
 
@@ -25,22 +25,22 @@ export const TILES: readonly TileSource[] = [
   {
     youtubeId: 'd5fo00AFqVM',
     title: 'Claude branché sur un CRM',
-    alt: 'Miniature de la démonstration : Claude branché sur un CRM',
+    alt: 'Miniature de la démonstration\u00a0: Claude branché sur un CRM',
   },
   {
     youtubeId: 'Op67YSG7T84',
     title: "Pipedrive vers n'importe quelle appli",
-    alt: "Miniature : brancher Pipedrive à n'importe quelle appli",
+    alt: "Miniature\u00a0: brancher Pipedrive à n'importe quelle appli",
   },
   {
     youtubeId: 'V2VLG4alRxI',
     title: 'Le skill de devis',
-    alt: 'Miniature : le skill de devis pour Claude',
+    alt: 'Miniature\u00a0: le skill de devis pour Claude',
   },
   {
     youtubeId: 'wbQ6yCKLy3I',
     title: 'La veille du matin',
-    alt: 'Miniature : la veille du matin avec Claude',
+    alt: 'Miniature\u00a0: la veille du matin avec Claude',
   },
 ]
 
@@ -52,7 +52,7 @@ export interface Tile extends TileSource {
 
 /** The tile's short name: the resource title before « : ». */
 function shortTitle(titre: string): string {
-  return titre.split(' : ')[0].trim()
+  return titre.split('\u00a0: ')[0].trim()
 }
 
 /**
@@ -77,7 +77,7 @@ export function resolveTiles(rows: readonly RessourceSummary[] | null): Tile[] {
     return {
       youtubeId: r.youtube_id,
       title,
-      alt: `Miniature : ${title}`,
+      alt: `Miniature\u00a0: ${title}`,
       href: `/ressources/${r.slug}`,
       external: false,
     }

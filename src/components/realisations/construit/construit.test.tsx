@@ -73,7 +73,7 @@ describe('content', () => {
     if (voice === undefined) throw new Error('the wall lost its voice card')
     expect(voice.tags).toBe('Agent vocal')
     expect(voice.text).toBe(
-      "Une vingtaine mis en service depuis 2024 : accueil téléphonique, rappels, prise de rendez-vous. Les 68 rendez-vous : un agent sortant, dans l'investissement locatif clé en main, d'avril à août 2026.",
+      "Une vingtaine mis en service depuis 2024\u00a0: accueil téléphonique, rappels, prise de rendez-vous. Les 68 rendez-vous\u00a0: un agent sortant, dans l'investissement locatif clé en main, d'avril à août 2026.",
     )
     expect(`${voice.tags} ${voice.text}`).not.toMatch(/sur demande/i)
     expect(voice.muted).toBe(true)
@@ -89,7 +89,7 @@ describe('content', () => {
     if (cash === undefined) throw new Error('the wall lost its cashback card')
     expect(cash.sector).toBe('Plateforme de veille concurrentielle')
     expect(cash.text).toBe(
-      'Pour une plateforme de cashback : les taux de ses concurrents, relevés chaque jour pendant huit mois dans une application.',
+      'Pour une plateforme de cashback\u00a0: les taux de ses concurrents, relevés chaque jour pendant huit mois dans une application.',
     )
     expect(cash.tags).toBe('Application')
     expect(cash.types).toEqual(['outils'])
@@ -240,22 +240,22 @@ const SETS: Record<string, { list: string; status: string; sectors: string[] }> 
     sectors: Object.values(SECTORS),
   },
   Outils: {
-    list: 'Réalisations : outils',
+    list: 'Réalisations\u00a0: outils',
     status: '3 réalisations sur 6',
     sectors: [SECTORS.helene, SECTORS.cash, SECTORS.voice],
   },
   Formations: {
-    list: 'Réalisations : formations',
+    list: 'Réalisations\u00a0: formations',
     status: '2 réalisations sur 6',
     sectors: [SECTORS.noesia, SECTORS.seminar],
   },
   Conférences: {
-    list: 'Réalisations : conférences',
+    list: 'Réalisations\u00a0: conférences',
     status: '1 réalisation sur 6',
     sectors: [SECTORS.seminar],
   },
   Sites: {
-    list: 'Réalisations : sites',
+    list: 'Réalisations\u00a0: sites',
     status: '2 réalisations sur 6',
     sectors: [SECTORS.helene, SECTORS.site],
   },

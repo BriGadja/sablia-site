@@ -63,7 +63,7 @@ describe('BAR', () => {
     expect(BAR.cta).toBe("Je m'inscris")
     expect(BAR.href).toBe('/webinaire')
     expect(BAR.text).toBe(
-      "Jeudi 3 décembre à 12 h : « Bureaux d'études : votre équipe utilise déjà l'IA. Avec quelles règles ? »",
+      "Jeudi 3 décembre à 12 h\u00a0: « Bureaux d'études\u00a0: votre équipe utilise déjà l'IA. Avec quelles règles\u00a0? »",
     )
     expect(BAR.textShort).toBe("Jeudi 3 décembre, 12 h · bureaux d'études")
   })

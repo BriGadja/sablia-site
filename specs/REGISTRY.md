@@ -691,3 +691,21 @@ Full-pass: 2026-09-18 @88fd143 (les 5 stories marchées sur la PRODUCTION par le
 - Test : vitest src/app/webinaire/kit.test.tsx ; vitest src/components/shell/header-cta.test.tsx ; npm run test:seo + marche navigateur 1440/390 en production
 - Statut : CODÉE 2026-12-02 ; démos 3 et 4 en formats réels le même jour (CCTP Word et PDF, DPGF Excel ; cinq offres en Excel, PDF, Word et mail imprimé ; fichiers groupés par démo ; consignes 3 et 4 alignées sur les diapos 8 et 10)
 - Source : Brice, 2026-12-02 (le kit par QR code à la clôture, l'appel d'abord, « passer » visible et honnête) ; prolonge US-86
+
+## US-115 — Le texte du site suit la typographie française : espace insécable avant « : ; ? ! », aucun tiret cadratin [script]
+- Surface : toutes les pages écrites par ce dépôt (texte visible, titres, métadonnées), les mails envoyés aux visiteurs, les titres et chapeaux des ressources venus du registre du hub (`frenchSpacing`) ; hors périmètre : `ressources/<slug>` et `lettre/<slug>` pour le corps écrit par le hub
+- Parcours : (cible) ouvrir n'importe quelle page à 390 px → lire une question de la FAQ ou une ligne « Prix : … »
+- Oracle : `content-gates.sh` échoue sur un tiret cadratin ou une espace simple avant « : ; ? ! » dans le HTML construit des pages du dépôt (règles `em-dash` et `fr-space`, banc `content-gates.bench.sh` rouge sur l'ancienne version, vert ensuite) ; le build complet donne 0 constat ; le message d'erreur machine « (champ : x) » de l'API garde son espace simple (lu par `form-logic.ts`)
+- Exemple : Étant donné la FAQ de l'accueil sur un téléphone de 390 px / Quand la question « Combien ça coûte ? » arrive en fin de ligne / Alors le « ? » reste collé à « coûte » par une espace insécable et ne tombe jamais seul en début de ligne
+- Test : bash scripts/qa/content-gates.bench.sh ; vitest src/lib/french-spacing.test.ts + suite complète ; build complet `scripts/qa/build.sh` (content-gates 0 constat)
+- Statut : CODÉE 2026-12-02 (PR #61, non fusionnée : gel du site jusqu'au 03/12 12:00)
+- Source : t-20261026-19 (environ 110 espaces simples relevées sur quatre pages au passage en v2, 26/10) et t-20261027-22 (règle sans tiret cadratin, 27/10)
+
+## US-116 — Sur téléphone, le bandeau de consentement laisse le premier écran libre et ne cache rien au clavier
+- Surface : toutes les pages (bandeau de US-66), en particulier les quatre portes de l'accueil à 390 px
+- Parcours : (cible) ouvrir l'accueil sur un téléphone de 390 × 844 → lire les quatre portes → défiler → répondre au bandeau ; puis, sur ordinateur, parcourir `/cgv` à la touche Tab jusqu'au pied de page
+- Oracle : sous 640 px, le bandeau n'est pas affiché au chargement et s'ouvre au premier défilement ou à la première touche ; « Gérer mes choix » l'ouvre toujours aussitôt ; sur téléphone il dit son objet en une phrase (texte complet à partir de 640 px), sans zone qui défile, et « En savoir plus » ne chevauche aucun bouton ; aucun tiret cadratin dans son texte ; l'anneau de focus y est or `#D9A441` sur l'encre (8,03:1) ; tant qu'il est ouvert, aucun élément atteint au clavier ne finit sous lui (`scroll-padding-bottom` et marge basse de la page à sa hauteur) ; les règles de US-66 tiennent toutes
+- Exemple : Étant donné un premier visiteur sur un téléphone de 390 × 844 / Quand l'accueil s'ouvre / Alors les portes « Responsable IA externalisé », « Formations », « Conférences » et « Réalisations » sont toutes visibles, et le bandeau n'apparaît qu'au premier défilement
+- Test : vitest src/components/consent/ConsentBanner.test.tsx ; marche navigateur 390 et 1440 (aucun chevauchement dans le bandeau, 0 arrêt de focus sous le bandeau sur `/cgv`)
+- Statut : CODÉE 2026-12-02 (PR #61, non fusionnée : gel du site jusqu'au 03/12 12:00 ; contrôle en production après fusion, t-20261202-54)
+- Source : t-20261027-24 (chevauchement « En savoir plus », 27/10), t-20261111-30 (tiret, anneau 2,95:1, pied de page caché au clavier, 11/11), t-20261202-09 (portes cachées à la première visite, validation du 13/11) ; prolonge US-66

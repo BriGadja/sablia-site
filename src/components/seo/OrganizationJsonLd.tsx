@@ -36,7 +36,7 @@ export function OrganizationJsonLd() {
         logo: `${SITE_ORIGIN}/logo.svg`,
         image: `${SITE_ORIGIN}/og-image-home.png`,
         description:
-          "Sablia met l'IA en place dans les PME de 10 à 50 personnes : un responsable IA externalisé au mois, qui construit les outils, forme l'équipe et entretient ce qui tourne ; la formation « L'IA au travail », trois jours dans l'entreprise, jusqu'à 12 personnes, avec Claude (Anthropic) ; des formats plus courts et des conférences, sur demande.",
+          "Sablia met l'IA en place dans les PME de 10 à 50 personnes\u00a0: un responsable IA externalisé au mois, qui construit les outils, forme l'équipe et entretient ce qui tourne\u00a0; la formation « L'IA au travail », trois jours dans l'entreprise, jusqu'à 12 personnes, avec Claude (Anthropic)\u00a0; des formats plus courts et des conférences, sur demande.",
         email: 'brice@sablia.io',
         founder: FOUNDER,
         address: {
@@ -78,7 +78,7 @@ export function OrganizationJsonLd() {
             ),
             onRequest(
               "L'IA au travail",
-              "Trois jours dans vos locaux, jusqu'à 12 personnes : votre équipe apprend Claude sur ses propres dossiers, avec ses règles sur les données. Le devis suit un échange gratuit de 30 minutes.",
+              "Trois jours dans vos locaux, jusqu'à 12 personnes\u00a0: votre équipe apprend Claude sur ses propres dossiers, avec ses règles sur les données. Le devis suit un échange gratuit de 30 minutes.",
             ),
             onRequest(
               'Conférences et séminaires',

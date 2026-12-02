@@ -18,7 +18,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
   path: OF1_ROUTE,
-  title: `Compte rendu d'appel dans votre CRM : installé en ${of1.delay.days} jours | Sablia`,
+  title: `Compte rendu d'appel dans votre CRM\u00a0: installé en ${of1.delay.days} jours | Sablia`,
   description: `${of1.promise} ${of1.price.oneShotHt.toLocaleString('fr-FR')} € HT, livré en ${of1.delay.days} jours, remboursé si cela ne tourne pas.`,
 })
 

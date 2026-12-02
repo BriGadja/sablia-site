@@ -41,7 +41,7 @@ describe('#webinaire before the session', () => {
     const html = ssrAt(BEFORE)
     expect(html).toContain('Prochain webinaire · gratuit')
     expect(html).toMatch(
-      /<h2[^>]*>Bureaux d'études : votre équipe utilise déjà l'IA\. Avec quelles règles \?<\/h2>/,
+      /<h2[^>]*>Bureaux d'études\s: votre équipe utilise déjà l'IA\. Avec quelles règles\s\?<\/h2>/,
     )
     expect(html).toContain(`>${SESSION.title}<`)
     for (const [label, value] of [

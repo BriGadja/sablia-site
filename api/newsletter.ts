@@ -169,15 +169,15 @@ const escapeHtml = (value: string) =>
 export function confirmMail(prenom: string, email: string, token: string): MailPayload {
   const link = `${CONFIRM_URL}${token}`
   const letter =
-    "L'IA au travail, ma lettre du mardi : chaque mardi, la vidéo de la semaine poussée plus loin."
+    "L'IA au travail, ma lettre du mardi\u00a0: chaque mardi, la vidéo de la semaine poussée plus loin."
   const ignore =
-    "Si vous n'avez rien demandé, ignorez ce message : sans clic, rien ne se passe et la demande s'efface 7 jours après notre dernier message."
+    "Si vous n'avez rien demandé, ignorez ce message\u00a0: sans clic, rien ne se passe et la demande s'efface 7 jours après notre dernier message."
   const text = [
     `Bonjour ${prenom},`,
     '',
     `Vous avez demandé à recevoir ${letter}`,
     '',
-    'Pour confirmer votre inscription, ouvrez ce lien puis cliquez sur « Confirmer mon inscription » :',
+    'Pour confirmer votre inscription, ouvrez ce lien puis cliquez sur « Confirmer mon inscription »\u00a0:',
     link,
     '',
     ignore,
@@ -189,7 +189,7 @@ export function confirmMail(prenom: string, email: string, token: string): MailP
     `<p>Bonjour ${escapeHtml(prenom)},</p>`,
     `<p>Vous avez demandé à recevoir ${escapeHtml(letter)}</p>`,
     `<p>Pour confirmer votre inscription, ouvrez <a href="${link}">la page de confirmation</a> puis cliquez sur « Confirmer mon inscription ».</p>`,
-    `<p style="color:#61677a;font-size:13px">Lien direct : ${link}</p>`,
+    `<p style="color:#61677a;font-size:13px">Lien direct\u00a0: ${link}</p>`,
     `<p>${escapeHtml(ignore)}</p>`,
     '<p>Brice Gachadoat<br>Sablia</p>',
   ].join('')
@@ -205,10 +205,10 @@ export function welcomeMail(prenom: string, email: string, lastIssueUrl: string)
   const hello = prenom ? `Bonjour ${prenom},` : 'Bonjour,'
   const who =
     "Je suis Brice Gachadoat. Avec Sablia, j'aide les PME à mettre l'IA au travail, et c'est moi qui écris cette lettre."
-  const rhythm = "Vous la recevrez chaque mardi matin : une idée concrète d'IA au travail."
-  const last = 'Le dernier numéro est en ligne :'
+  const rhythm = "Vous la recevrez chaque mardi matin\u00a0: une idée concrète d'IA au travail."
+  const last = 'Le dernier numéro est en ligne\u00a0:'
   const question =
-    "Qu'est-ce qui vous fait perdre le plus de temps au bureau en ce moment ? Répondez simplement à ce mail."
+    "Qu'est-ce qui vous fait perdre le plus de temps au bureau en ce moment\u00a0? Répondez simplement à ce mail."
   const leave = 'Pour vous désinscrire, il y a un lien en bas de chaque lettre.'
   const text = [
     hello,

@@ -16,23 +16,23 @@ export default function MentionsLegalesPage() {
       folio="Mentions · légales"
       title="Mentions légales"
       intro="Informations exigées par l'article 6-III de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN)."
-      updated="Dernière mise à jour : 01/11/2026."
+      updated="Dernière mise à jour&nbsp;: 01/11/2026."
     >
       <LegalSection title="Éditeur du site">
-        <p>Le site {site.domain} est édité par :</p>
+        <p>Le site {site.domain} est édité par&nbsp;:</p>
         <ul>
           <li>GACHADOAT Brice</li>
           <li>Entrepreneur individuel</li>
-          <li>SIREN : 940 901 127</li>
-          <li>SIRET : 94090112700016</li>
-          <li>Adresse du siège : 60 rue François Ier, 75008 Paris, France</li>
-          <li>Date d'immatriculation : 24/02/2025</li>
-          <li>Code APE : 6201Z (Programmation informatique)</li>
+          <li>SIREN&nbsp;: 940 901 127</li>
+          <li>SIRET&nbsp;: 94090112700016</li>
+          <li>Adresse du siège&nbsp;: 60 rue François Ier, 75008 Paris, France</li>
+          <li>Date d'immatriculation&nbsp;: 24/02/2025</li>
+          <li>Code APE&nbsp;: 6201Z (Programmation informatique)</li>
           <li>
-            Activité : conseil, diagnostic, formation, accompagnement et développement
+            Activité&nbsp;: conseil, diagnostic, formation, accompagnement et développement
             d'automatisations et d'agents IA
           </li>
-          <li>Nom commercial : Sablia</li>
+          <li>Nom commercial&nbsp;: Sablia</li>
         </ul>
       </LegalSection>
 

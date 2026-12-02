@@ -23,10 +23,10 @@ export type RealisationFilter = 'toutes' | RealisationType
 export const FILTER_GROUP_LABEL = 'Filtrer les réalisations'
 export const FILTERS: readonly { key: RealisationFilter; label: string; listLabel: string }[] = [
   { key: 'toutes', label: 'Toutes', listLabel: LIST_LABEL },
-  { key: 'outils', label: 'Outils', listLabel: 'Réalisations : outils' },
-  { key: 'formations', label: 'Formations', listLabel: 'Réalisations : formations' },
-  { key: 'conferences', label: 'Conférences', listLabel: 'Réalisations : conférences' },
-  { key: 'sites', label: 'Sites', listLabel: 'Réalisations : sites' },
+  { key: 'outils', label: 'Outils', listLabel: 'Réalisations\u00a0: outils' },
+  { key: 'formations', label: 'Formations', listLabel: 'Réalisations\u00a0: formations' },
+  { key: 'conferences', label: 'Conférences', listLabel: 'Réalisations\u00a0: conférences' },
+  { key: 'sites', label: 'Sites', listLabel: 'Réalisations\u00a0: sites' },
 ]
 
 /** Copy deck B5 `real.status`: « {n} réalisations sur {total} », singular for one. */
@@ -91,7 +91,7 @@ export const CARDS: BlueprintCard[] = [
     tags: 'Application',
     icon: ICON.app,
     sector: 'Plateforme de veille concurrentielle',
-    text: 'Pour une plateforme de cashback : les taux de ses concurrents, relevés chaque jour pendant huit mois dans une application.',
+    text: 'Pour une plateforme de cashback\u00a0: les taux de ses concurrents, relevés chaque jour pendant huit mois dans une application.',
     Drawing: CashbackCard,
   },
   {
@@ -134,7 +134,7 @@ export const CARDS: BlueprintCard[] = [
     tags: 'Agent vocal',
     icon: ICON.phone,
     sector: 'Agents vocaux',
-    text: "Une vingtaine mis en service depuis 2024 : accueil téléphonique, rappels, prise de rendez-vous. Les 68 rendez-vous : un agent sortant, dans l'investissement locatif clé en main, d'avril à août 2026.",
+    text: "Une vingtaine mis en service depuis 2024\u00a0: accueil téléphonique, rappels, prise de rendez-vous. Les 68 rendez-vous\u00a0: un agent sortant, dans l'investissement locatif clé en main, d'avril à août 2026.",
     muted: true,
     Drawing: VoixCard,
   },

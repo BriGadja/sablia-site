@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
-const TOKEN = /(\*\*[^*]+\*\*|\[À CONFIRMER : [^\]]*\]|brice@sablia\.io)/g
-const MARKER = /^\[À CONFIRMER : ([^\]]*)\]$/
+const TOKEN = /(\*\*[^*]+\*\*|\[À CONFIRMER\s: [^\]]*\]|brice@sablia\.io)/g
+const MARKER = /^\[À CONFIRMER\s: ([^\]]*)\]$/
 
 /**
  * Inline markup of the CGV data files: `**bold**`, the contact e-mail (linked), and

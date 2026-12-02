@@ -46,8 +46,8 @@ const text = (html: string) =>
     .replace(/&#x27;|&#39;/g, "'")
     .replace(/&quot;/g, '"')
     .replace(/&amp;/g, '&')
-    .replace(/&nbsp;| /g, ' ')
-    .replace(/\s+/g, ' ')
+    .replace(/&nbsp;/g, '\u00a0')
+    .replace(/[ \t\r\n]+/g, ' ')
 
 /**
  * Funding, state labels, the client of October, a competitor, scarcity, countdown. Each word carries
@@ -149,7 +149,7 @@ describe('/webinaire: the static HTML (SSR content rule)', () => {
     expect(html).not.toMatch(/opacity:\s*0/)
   })
 
-  it('case newsletter : the letter box sits after the callback box, UNTICKED, with its label', () => {
+  it('case newsletter\u00a0: the letter box sits after the callback box, UNTICKED, with its label', () => {
     expect(FORM.newsletter.label).toBe(
       "Recevoir aussi la lettre du mardi (une idée concrète d'IA au travail, chaque mardi matin)",
     )
@@ -285,7 +285,7 @@ describe('/webinaire: the form posts the contract of api/webinaire.ts', () => {
     expect(sent(spy)).toMatchObject({ rappel_consent: true, pourquoi: 'Poser des règles' })
   })
 
-  it('case newsletter : unticked by default, sends newsletter true only when ticked, independent of the callback box', async () => {
+  it('case newsletter\u00a0: unticked by default, sends newsletter true only when ticked, independent of the callback box', async () => {
     const spy = stubFetch(200, { state: 'registered' })
     const { user } = await openForm()
     const box = screen.getByLabelText(FORM.newsletter.label) as HTMLInputElement
@@ -336,14 +336,14 @@ describe('/webinaire: the form posts the contract of api/webinaire.ts', () => {
 
   it('400 on the phone: the message sits under the phone field, which is marked invalid', async () => {
     stubFetch(400, {
-      error: 'Numéro de téléphone invalide (exemple : 06 12 34 56 78)',
+      error: 'Numéro de téléphone invalide (exemple\u00a0: 06 12 34 56 78)',
       code: 'invalid_payload',
     })
     const { user, onRegistered } = await openForm()
     await fillValid(user)
     await user.click(submit())
     const phone = screen.getByLabelText(FORM.labels.telephone)
-    const message = await screen.findByText(FORM.phoneError)
+    const message = await screen.findByText(FORM.phoneError.replaceAll('\u00a0', ' '))
     expect(phone.getAttribute('aria-invalid')).toBe('true')
     expect(phone.getAttribute('aria-describedby')).toContain(message.id)
     expect(onRegistered).not.toHaveBeenCalled()
@@ -405,11 +405,13 @@ describe('/webinaire/merci', () => {
     expect(t).not.toMatch(FORBIDDEN)
   })
 
-  it('ligne lettre : one line toward /newsletter?via=webinaire-merci, shown to every registrant', () => {
-    expect(MERCI.lettre.before).toBe("Une idée concrète d'IA au travail, chaque mardi matin : ")
+  it('ligne lettre\u00a0: one line toward /newsletter?via=webinaire-merci, shown to every registrant', () => {
+    expect(MERCI.lettre.before).toBe(
+      "Une idée concrète d'IA au travail, chaque mardi matin\u00a0: ",
+    )
     expect(MERCI.lettre.link).toBe('recevoir ma newsletter')
     expect(t).toContain(
-      "Une idée concrète d'IA au travail, chaque mardi matin : recevoir ma newsletter",
+      "Une idée concrète d'IA au travail, chaque mardi matin\u00a0: recevoir ma newsletter",
     )
     const links = html.match(/href="\/newsletter\?via=webinaire-merci"/g) ?? []
     expect(links).toHaveLength(1)
@@ -501,7 +503,7 @@ describe('/webinaire from the session start (Brice 02/12: no second session yet)
     const t = text(html)
     expect(t).toContain('La session du 3 décembre a eu lieu')
     expect(t).toContain(
-      'La prochaine date sera annoncée dans la newsletter. Vous voulez parler de votre équipe sans attendre ? Réservons 30 minutes.',
+      'La prochaine date sera annoncée dans la newsletter. Vous voulez parler de votre équipe sans attendre\u00a0? Réservons 30 minutes.',
     )
     expect(t).toContain('Recevoir la newsletter')
     expect(t).toContain('Réserver 30 min')

@@ -3,7 +3,7 @@
 export const EYEBROW = 'Formation pour équipes'
 export const H1 = "L'IA au travail"
 export const LEDE =
-  "Trois jours sur vos propres dossiers : chaque participant repart avec ses outils en place, l'entreprise avec ses règles sur les données, et on mesure le temps passé avant et après."
+  "Trois jours sur vos propres dossiers\u00a0: chaque participant repart avec ses outils en place, l'entreprise avec ses règles sur les données, et on mesure le temps passé avant et après."
 export const CTA = 'Réserver 30 min'
 export const REASSURE = "Gratuit, sans engagement. Le devis suit l'échange."
 

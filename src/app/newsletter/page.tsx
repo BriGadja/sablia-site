@@ -6,7 +6,7 @@ export const metadata = pageMetadata({
   path: '/newsletter',
   title: "L'IA au travail · la lettre du mardi de Brice Gachadoat",
   description:
-    "Chaque mardi, la vidéo de la semaine poussée plus loin : le problème d'entreprise derrière, ce que dix minutes ne disent pas, et mon avis. Par Brice Gachadoat, Sablia.",
+    "Chaque mardi, la vidéo de la semaine poussée plus loin\u00a0: le problème d'entreprise derrière, ce que dix minutes ne disent pas, et mon avis. Par Brice Gachadoat, Sablia.",
 })
 
 /**
