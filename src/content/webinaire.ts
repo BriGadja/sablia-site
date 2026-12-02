@@ -439,9 +439,11 @@ export const NEXT_WEBINAR_BANNER = {
 /**
  * `/webinaire/kit`: where the QR code of the closing slide lands (Brice, 02/12). The same single door
  * as the deck (the 30-minute call, its own `utm_content=kit`), then, visible and honest, the skip
- * link to the documents: no form, no email gate, no price, no programme, no other offer. The four
- * prompts are the text of the hub's `session/chat-fin-de-seance.md`, the four rules slide 13 of the
- * deck. The PDFs are copies of the hub's `session/doc-*.pdf`, served from `public/webinaire/kit/`.
+ * link to the documents: no form, no email gate, no price, no programme, no other offer. Prompts 1
+ * and 2 are the text of the hub's `session/chat-fin-de-seance.md`, prompts 3 and 4 that of slides 8
+ * and 10 (demos rebuilt on 02/12), the four rules slide 13 of the deck. The files are copies of the hub's
+ * `session/` documents (demos 3 and 4 in their real formats since 02/12), served from
+ * `public/webinaire/kit/`.
  */
 export const KIT_BOOKING_URL = `${site.formationBookingUrl}?utm_source=webinaire&utm_medium=qr&utm_campaign=webinaire-2026-12-03&utm_content=kit`
 
@@ -449,37 +451,68 @@ export const KIT = {
   meta: {
     title: 'Le kit de la séance · Webinaire Sablia',
     description:
-      'Les quatre documents fictifs, les quatre consignes et les quatre règles du webinaire du 3 décembre 2026.',
+      'Les documents fictifs, les quatre consignes et les quatre règles du webinaire du 3 décembre 2026.',
   },
   eyebrow: 'Webinaire du 3 décembre',
   title: 'Le kit de la séance',
-  lede: 'Les quatre documents fictifs des démonstrations, les quatre consignes à copier et les quatre règles pour votre équipe.',
+  lede: 'Les documents fictifs des quatre démonstrations, les quatre consignes à copier et les quatre règles pour votre équipe.',
   booking: 'Parler de mon projet avec Brice (30 min, gratuit)',
   skip: { label: 'Passer, je veux juste les documents', href: '#documents' },
   documents: {
-    title: 'Les quatre documents',
+    title: 'Les documents des quatre démonstrations',
     note: "Documents fictifs, écrits pour la séance : la commune, l'opération, les entreprises, les personnes et les montants sont inventés.",
-    download: 'Télécharger le PDF',
-    items: [
+    groups: [
       {
-        key: 'note-vocale',
-        title: 'Note vocale après une réunion de chantier',
-        file: '/webinaire/kit/doc-1-note-vocale-chantier.pdf',
+        key: 'demo-1',
+        title: 'Démo 1 · La note vocale de chantier',
+        line: "La transcription brute d'une note vocale dictée après une réunion de chantier.",
+        files: [
+          { label: 'Note vocale (PDF)', file: '/webinaire/kit/doc-1-note-vocale-chantier.pdf' },
+        ],
       },
       {
-        key: 'dce',
-        title: 'Extrait de DCE : règlement, CCAP, CCTP général',
-        file: '/webinaire/kit/doc-2-dce-extrait.pdf',
+        key: 'demo-2',
+        title: "Démo 2 · L'extrait de DCE",
+        line: 'Le règlement de la consultation, le CCAP et le CCTP général, en extrait.',
+        files: [{ label: 'Extrait de DCE (PDF)', file: '/webinaire/kit/doc-2-dce-extrait.pdf' }],
       },
       {
-        key: 'cctp-dpgf',
-        title: 'CCTP et DPGF du lot 05, menuiseries intérieures',
-        file: '/webinaire/kit/doc-3-cctp-dpgf-lot-05.pdf',
+        key: 'demo-3',
+        title: 'Démo 3 · Le CCTP et la DPGF du lot 05',
+        line: "Le CCTP en Word et en PDF, la DPGF en Excel telle que la maîtrise d'œuvre la diffuse, à chiffrer.",
+        files: [
+          { label: 'CCTP (Word)', file: '/webinaire/kit/cctp-lot-05-menuiseries-interieures.docx' },
+          { label: 'CCTP (PDF)', file: '/webinaire/kit/cctp-lot-05-menuiseries-interieures.pdf' },
+          {
+            label: 'DPGF (Excel)',
+            file: '/webinaire/kit/dpgf-lot-05-menuiseries-interieures.xlsx',
+          },
+        ],
       },
       {
-        key: 'offres',
-        title: 'Les cinq offres reçues pour le lot 05',
-        file: '/webinaire/kit/doc-4-offres-lot-05.pdf',
+        key: 'demo-4',
+        title: 'Démo 4 · Les cinq offres du lot 05',
+        line: "Cinq entreprises, cinq façons de répondre : deux DPGF remplies, un devis, un courrier, un mail. Les critères sont dans l'extrait de DCE de la démo 2.",
+        files: [
+          {
+            label: 'Offre 1, DPGF remplie (Excel)',
+            file: '/webinaire/kit/offre-1-dpgf.xlsx',
+          },
+          { label: 'Offre 2, devis (PDF)', file: '/webinaire/kit/offre-2-devis.pdf' },
+          {
+            label: 'Offre 3, DPGF remplie (Excel)',
+            file: '/webinaire/kit/offre-3-dpgf.xlsx',
+          },
+          {
+            label: 'Offre 4, courrier (Word)',
+            file: '/webinaire/kit/offre-4-courrier.docx',
+          },
+          {
+            label: 'Offre 4, courrier (PDF)',
+            file: '/webinaire/kit/offre-4-courrier.pdf',
+          },
+          { label: 'Offre 5, mail imprimé (PDF)', file: '/webinaire/kit/offre-5-mail.pdf' },
+        ],
       },
     ],
   },
@@ -502,12 +535,12 @@ export const KIT = {
       {
         key: 'ecarts',
         title: 'Écarts CCTP et DPGF',
-        text: "Voici le CCTP et la DPGF du lot 05. Compare-les : ce qui est décrit au CCTP sans poste dans la DPGF, ce qui est dans la DPGF sans description au CCTP, ce qui diffère entre les deux. Pour chaque écart, cite l'article et le poste, et la question à trancher. Aucun avis technique.",
+        text: "Voici le CCTP et la DPGF du lot 05. Compare-les : ce qui est décrit au CCTP sans poste dans la DPGF, ce qui est dans la DPGF sans description au CCTP, ce qui diffère entre les deux. Pour chaque écart, cite l'article et le poste, et la question à trancher. Aucun avis technique. Écris une ligne par écart dans l'onglet Questions à la maîtrise d'œuvre.",
       },
       {
         key: 'offres',
-        title: 'Tableau des offres',
-        text: "Voici cinq offres pour le lot 05. Fais un tableau poste par poste selon la DPGF, en recopiant les montants tels qu'ils sont écrits, sans les recalculer. Pour chaque offre, signale les postes manquants, les réserves, les options, HT ou TTC, et le délai. Ne classe pas les offres, ne recommande personne.",
+        title: 'Cinq offres, un avis',
+        text: "Voici cinq offres pour le lot 05, dans cinq formats différents. Consolide-les dans un seul tableau poste par poste selon la DPGF, en recopiant les montants tels qu'ils sont écrits. Sors les incohérences, ce qui est prioritaire à clarifier, et donne-moi ton avis sur chaque offre au regard des critères du dossier de consultation.",
       },
     ],
   },
