@@ -49,6 +49,12 @@ const SUPABASE_URL = 'https://qlxoitzdxjqhljjoeqoq.supabase.co'
 const REGISTRATIONS = `${SUPABASE_URL}/rest/v1/site_webinar_registrations`
 const LEADS = `${SUPABASE_URL}/rest/v1/sabcrm_leads`
 const SESSION_SLUG = '2026-12-03'
+/**
+ * Registration closes at the session start (410 `session_passee`, no I/O): a tab left open on the
+ * old page must not register anyone to a session already held. Same instant as the site clock
+ * `SESSION_START` (pinned by a test); hard-coded like the slug, `api/` does not import `src/`.
+ */
+export const SESSION_STARTS_AT = '2026-12-03T12:00:00+01:00'
 const MIN_ELAPSED_MS = 3000
 const PER_IP_DAILY = 3
 const DAILY_CEILING = 60
@@ -345,6 +351,13 @@ export default {
   async fetch(request: Request): Promise<Response> {
     if (request.method !== 'POST') {
       return new Response(null, { status: 405, headers: { allow: 'POST' } })
+    }
+
+    if (Date.now() >= Date.parse(SESSION_STARTS_AT)) {
+      return jsonResponse(
+        { error: 'Les inscriptions à cette session sont closes.', code: 'session_passee' },
+        410,
+      )
     }
 
     let body: unknown

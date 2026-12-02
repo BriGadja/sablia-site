@@ -49,14 +49,18 @@ describe('headerCtaFor: the route map', () => {
       expect([p, headerCtaFor(p, AFTER)]).toEqual([p, { kind: 'book' }])
   })
 
-  it('points /webinaire (with or without a trailing slash) to its form', () => {
+  it('points /webinaire (with or without a trailing slash) to its form while the session is ahead', () => {
     for (const p of ['/webinaire', '/webinaire/'])
-      for (const now of [BEFORE, AFTER])
-        expect(headerCtaFor(p, now)).toEqual({
-          kind: 'link',
-          href: '#inscription',
-          label: "Je m'inscris",
-        })
+      expect(headerCtaFor(p, BEFORE)).toEqual({
+        kind: 'link',
+        href: '#inscription',
+        label: "Je m'inscris",
+      })
+  })
+
+  it('carries nothing on /webinaire from the session start: the form is gone, the page block has its buttons', () => {
+    for (const p of ['/webinaire', '/webinaire/'])
+      expect(headerCtaFor(p, AFTER)).toEqual({ kind: 'none' })
   })
 
   it('hides it on the three after-pages, and the manifest has no other webinar route', () => {
