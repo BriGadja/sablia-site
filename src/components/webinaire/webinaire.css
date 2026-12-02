@@ -57,6 +57,35 @@
       gap: 16px 28px;
       margin-top: 32px;
     }
+    .wbn-past {
+      margin-top: 32px;
+      padding: 24px 28px;
+      border-radius: 16px;
+      background: #f1f2f5;
+
+      h2 {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.25;
+        font-weight: 600;
+      }
+      p {
+        max-width: 34em;
+        margin: 10px 0 0;
+        font-size: 17px;
+        line-height: 1.55;
+        color: #3a3f4d;
+      }
+      .wbn-hero-actions {
+        margin-top: 20px;
+      }
+      .v2-cta.is-light {
+        background: #ffffff;
+      }
+      .wbn-by {
+        margin-top: 20px;
+      }
+    }
     .wbn-by {
       display: flex;
       align-items: center;
