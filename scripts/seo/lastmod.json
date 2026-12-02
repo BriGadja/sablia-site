@@ -1,19 +1,19 @@
 {
   "/": {
-    "lastmod": "2026-11-12",
-    "hash": "sha256:13017ccb88a7b13cb1b4f7e87de3e0181bbd7149b54d4a4b1a826d9afe7fc35e"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:078ab308f88b3cc46ac9a77ce3bbbcec413f3ff35fea46be82535359b55d8edd"
   },
   "/mentions-legales": {
     "lastmod": "2026-11-12",
     "hash": "sha256:bbf1f6c08f1ecccda260fbce579e1c00d8b2521938ebdebc7a94843c5d198986"
   },
   "/politique-confidentialite": {
-    "lastmod": "2026-11-17",
-    "hash": "sha256:9f1fc7d49630c46fa28937b1dae50c81995a7ac171c328f27c0852896ced1d77"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:cc5d116906c9995189df3ee15878ed928b1a375a95fe56172fb5f0e14697c584"
   },
   "/cgv": {
-    "lastmod": "2026-11-12",
-    "hash": "sha256:a7923263480712723ac0d24f6e463ce51594330204fba28bf32fd8c630fa1e28"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:b1ec5b34949da388abecb0b3f42675f8d438ad9206ae556bd8b5ae9932cadcbe"
   },
   "/guides/integrer-l-ia-dans-votre-entreprise": {
     "lastmod": "2026-11-12",
@@ -24,8 +24,8 @@
     "hash": "sha256:838a94ef1cd9a039d86856e70c3fbffea7f3252bc35d809a3c83230172c2e4ff"
   },
   "/ressources": {
-    "lastmod": "2026-11-17",
-    "hash": "sha256:b904066b0e81d96b0ec5c9db396a3353a398fc6363063ca4860b420e869c4a0d"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:b7992172e267c3dc15daa7160e957bbf0ef6149f31a98e0af13e52c6d068a509"
   },
   "/offres/compte-rendu-appel/zoho": {
     "lastmod": "2026-10-26",
@@ -61,7 +61,7 @@
   },
   "/webinaire": {
     "lastmod": "2026-12-02",
-    "hash": "sha256:fb46f0251de7ad01c205437f6fb8f96ca607b1be472d917698c3f3333cd0832f"
+    "hash": "sha256:9986bd3a3be6ae6405428fd9eba5c1b5831fec17c6b75264877d4db742047187"
   },
   "/realisations": {
     "lastmod": "2026-11-13",

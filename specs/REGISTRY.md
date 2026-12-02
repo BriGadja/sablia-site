@@ -682,3 +682,12 @@ Full-pass: 2026-09-18 @88fd143 (les 5 stories marchées sur la PRODUCTION par le
 - Test : vitest src/app/webinaire/webinaire.test.tsx -t "session start" ; vitest api/webinaire.test.ts -t "registration closes" ; vitest src/components/shell/header-cta.test.tsx + marche navigateur 1440/390 horloge au 03/12 13:05
 - Statut : CODÉE 2026-12-02 (export local marché à 1440 et 390 horloge au 03/12 13:05 : bloc présent, formulaire et bouton d'en-tête absents, 0 chevauchement ajouté)
 - Source : Brice, 2026-12-02 : « oui ce texte et non pas d'autres session, on verra selon la résolution de ce premier » ; tâche t-20261115-13 (état minimal de session passée, le lot 2 multi-sessions reste à faire si une 2e session est décidée) ; prolonge US-86
+
+## US-114 — Le QR code de clôture du webinaire mène au kit de la séance, une seule porte puis les documents sans barrière
+- Surface : `/webinaire/kit` (noindex, hors sitemap), `public/webinaire/kit/*.pdf`
+- Parcours : (cible) scanner le QR code de la dernière diapo → « Parler de mon projet avec Brice (30 min, gratuit) » ou « Passer, je veux juste les documents » → télécharger un PDF, copier une consigne
+- Oracle : un seul h1 « Le kit de la séance » ; le bouton de réservation vient avant le lien « Passer » (`#documents`), et ouvre `site.formationBookingUrl` avec `utm_source=webinaire&utm_medium=qr&utm_campaign=webinaire-2026-12-03&utm_content=kit` ; la page statique porte les quatre PDF (vrais fichiers `%PDF-`), les quatre consignes de `session/chat-fin-de-seance.md` avec un bouton « Copier » chacune (copie exacte, puis « Copié »), les quatre règles de la diapo 13 et « Avant de coller un vrai document : à qui appartient ce fichier ? » ; aucun formulaire, aucun champ, aucun prix, aucun programme, aucune autre offre ; pas de barre de session ni de bouton d'en-tête
+- Exemple : Étant donné un téléphone qui scanne le QR code le 03/12 à 12 h 58 / Quand la page s'ouvre / Alors le bouton d'appel est en haut, le lien « Passer » juste à côté, et les documents se téléchargent sans rien donner
+- Test : vitest src/app/webinaire/kit.test.tsx ; vitest src/components/shell/header-cta.test.tsx ; npm run test:seo + marche navigateur 1440/390 en production
+- Statut : CODÉE 2026-12-02
+- Source : Brice, 2026-12-02 (le kit par QR code à la clôture, l'appel d'abord, « passer » visible et honnête) ; prolonge US-86

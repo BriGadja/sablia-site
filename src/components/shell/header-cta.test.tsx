@@ -63,10 +63,11 @@ describe('headerCtaFor: the route map', () => {
       expect(headerCtaFor(p, AFTER)).toEqual({ kind: 'none' })
   })
 
-  it('hides it on the three after-pages, and the manifest has no other webinar route', () => {
+  it('hides it on the four after-pages, and the manifest has no other webinar route', () => {
     const after = paths.filter((p) => isWebinar(p) && p !== '/webinaire').sort()
     expect(after).toEqual([
       '/webinaire/apres-reservation',
+      '/webinaire/kit',
       '/webinaire/merci',
       '/webinaire/questionnaire',
     ])

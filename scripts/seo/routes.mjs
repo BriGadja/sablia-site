@@ -167,7 +167,7 @@ export const PAGE_ROUTES = [
     changefreq: 'weekly',
     priority: 0.7,
   },
-  ...['merci', 'apres-reservation', 'questionnaire'].map((slug) => ({
+  ...['merci', 'apres-reservation', 'questionnaire', 'kit'].map((slug) => ({
     // Built (each page emits noindex) but kept out of the sitemap (US-86, US-88, US-90).
     path: `/webinaire/${slug}`,
     sources: [`${A}/webinaire/${slug}/`, `${C}/webinaire.ts`],
