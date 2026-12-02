@@ -16,7 +16,7 @@ export const HERO = {
   eyebrow: 'Conférences et séminaires',
   h1: "Une conférence ou une matinée sur l'IA, pour toute votre équipe.",
   lede: "Je viens parler à votre équipe de ce que l'IA fait dans son métier, avec des démonstrations en direct et du temps pour les questions.",
-  demande: 'Sur demande, prix sur devis : le devis suit un échange gratuit de 30 minutes.',
+  demande: 'Sur demande, prix sur devis\u00a0: le devis suit un échange gratuit de 30 minutes.',
   cta: 'Réserver 30 min',
   /** Photo 01 of 09/10, the talk photo, alt as `/formations#conference` writes it. */
   photoAlt:
@@ -50,21 +50,21 @@ export const TOPICS: readonly Topic[] = [
     public: 'Toute une équipe, sans prérequis',
     format: "Séminaire, une matinée d'environ 4 h",
     minutes: 240,
-    text: "Les bases de l'IA générative, puis des démonstrations sur des cas de votre métier, et un temps sur les garde-fous : données personnelles et confidentialité.",
+    text: "Les bases de l'IA générative, puis des démonstrations sur des cas de votre métier, et un temps sur les garde-fous\u00a0: données personnelles et confidentialité.",
     history: "Donné en octobre 2026 à l'équipe d'un cabinet de conseil en ingénierie.",
   },
   {
     key: 'regles',
-    title: "Votre équipe utilise déjà l'IA. Avec quelles règles ?",
+    title: "Votre équipe utilise déjà l'IA. Avec quelles règles\u00a0?",
     public: "Une équipe qui se sert déjà de l'IA, et sa direction",
     format: "Conférence d'une heure, questions comprises",
     minutes: 60,
-    text: "Des documents de travail fictifs passés à l'IA en direct : ce qu'on lui demande, ce qu'on vérifie, et ce qui ne doit jamais entrer dans un outil d'IA public.",
+    text: "Des documents de travail fictifs passés à l'IA en direct\u00a0: ce qu'on lui demande, ce qu'on vérifie, et ce qui ne doit jamais entrer dans un outil d'IA public.",
     history: "Construit pour un webinaire destiné aux bureaux d'études.",
   },
   {
     key: 'couts',
-    title: 'IA et coûts : le bon modèle pour la bonne tâche',
+    title: 'IA et coûts\u00a0: le bon modèle pour la bonne tâche',
     public: 'Direction, équipe technique',
     format: "Intervention d'environ 20 minutes, démonstration en direct comprise",
     minutes: 20,
@@ -78,7 +78,7 @@ export const TOPICS: readonly Topic[] = [
 export const PREUVE = {
   eyebrow: 'Recommandation',
   quote:
-    'Brice est intervenu pour une matinée de sensibilisation à l’IA avec nos équipes. Le contenu était clair, concret et adapté à nos métiers : chacun est reparti avec des usages applicables dès le lendemain. Très bonne pédagogie et beaucoup d’échanges. Je recommande sans hésiter.',
+    'Brice est intervenu pour une matinée de sensibilisation à l’IA avec nos équipes. Le contenu était clair, concret et adapté à nos métiers\u00a0: chacun est reparti avec des usages applicables dès le lendemain. Très bonne pédagogie et beaucoup d’échanges. Je recommande sans hésiter.',
   signature: "Responsable d'activités, cabinet de conseil en ingénierie",
 } as const
 

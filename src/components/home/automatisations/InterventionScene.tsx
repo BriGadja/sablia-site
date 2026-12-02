@@ -15,7 +15,7 @@ export function InterventionScene({ s }: { s: FlowState }) {
     <div className="scn">
       <div className="iv">
         <div className={`iv-mail${s.iMail ? ' in' : ''}`}>
-          <div style={{ fontSize: 12, color: '#61677A' }}>De : Syndic Les Tilleuls</div>
+          <div style={{ fontSize: 12, color: '#61677A' }}>De&nbsp;: Syndic Les Tilleuls</div>
           <b style={{ display: 'block', marginTop: 2, fontSize: 14 }}>Fuite au 3e étage</b>
           <div className="iv-pdf">
             <div

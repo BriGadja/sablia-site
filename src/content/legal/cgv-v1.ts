@@ -7,8 +7,8 @@ import type { CgvArticle } from './cgv-v2'
 
 export const cgvV1 = {
   intro:
-    "Conditions applicables à toute prestation Sablia — Diagnostic Sablia et paths post-audit (Formation d'équipes internes, Accompagnement, Développement).",
-  updated: 'Dernière mise à jour : 20/04/2026.',
+    "Conditions applicables à toute prestation Sablia\u00a0: Diagnostic Sablia et paths post-audit (Formation d'équipes internes, Accompagnement, Développement).",
+  updated: 'Dernière mise à jour\u00a0: 20/04/2026.',
   articles: [
     {
       n: 1,
@@ -24,14 +24,14 @@ export const cgvV1 = {
       n: 2,
       title: 'Objet',
       blocks: [
-        { kind: 'p', text: 'Les prestations Sablia couvrent quatre types de missions :' },
+        { kind: 'p', text: 'Les prestations Sablia couvrent quatre types de missions\u00a0:' },
         {
           kind: 'ul',
           items: [
-            "**Diagnostic Sablia** — audit de 5 jours ouvrés débouchant sur un livrable PDF de 10 à 15 pages et une restitution d'une heure. Prix : 490€ HT.",
-            "**Formation d'équipes internes** — montée en compétence ciblée sur 1 à 3 jours. Prix : à partir de 1 500€ HT, chiffré au cas par cas.",
-            "**Accompagnement** — coaching d'un sponsor interne sur 4 à 12 semaines. Prix mensuel chiffré en restitution de diagnostic.",
-            "**Développement** — construction clé en main d'automatisations, workflows, agents vocaux ou applications web. Chiffrage par périmètre après diagnostic.",
+            "**Diagnostic Sablia**\u00a0: audit de 5 jours ouvrés débouchant sur un livrable PDF de 10 à 15 pages et une restitution d'une heure. Prix\u00a0: 490€ HT.",
+            "**Formation d'équipes internes**\u00a0: montée en compétence ciblée sur 1 à 3 jours. Prix\u00a0: à partir de 1 500€ HT, chiffré au cas par cas.",
+            "**Accompagnement**\u00a0: coaching d'un sponsor interne sur 4 à 12 semaines. Prix mensuel chiffré en restitution de diagnostic.",
+            "**Développement**\u00a0: construction clé en main d'automatisations, workflows, agents vocaux ou applications web. Chiffrage par périmètre après diagnostic.",
           ],
         },
       ],

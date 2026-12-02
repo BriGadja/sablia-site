@@ -122,23 +122,23 @@ export function leadRow(value: Contact, now = new Date()): LeadRow {
 
 export function mailPayload(value: Contact, leadId: string | null): MailPayload {
   const text = [
-    `Nom : ${value.name}`,
-    `Société : ${value.company}`,
-    `Email : ${value.email}`,
-    `Taille de l'équipe : ${value.teamSize}`,
+    `Nom\u00a0: ${value.name}`,
+    `Société\u00a0: ${value.company}`,
+    `Email\u00a0: ${value.email}`,
+    `Taille de l'équipe\u00a0: ${value.teamSize}`,
     '',
-    'Demande :',
+    'Demande\u00a0:',
     value.message,
     '',
-    leadId ? `Fiche CRM : ${leadId}` : 'Fiche CRM : ligne CRM non créée',
-    'Portail : https://app.sablia.io/leads',
+    leadId ? `Fiche CRM\u00a0: ${leadId}` : 'Fiche CRM\u00a0: ligne CRM non créée',
+    'Portail\u00a0: https://app.sablia.io/leads',
   ].join('\n')
 
   return {
     from: SENDER,
     to: [RECIPIENT],
     reply_to: value.email,
-    subject: `Demande via sablia.io : ${value.company}`,
+    subject: `Demande via sablia.io\u00a0: ${value.company}`,
     text,
   }
 }

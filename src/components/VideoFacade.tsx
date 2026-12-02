@@ -52,7 +52,7 @@ export default function VideoFacade({
     <button
       type="button"
       onClick={() => setPlaying(true)}
-      aria-label={`Lire la vidéo : ${title}`}
+      aria-label={`Lire la vidéo\u00a0: ${title}`}
       className={`v2-vf is-${size}${thumbnail ? '' : ' is-generic'}`}
     >
       {thumbnail && (

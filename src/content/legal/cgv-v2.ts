@@ -14,7 +14,8 @@ export interface CgvArticle {
 }
 
 export const cgvV2 = {
-  intro: 'Applicables aux clients professionnels uniquement. Dernière mise à jour : 26/10/2026.',
+  intro:
+    'Applicables aux clients professionnels uniquement. Dernière mise à jour\u00a0: 26/10/2026.',
   articles: [
     {
       n: 1,
@@ -22,7 +23,7 @@ export const cgvV2 = {
       blocks: [
         {
           kind: 'p',
-          text: 'Les présentes conditions lient GACHADOAT Brice, entrepreneur individuel, exerçant sous le nom commercial Sablia (SIREN 940 901 127, siège : 60 rue François Ier, 75008 Paris), ci-après « Sablia », et toute personne exerçant une activité professionnelle qui commande une prestation, ci-après « le Client ».',
+          text: 'Les présentes conditions lient GACHADOAT Brice, entrepreneur individuel, exerçant sous le nom commercial Sablia (SIREN 940 901 127, siège\u00a0: 60 rue François Ier, 75008 Paris), ci-après « Sablia », et toute personne exerçant une activité professionnelle qui commande une prestation, ci-après « le Client ».',
         },
       ],
     },
@@ -42,19 +43,19 @@ export const cgvV2 = {
       blocks: [
         {
           kind: 'p',
-          text: "3.1. **Compte rendu d'appel** : Sablia installe, sur le CRM et la téléphonie du Client, une chaîne automatisée qui produit après chaque appel un compte rendu structuré et une tâche de relance dans le CRM. Elle est proposée en deux variantes : transcript fourni par la téléphonie, ou débrief vocal de 30 secondes. CRM couverts : HubSpot, Zoho, Pipedrive, Salesforce, Airtable, Google Sheets, Excel 365 (Excel 365 : fichier hébergé sur OneDrive ou SharePoint).",
+          text: "3.1. **Compte rendu d'appel**\u00a0: Sablia installe, sur le CRM et la téléphonie du Client, une chaîne automatisée qui produit après chaque appel un compte rendu structuré et une tâche de relance dans le CRM. Elle est proposée en deux variantes\u00a0: transcript fourni par la téléphonie, ou débrief vocal de 30 secondes. CRM couverts\u00a0: HubSpot, Zoho, Pipedrive, Salesforce, Airtable, Google Sheets, Excel 365 (Excel 365\u00a0: fichier hébergé sur OneDrive ou SharePoint).",
         },
         {
           kind: 'p',
-          text: "3.2. **Sur demande** : les agents vocaux et les CRM construits sur mesure ne font pas partie de l'offre ci-dessus. Ils font l'objet d'un devis écrit, remis sous 24 heures après la demande.",
+          text: "3.2. **Sur demande**\u00a0: les agents vocaux et les CRM construits sur mesure ne font pas partie de l'offre ci-dessus. Ils font l'objet d'un devis écrit, remis sous 24 heures après la demande.",
         },
         {
           kind: 'p',
-          text: '3.3. **Briques supplémentaires** : un besoin hors catalogue est chiffré en « briques » (un automatisme livrable en deux jours de travail de Sablia au plus). Le prix est confirmé par écrit avant toute exécution. Au-delà de deux jours de travail, un devis séparé est établi.',
+          text: '3.3. **Briques supplémentaires**\u00a0: un besoin hors catalogue est chiffré en « briques » (un automatisme livrable en deux jours de travail de Sablia au plus). Le prix est confirmé par écrit avant toute exécution. Au-delà de deux jours de travail, un devis séparé est établi.',
         },
         {
           kind: 'p',
-          text: "3.4. **Exclusions** : sauf mention contraire du devis, sont exclus les licences et abonnements du Client (CRM, téléphonie, option de transcription, n8n, hébergement), la refonte du CRM, la migration de données existantes, la formation au-delà d'un rituel de 10 minutes, l'astreinte et les interventions hors heures ouvrées.",
+          text: "3.4. **Exclusions**\u00a0: sauf mention contraire du devis, sont exclus les licences et abonnements du Client (CRM, téléphonie, option de transcription, n8n, hébergement), la refonte du CRM, la migration de données existantes, la formation au-delà d'un rituel de 10 minutes, l'astreinte et les interventions hors heures ouvrées.",
         },
         {
           kind: 'p',
@@ -78,15 +79,15 @@ export const cgvV2 = {
       blocks: [
         {
           kind: 'p',
-          text: "5.1. Les prix sont exprimés en euros hors taxes : compte rendu d'appel, 1 490 € HT ; brique supplémentaire, 1 490 € HT (990 € HT pour une brique simple d'une journée).",
+          text: "5.1. Les prix sont exprimés en euros hors taxes\u00a0: compte rendu d'appel, 1 490 € HT\u00a0; brique supplémentaire, 1 490 € HT (990 € HT pour une brique simple d'une journée).",
         },
         {
           kind: 'p',
-          text: "5.2. Option d'installation sur un serveur dédié au nom du Client : 390 € HT, une fois.",
+          text: "5.2. Option d'installation sur un serveur dédié au nom du Client\u00a0: 390 € HT, une fois.",
         },
         {
           kind: 'p',
-          text: '5.3. Les prix sont hors taxes ; la TVA applicable est ajoutée au taux en vigueur à la date de la facture.',
+          text: '5.3. Les prix sont hors taxes\u00a0; la TVA applicable est ajoutée au taux en vigueur à la date de la facture.',
         },
         {
           kind: 'p',
@@ -124,7 +125,7 @@ export const cgvV2 = {
       blocks: [
         {
           kind: 'p',
-          text: '8.1. Sablia remet une recette écrite : ce qui a été livré, ce qui tourne, ce qui a été testé sur 5 appels réels mis à disposition par le Client.',
+          text: '8.1. Sablia remet une recette écrite\u00a0: ce qui a été livré, ce qui tourne, ce qui a été testé sur 5 appels réels mis à disposition par le Client.',
         },
         {
           kind: 'p',
@@ -132,7 +133,7 @@ export const cgvV2 = {
         },
         {
           kind: 'p',
-          text: '8.3. **Remboursement** : si, à la recette, le compte rendu ne fonctionne pas sur les 5 appels de test, le Client ne paie rien : les sommes versées lui sont intégralement remboursées sous 15 jours.',
+          text: '8.3. **Remboursement**\u00a0: si, à la recette, le compte rendu ne fonctionne pas sur les 5 appels de test, le Client ne paie rien\u00a0: les sommes versées lui sont intégralement remboursées sous 15 jours.',
         },
         {
           kind: 'p',
@@ -148,18 +149,21 @@ export const cgvV2 = {
       n: 9,
       title: 'Supervision et maintenance (optionnelle)',
       blocks: [
-        { kind: 'p', text: '9.1. Trois paliers mensuels, sans engagement, premier mois offert :' },
+        {
+          kind: 'p',
+          text: '9.1. Trois paliers mensuels, sans engagement, premier mois offert\u00a0:',
+        },
         {
           kind: 'ul',
           items: [
-            "**Socle, 149 € HT par mois** : surveillance des exécutions, reprise des échecs sous un jour ouvré, adaptation aux changements d'interface du CRM et de la téléphonie, une évolution mineure de prompt par mois, jusqu'à trois briques, jusqu'à 1 000 appels Claude par mois.",
-            "**Suivi, 390 € HT par mois** : le Socle, avec réponse sous 4 heures ouvrées, une évolution cadrée par mois, jusqu'à six briques, jusqu'à 3 000 appels Claude par mois.",
-            "**Partenaire, 790 € HT par mois** : le Suivi, avec joignabilité en semaine jusqu'à 20 h, deux évolutions cadrées par mois, jusqu'à 10 000 appels Claude par mois.",
+            "**Socle, 149 € HT par mois**\u00a0: surveillance des exécutions, reprise des échecs sous un jour ouvré, adaptation aux changements d'interface du CRM et de la téléphonie, une évolution mineure de prompt par mois, jusqu'à trois briques, jusqu'à 1 000 appels Claude par mois.",
+            "**Suivi, 390 € HT par mois**\u00a0: le Socle, avec réponse sous 4 heures ouvrées, une évolution cadrée par mois, jusqu'à six briques, jusqu'à 3 000 appels Claude par mois.",
+            "**Partenaire, 790 € HT par mois**\u00a0: le Suivi, avec joignabilité en semaine jusqu'à 20 h, deux évolutions cadrées par mois, jusqu'à 10 000 appels Claude par mois.",
           ],
         },
         {
           kind: 'p',
-          text: '9.2. Au-delà du volume inclus, une évolution cadrée coûte 390 € HT ; une brique supplémentaire au-delà du palier, 49 € HT par mois (Socle). Les appels Claude au-delà du plafond sont refacturés au réel, sans marge.',
+          text: '9.2. Au-delà du volume inclus, une évolution cadrée coûte 390 € HT\u00a0; une brique supplémentaire au-delà du palier, 49 € HT par mois (Socle). Les appels Claude au-delà du plafond sont refacturés au réel, sans marge.',
         },
         { kind: 'p', text: '9.3. Rien la nuit ni le week-end, dans aucun palier.' },
         {
@@ -208,7 +212,7 @@ export const cgvV2 = {
       blocks: [
         {
           kind: 'p',
-          text: "Chaque partie garde confidentielles les informations de l'autre. Pour les données personnelles traitées par la chaîne, le Client est responsable de traitement et Sablia agit comme sous-traitant : elle ne les traite que sur instruction du Client, pour la prestation, et supprime ses accès à la fin de la mission ou de la supervision. Seul le texte de l'appel est transmis au modèle d'IA ; selon les conditions du fournisseur, ces données ne servent pas à entraîner ses modèles par défaut et sont effacées de ses systèmes sous 30 jours.",
+          text: "Chaque partie garde confidentielles les informations de l'autre. Pour les données personnelles traitées par la chaîne, le Client est responsable de traitement et Sablia agit comme sous-traitant\u00a0: elle ne les traite que sur instruction du Client, pour la prestation, et supprime ses accès à la fin de la mission ou de la supervision. Seul le texte de l'appel est transmis au modèle d'IA\u00a0; selon les conditions du fournisseur, ces données ne servent pas à entraîner ses modèles par défaut et sont effacées de ses systèmes sous 30 jours.",
         },
       ],
     },
@@ -218,7 +222,7 @@ export const cgvV2 = {
       blocks: [
         {
           kind: 'p',
-          text: "Sablia est tenue d'une obligation de moyens. Sa responsabilité est plafonnée au montant hors taxes payé par le Client pour la prestation concernée. Les comptes rendus sont générés automatiquement et peuvent comporter des erreurs ou omissions ; Sablia ne répond ni des décisions commerciales prises sur leur base, ni des interruptions imputables à un service tiers (CRM, téléphonie, hébergement, fournisseur du modèle).",
+          text: "Sablia est tenue d'une obligation de moyens. Sa responsabilité est plafonnée au montant hors taxes payé par le Client pour la prestation concernée. Les comptes rendus sont générés automatiquement et peuvent comporter des erreurs ou omissions\u00a0; Sablia ne répond ni des décisions commerciales prises sur leur base, ni des interruptions imputables à un service tiers (CRM, téléphonie, hébergement, fournisseur du modèle).",
         },
       ],
     },
@@ -228,14 +232,14 @@ export const cgvV2 = {
       blocks: [
         {
           kind: 'p',
-          text: "Droit français. Recherche d'une solution amiable d'abord ; à défaut, compétence exclusive du tribunal de commerce de Paris.",
+          text: "Droit français. Recherche d'une solution amiable d'abord\u00a0; à défaut, compétence exclusive du tribunal de commerce de Paris.",
         },
       ],
     },
     {
       n: 16,
       title: 'Contact',
-      blocks: [{ kind: 'p', text: 'Toute question : brice@sablia.io.' }],
+      blocks: [{ kind: 'p', text: 'Toute question\u00a0: brice@sablia.io.' }],
     },
   ] as readonly CgvArticle[],
 }

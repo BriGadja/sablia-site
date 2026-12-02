@@ -66,8 +66,8 @@ export default function NewsletterView({ lettres }: { lettres: readonly Lettre[]
               <span className="nl-underline">L&apos;IA au travail</span>
             </h1>
             <p className="nl-lede">
-              Chaque mardi, la vidéo de la semaine poussée plus loin : le problème d&apos;entreprise
-              derrière, ce que dix minutes ne disent pas, et mon avis.
+              Chaque mardi, la vidéo de la semaine poussée plus loin&nbsp;: le problème
+              d&apos;entreprise derrière, ce que dix minutes ne disent pas, et mon avis.
             </p>
             <p className="nl-by">
               {/* biome-ignore lint/performance/noImgElement: static export, no image optimizer */}

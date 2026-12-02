@@ -16,7 +16,7 @@ export const WEBINAIRE_BAND = {
   href: '/webinaire',
   /** Quiet line: the « Échange de 30 minutes » booking, for visitors of another trade. */
   autre: {
-    lead: 'Un autre métier ?',
+    lead: 'Un autre métier\u00a0?',
     action: 'Réserver un échange de 30 minutes.',
   },
 } as const

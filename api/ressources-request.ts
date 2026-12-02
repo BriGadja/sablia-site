@@ -47,7 +47,7 @@ const MIN_ELAPSED_MS = 3000
 const DEDUP_WINDOW_MS = 10 * 60 * 1000
 const TIMEOUT_MS = 4000
 
-const PHONE_ERROR = 'Numéro de téléphone invalide (exemple : 06 12 34 56 78)'
+const PHONE_ERROR = 'Numéro de téléphone invalide (exemple\u00a0: 06 12 34 56 78)'
 
 /**
  * `null` = not a phone number. French numbers (`06…`, `+33 (0)6…`, `0033 6…`) come out as
@@ -221,9 +221,9 @@ export function leadRow(
       intention: wantsContact ? 'veut_un_echange' : 'ressource_seule',
       relance_date: wantsContact ? nextBusinessDay(now) : null,
       lead_date: now.toISOString().slice(0, 10),
-      project_details: `Ressource : ${ressource.titre}`,
+      project_details: `Ressource\u00a0: ${ressource.titre}`,
       next_action: wantsContact
-        ? `${contactAction} : a demandé à être contacté depuis /ressources/${value.slug}`
+        ? `${contactAction}\u00a0: a demandé à être contacté depuis /ressources/${value.slug}`
         : 'Aucun contact (téléchargement de ressource)',
       updated_by: 'sablia-site/api/ressources-request',
       updated_at: now.toISOString(),
@@ -248,8 +248,8 @@ const escapeHtml = (value: string) =>
 function contactLine(value: RessourceRequest): string | null {
   if (!value.contact) return null
   return value.telephone
-    ? `Vous avez demandé à être contacté : on vous appelle au ${displayPhone(value.telephone)} sous 24 h ouvrées.`
-    : 'Vous avez demandé à être contacté : on vous répond par mail sous 24 h ouvrées.'
+    ? `Vous avez demandé à être contacté\u00a0: on vous appelle au ${displayPhone(value.telephone)} sous 24 h ouvrées.`
+    : 'Vous avez demandé à être contacté\u00a0: on vous répond par mail sous 24 h ouvrées.'
 }
 
 export function mailPayload(
@@ -260,9 +260,9 @@ export function mailPayload(
   const promise = contactLine(value)
   const letter =
     newsletter === 'subscribed'
-      ? 'Vous recevrez la lettre du mardi : la vidéo de la semaine poussée plus loin.'
+      ? 'Vous recevrez la lettre du mardi\u00a0: la vidéo de la semaine poussée plus loin.'
       : newsletter === 'offer'
-        ? `Recevoir la lettre du mardi : ${NEWSLETTER_URL}`
+        ? `Recevoir la lettre du mardi\u00a0: ${NEWSLETTER_URL}`
         : null
   const text = [
     `Bonjour ${value.prenom},`,
@@ -271,11 +271,11 @@ export function mailPayload(
     '',
     ...ressource.fichiers.flatMap((f) => [f.nom, fileUrl(f.path), '']),
     ...(ressource.youtube_id
-      ? [`La vidéo : https://www.youtube.com/watch?v=${ressource.youtube_id}`, '']
+      ? [`La vidéo\u00a0: https://www.youtube.com/watch?v=${ressource.youtube_id}`, '']
       : []),
     ...(promise ? [promise, ''] : []),
     ...(letter ? [letter, ''] : []),
-    `Voir si ça marche chez vous, 30 min : ${BOOKING_URL}`,
+    `Voir si ça marche chez vous, 30 min\u00a0: ${BOOKING_URL}`,
     '',
     'Sablia',
   ].join('\n')
@@ -285,17 +285,17 @@ export function mailPayload(
     .join('')
   const html = [
     `<p>Bonjour ${escapeHtml(value.prenom)},</p>`,
-    `<p>Voici la ressource « ${escapeHtml(ressource.titre)} » :</p>`,
+    `<p>Voici la ressource « ${escapeHtml(ressource.titre)} »\u00a0:</p>`,
     `<ul>${items}</ul>`,
     ressource.youtube_id
-      ? `<p>La vidéo : <a href="https://www.youtube.com/watch?v=${encodeURIComponent(ressource.youtube_id)}">la regarder sur YouTube</a></p>`
+      ? `<p>La vidéo\u00a0: <a href="https://www.youtube.com/watch?v=${encodeURIComponent(ressource.youtube_id)}">la regarder sur YouTube</a></p>`
       : '',
     promise ? `<p>${escapeHtml(promise)}</p>` : '',
     newsletter === 'subscribed' && letter ? `<p>${escapeHtml(letter)}</p>` : '',
     newsletter === 'offer'
-      ? `<p>Recevoir la lettre du mardi : <a href="${NEWSLETTER_URL}">${NEWSLETTER_URL}</a></p>`
+      ? `<p>Recevoir la lettre du mardi\u00a0: <a href="${NEWSLETTER_URL}">${NEWSLETTER_URL}</a></p>`
       : '',
-    `<p>Voir si ça marche chez vous, 30 min : <a href="${BOOKING_URL}">réserver un créneau</a></p>`,
+    `<p>Voir si ça marche chez vous, 30 min\u00a0: <a href="${BOOKING_URL}">réserver un créneau</a></p>`,
     '<p>Sablia</p>',
   ].join('')
 
@@ -303,7 +303,7 @@ export function mailPayload(
     from: SENDER,
     to: [value.email],
     reply_to: INTERNAL_RECIPIENT,
-    subject: `Votre ressource Sablia : ${ressource.titre}`,
+    subject: `Votre ressource Sablia\u00a0: ${ressource.titre}`,
     text,
     html,
   }
@@ -318,18 +318,18 @@ export function internalMailPayload(
 ): MailPayload {
   const text = [
     `${value.prenom} <${value.email}> a demandé à être contacté.`,
-    `Téléphone : ${value.telephone ? displayPhone(value.telephone) : 'aucun, répondre par mail'}`,
-    `Ressource : ${ressource.titre} (/ressources/${value.slug})`,
+    `Téléphone\u00a0: ${value.telephone ? displayPhone(value.telephone) : 'aucun, répondre par mail'}`,
+    `Ressource\u00a0: ${ressource.titre} (/ressources/${value.slug})`,
     '',
-    leadId ? `Fiche CRM : ${leadId}` : 'Fiche CRM : ligne CRM non créée',
-    'Portail : https://app.sablia.io/leads',
+    leadId ? `Fiche CRM\u00a0: ${leadId}` : 'Fiche CRM\u00a0: ligne CRM non créée',
+    'Portail\u00a0: https://app.sablia.io/leads',
   ].join('\n')
 
   return {
     from: SENDER,
     to: [INTERNAL_RECIPIENT, ...extraRecipients],
     reply_to: value.email,
-    subject: `Demande de contact via une ressource : ${value.prenom}`,
+    subject: `Demande de contact via une ressource\u00a0: ${value.prenom}`,
     text,
   }
 }

@@ -109,7 +109,7 @@ export default function RessourceForm({ slug, titre }: RessourceFormProps) {
         <h3>C'est à vous</h3>
         <p>Le lien vous est aussi envoyé par mail, pour le retrouver plus tard.</p>
         {state.contact && (
-          <p>Vous avez demandé à être contacté : on revient vers vous sous 24 h ouvrées.</p>
+          <p>Vous avez demandé à être contacté&nbsp;: on revient vers vous sous 24 h ouvrées.</p>
         )}
         {state.files.length > 0 && (
           <ul className="files">

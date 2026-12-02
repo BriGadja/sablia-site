@@ -61,7 +61,7 @@ export default function PricingSection() {
               `Livré sous ${delay.days} jours calendaires à compter de la réception de vos accès.`,
             ]}
             fine={[
-              'Prix hors taxes ; la TVA applicable est ajoutée au taux en vigueur à la date de la facture.',
+              'Prix hors taxes\u00a0; la TVA applicable est ajoutée au taux en vigueur à la date de la facture.',
             ]}
           />
           <PriceCard
@@ -69,7 +69,7 @@ export default function PricingSection() {
             amount={`${price.monthlyHt}`}
             unit="€/mois"
             badge="Premier mois offert"
-            intro="Optionnel : l'offre se vend et fonctionne sans lui."
+            intro="Optionnel&nbsp;: l'offre se vend et fonctionne sans lui."
             bullets={recurring.covers}
             fine={[recurring.terms, recurring.exit]}
           />

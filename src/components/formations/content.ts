@@ -4,7 +4,7 @@
 export const META = {
   title: "L'IA au travail, formation à Claude pour votre équipe · Sablia",
   description:
-    "Trois jours dans vos locaux, jusqu'à 12 personnes : votre équipe apprend Claude sur ses propres dossiers, avec ses règles sur les données. Le devis suit un échange gratuit de 30 minutes.",
+    "Trois jours dans vos locaux, jusqu'à 12 personnes\u00a0: votre équipe apprend Claude sur ses propres dossiers, avec ses règles sur les données. Le devis suit un échange gratuit de 30 minutes.",
 } as const
 
 export const FIN = {

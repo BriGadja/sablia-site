@@ -7,4 +7,4 @@ export const NDA_LINE =
   "Enregistrée sous le numéro 28760834576. Cet enregistrement ne vaut pas agrément de l'Etat."
 
 /** Credit of the six photos of the 9 October 2026 session (legal notice, « Crédits »). */
-export const PHOTO_CREDIT = 'Photos : école Noésia, 9 octobre 2026'
+export const PHOTO_CREDIT = 'Photos\u00a0: école Noésia, 9 octobre 2026'

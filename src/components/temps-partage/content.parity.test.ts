@@ -222,7 +222,7 @@ describe('offer parity: § Conditions', () => {
     const opening = capture(
       CONDITION_BULLETS[1],
       /^Prix d'ouverture : (\d[\d ]*) € HT par mois pour les (\w+) premières entreprises/,
-      "Prix d'ouverture : N € HT par mois pour les N premières entreprises",
+      "Prix d'ouverture\u00a0: N € HT par mois pour les N premières entreprises",
     )
     expect(amount(opening[1])).toBe(CONDITIONS.price.openingHt)
     expect(FR_NUMBERS[opening[2]]).toBe(CONDITIONS.price.openingCount)
@@ -465,7 +465,7 @@ describe('offer parity: the questions quote the meeting script', () => {
     return squash(found.a)
   }
 
-  it("answers « Deux jours par mois, c'est assez ? » with the script's objection answer, the oral extra day left out", () => {
+  it("answers « Deux jours par mois, c'est assez\u00a0? » with the script's objection answer, the oral extra day left out", () => {
     const quote = squash(
       capture(
         SCRIPT,
@@ -479,12 +479,12 @@ describe('offer parity: the questions quote the meeting script', () => {
       .filter((sentence) => !sentence.includes('€'))
       .join(' ')
     expect(said).toContain('deux jours suffisent')
-    expect(answerTo("Deux jours par mois, c'est assez ?")).toBe(said)
+    expect(answerTo("Deux jours par mois, c'est assez\u00a0?")).toBe(said)
   })
 
   // Script § 6 « Le temps », then the mail bullet of § Chaque mois ensuite; the only words of the
   // page's own are the joint « et » and « quand vous en avez » (offer-page review F6b N1).
-  it("answers « Combien de temps ça prend à mon équipe ? » with the script's « Le temps » answer and the mail bullet of the offer", () => {
+  it("answers « Combien de temps ça prend à mon équipe\u00a0? » with the script's « Le temps » answer and the mail bullet of the offer", () => {
     const said = squash(
       capture(SCRIPT, /^- \*\*Le temps\*\*\s*:\s*«\s*(.+?)\s*»\s*$/m, 'Le temps', SCRIPT_PATH)[1],
     )
@@ -498,13 +498,13 @@ describe('offer parity: the questions quote the meeting script', () => {
       'Vos questions par mail, ...',
     )
     expect(said.endsWith('.')).toBe(true)
-    expect(answerTo('Combien de temps ça prend à mon équipe ?')).toBe(
+    expect(answerTo('Combien de temps ça prend à mon équipe\u00a0?')).toBe(
       `${said.slice(0, -1)}, et vos ${asked} quand vous en avez, ${reply}`,
     )
   })
 
-  it('answers « Quelle différence avec un consultant IA ? » with what I do, from the offer and the script', () => {
-    const answer = answerTo('Quelle différence avec un consultant IA ?')
+  it('answers « Quelle différence avec un consultant IA\u00a0? » with what I do, from the offer and the script', () => {
+    const answer = answerTo('Quelle différence avec un consultant IA\u00a0?')
     const sources: readonly (readonly [string, string])[] = [
       [bullets(section('Le premier mois'))[0], "l'étape qui coince"],
       [bullets(section('Le premier mois'))[1], 'avant la fin du mois'],

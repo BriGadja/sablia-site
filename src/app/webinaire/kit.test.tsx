@@ -108,7 +108,9 @@ describe('/webinaire/kit: the buttons', () => {
     const user = userEvent.setup()
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     const first = KIT.prompts.items[0]
-    await user.click(screen.getByRole('button', { name: `${KIT.prompts.copy} : ${first.title}` }))
+    await user.click(
+      screen.getByRole('button', { name: `${KIT.prompts.copy}\u00a0: ${first.title}` }),
+    )
     await act(async () => {})
     expect(writeText).toHaveBeenCalledWith(first.text)
     expect(screen.getByText(KIT.prompts.copied)).toBeTruthy()

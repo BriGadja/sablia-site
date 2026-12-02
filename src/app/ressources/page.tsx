@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
   path: '/ressources',
-  title: 'Ressources : les templates de nos vidéos · Sablia',
+  title: 'Ressources\u00a0: les templates de nos vidéos · Sablia',
   description:
     "Chaque vidéo Sablia montre une automatisation en direct et laisse le workflow, le schéma et le mode d'emploi pour la refaire chez vous.",
 })
@@ -29,7 +29,7 @@ export default async function RessourcesPage() {
             <h1>Les templates de nos vidéos</h1>
             <p className="v2-ressources-lead">
               Chaque vidéo montre une automatisation en direct et laisse derrière elle ce qu'il faut
-              pour la refaire chez vous : le workflow, le schéma, le mode d'emploi.
+              pour la refaire chez vous&nbsp;: le workflow, le schéma, le mode d'emploi.
             </p>
           </div>
 

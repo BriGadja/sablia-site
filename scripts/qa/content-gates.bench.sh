@@ -30,7 +30,15 @@ mk etape "Quand l'étape de vente avance"; expect 1 'banned-etape-de-vente' etap
 mk etape2 "Quand l’étape de vente avance"; expect 1 'banned-etape-de-vente' etape2
 mk emdash-proof 'x'; printf '<section class="proof-strip"><p>Un chiffre — un fait</p></section>' >>"$T/emdash-proof/index.html"; expect 1 'em-dash-proof' emdash-proof
 mk emdash-llms 'x'; printf 'Une phrase — avec tiret\n' >>"$T/emdash-llms/llms.txt"; expect 1 'em-dash-proof' emdash-llms
-mk emdash-ok 'Un tiret — hors surface de preuve'; expect 0 - emdash-ok
+mk emdash-any 'Un tiret — hors surface de preuve'; expect 1 'em-dash' emdash-any
+mkdir -p "$T/emdash-hub/ressources"; mk emdash-hub 'x'; cp "$T/emdash-hub/index.html" "$T/emdash-hub/ressources/a.html"
+sed -i 's|<p>x</p>|<p>Texte du registre — écrit par le hub</p>|' "$T/emdash-hub/ressources/a.html"; expect 0 - emdash-hub
+mk frsp-colon 'Prix : sur devis'; expect 1 'fr-space' frsp-colon
+mk frsp-question 'Combien ça coûte ? Le devis suit'; expect 1 'fr-space' frsp-question
+mk frsp-end 'Vraiment !'; expect 1 'fr-space' frsp-end
+mk frsp-inline '<strong>Durée</strong> : trois jours'; expect 1 'fr-space' frsp-inline
+mk frsp-nbsp 'Prix&nbsp;: sur devis. Combien&nbsp;? Vraiment&#8239;! Oui&nbsp;; non'; expect 0 - frsp-nbsp
+mk frsp-code '<code>a ? b : c</code> et https://sablia.io/?t=1 et 12:30'; expect 0 - frsp-code
 for h in fonts.googleapis.com fonts.gstatic.com youtube.com/embed/abc youtube.com/iframe_api i.ytimg.com/vi/x; do
   k="host-$(tr '/.' '__' <<<"$h")"; mk "$k" 'x'; printf '<link href="https://%s">' "$h" >>"$T/$k/index.html"; expect 1 'third-party-host' "$k"; done
 mk ma 'x'; printf '<script src="/m/a.js"></script>' >>"$T/ma/index.html"; expect 1 'umami-static' ma

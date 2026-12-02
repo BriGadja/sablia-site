@@ -24,7 +24,7 @@ const css = readFileSync(join(__dirname, 'mensuel.css'), 'utf8')
 
 const LINES = [
   "Un outil de plus en service chaque mois, en commençant par l'étape qui coince.",
-  "Votre équipe s'en sert : rien de technique à apprendre.",
+  "Votre équipe s'en sert\u00a0: rien de technique à apprendre.",
   'Tout est installé dans vos comptes, et vos données restent chez vous.',
 ]
 

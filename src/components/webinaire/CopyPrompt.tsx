@@ -35,7 +35,7 @@ export function CopyPrompt({ text, label }: { text: string; label: string }) {
     <button
       type="button"
       className="wbn-copy"
-      aria-label={`${KIT.prompts.copy} : ${label}`}
+      aria-label={`${KIT.prompts.copy}\u00a0: ${label}`}
       onClick={async () => {
         if (await writeClipboard(text)) {
           setCopied(true)

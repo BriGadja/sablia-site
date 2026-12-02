@@ -8,7 +8,10 @@
 # banned-rand (« RAND », case-sensitive), banned-iapreneurs, banned-etape-de-vente, em-dash-proof (em dash in llms.txt or inside an
 # element whose id/class contains proof|preuve|temoignage), third-party-host (fonts.googleapis, fonts.gstatic, youtube.com/embed,
 # youtube.com/iframe_api, i.ytimg.com), umami-static (/m/a.js in static HTML), a-confirmer, foreign-email (any address but
-# brice@sablia.io, in text or hrefs), banned-name (--names), no-html (no HTML under <dir>: a gate that read nothing is red).
+# brice@sablia.io, in text or hrefs), banned-name (--names), no-html (no HTML under <dir>: a gate that read nothing is red),
+# em-dash (any em dash in the visible text) and fr-space (a plain space, not a no-break one, before : ; ? or !), both on the
+# pages this repo writes: ressources/ and lettre/ carry the hub's register text and are left to the hub's own gates; <code> and
+# <pre> are skipped by fr-space.
 # Text rules read the visible text and meta content (scripts and styles stripped, so CSS « width:80% » never trips them).
 # Exit 0 clean, 1 on any FAIL, 2 on bad usage.
 set -u
@@ -42,6 +45,8 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-
 FILE_TLD = {"png", "webp", "jpg", "jpeg", "svg", "gif", "avif", "css", "js", "ico", "woff", "woff2"}
 OWN = "brice@sablia.io"
 PROOF = re.compile(r"proof|preuve|temoignage|témoignage", re.I)
+FR_SPACE = re.compile(r"(?:^|(?<=\S)) [:;?!](?=\s|$|[»\"'’)\].,])")
+HUB_TEXT = ("ressources/", "lettre/")
 VOID = {"br", "img", "input", "meta", "link", "hr", "source", "area", "base", "col", "embed", "wbr", "track", "param"}
 
 
@@ -50,6 +55,7 @@ class Extract(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.text, self.attrs, self.proof, self.skip, self.stack = [], [], [], 0, []
+        self.nodes = []  # (text node, inside <code>/<pre>)
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag in ("script", "style"):
@@ -72,6 +78,7 @@ class Extract(HTMLParser):
         if self.skip:
             return
         self.text.append(d)
+        self.nodes.append((d, any(t in ("code", "pre") for t, _ in self.stack)))
         if any(p for _, p in self.stack):
             self.proof.append(d)
 
@@ -109,6 +116,12 @@ for p in files:
     for m in FIG.finditer(text): fail("banned-figure", rel, text, m)
     for rule, rx in TEXT_RULES:
         for m in rx.finditer(text): fail(rule, rel, text, m)
+    if not rel.startswith(HUB_TEXT):
+        for m in re.finditer("—", text): fail("em-dash", rel, text, m)
+        for d, code in ex.nodes:
+            if code: continue
+            d = html.unescape(d)
+            for m in FR_SPACE.finditer(d): fail("fr-space", rel, d, m)
     ptxt = " ".join(ex.proof)
     for m in re.finditer("—", ptxt): fail("em-dash-proof", rel, ptxt, m)
     for label, needle in RAW_HOSTS:

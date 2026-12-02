@@ -164,7 +164,7 @@ export function Automatisations() {
           <ul>
             {JOBS.map((j, i) => (
               <li key={j.label}>
-                {j.label} : {j.request} Claude utilise {j.context.join(', ')}.{' '}
+                {j.label}&nbsp;: {j.request} Claude utilise {j.context.join(', ')}.{' '}
                 {j.outputs.map((o) => `${o.title} (${o.sub}).`).join(' ')} {SCENE_TEXT[i].join(' ')}
               </li>
             ))}

@@ -144,3 +144,79 @@ describe('ConsentBanner: taking the choice back (footer « Gérer mes choix »)'
     expect(reload).toHaveBeenCalledTimes(1)
   })
 })
+
+/** A phone (under 640 px) for `matchMedia`; any other query does not match. */
+const asPhone = () =>
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query.includes('max-width: 639'),
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }))
+
+describe('ConsentBanner: phones and keyboards (t-20261027-24, t-20261111-30, t-20261202-09)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    document.documentElement.style.scrollPaddingBottom = ''
+  })
+
+  it('on a phone, waits for the first scroll so the first screen (the four home doors) stays clear', () => {
+    asPhone()
+    render(<ConsentBanner />)
+    expect(screen.queryByRole('region', { name: /confidentialité/i })).toBeNull()
+    act(() => {
+      window.dispatchEvent(new Event('scroll'))
+    })
+    expect(screen.getByRole('region', { name: /confidentialité/i })).toBeTruthy()
+  })
+
+  it('on a phone, a keyboard visitor gets it at the first key, before any focus can hide under it', () => {
+    asPhone()
+    render(<ConsentBanner />)
+    act(() => {
+      fireEvent.keyDown(document, { key: 'Tab' })
+    })
+    expect(screen.getByRole('region', { name: /confidentialité/i })).toBeTruthy()
+  })
+
+  it('on a phone, « Gérer mes choix » still opens it at once', () => {
+    asPhone()
+    writeConsent(false)
+    render(<ConsentBanner />)
+    act(() => requestConsentBanner())
+    expect(screen.getByRole('region', { name: /confidentialité/i })).toBeTruthy()
+  })
+
+  it('carries no em dash in its visitor text', () => {
+    render(<ConsentBanner />)
+    const region = screen.getByRole('region', { name: /confidentialité/i })
+    expect(region.textContent).not.toContain('—')
+  })
+
+  it('keeps the page scrollable past it: focused footer links never end under the banner', () => {
+    render(<ConsentBanner />)
+    expect(document.documentElement.style.scrollPaddingBottom).not.toBe('')
+    // The page also ends below the banner, so its last footer links can scroll out from under it.
+    expect(document.body.style.paddingBottom).not.toBe('')
+    fireEvent.click(refuse())
+    expect(document.documentElement.style.scrollPaddingBottom).toBe('')
+    expect(document.body.style.paddingBottom).toBe('')
+  })
+
+  it('draws the focus ring in signal gold on its ink ground (the global #835A0C ring is 2.95:1 there)', () => {
+    const base = readFileSync(join(__dirname, '../../app/base.css'), 'utf8')
+    const override = /([^{}]*)\{\s*outline-color:\s*#D9A441 !important;\s*\}/.exec(base)
+    expect(override?.[1]).toContain('.v2-consent :focus-visible')
+  })
+
+  it('on a phone, says the purpose in one short sentence, the full text from 640 px', () => {
+    render(<ConsentBanner />)
+    const region = screen.getByRole('region', { name: /confidentialité/i })
+    expect(region.querySelector('.v2-consent-short')?.textContent).toContain(
+      'vos clics et vos défilements',
+    )
+    expect(region.querySelector('.v2-consent-long')?.textContent).toContain('sans cookie')
+    const css = readFileSync(join(__dirname, 'consent.css'), 'utf8')
+    expect(css).toMatch(/\.v2-consent-long \{[^}]*display:\s*none/)
+  })
+})

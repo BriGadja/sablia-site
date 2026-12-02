@@ -5,7 +5,7 @@
   "path": "/offres/compte-rendu-appel/hubspot",
   "seo": {
     "title": "Compte rendu d'appel dans le CRM de test, installé pour vous",
-    "description": "Page de gabarit pour les tests : elle montre où atterrit le compte rendu, comment la relance est créée et ce qu'il faut côté abonnement."
+    "description": "Page de gabarit pour les tests\u00a0: elle montre où atterrit le compte rendu, comment la relance est créée et ce qu'il faut côté abonnement."
   },
   "hero": {
     "title": "Le compte rendu de chaque appel, écrit dans le CRM de test",
@@ -55,15 +55,15 @@
   ],
   "faq": [
     {
-      "q": "Première question fictive du gabarit ?",
+      "q": "Première question fictive du gabarit\u00a0?",
       "a": "Première réponse fictive, assez longue pour occuper une ligne entière dans le gabarit."
     },
     {
-      "q": "Deuxième question fictive du gabarit ?",
+      "q": "Deuxième question fictive du gabarit\u00a0?",
       "a": "Deuxième réponse fictive, tout aussi inoffensive que la première."
     },
     {
-      "q": "Troisième question fictive du gabarit ?",
+      "q": "Troisième question fictive du gabarit\u00a0?",
       "a": "Troisième réponse fictive qui complète le minimum de trois questions."
     }
   ]
