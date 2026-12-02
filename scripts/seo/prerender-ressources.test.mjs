@@ -331,6 +331,7 @@ describe('routes manifest', () => {
         '/webinaire/merci',
         '/webinaire/apres-reservation',
         '/webinaire/questionnaire',
+        '/webinaire/kit',
         '/thank-you',
       ],
     )

@@ -9,6 +9,8 @@
  * its base « 7 réponses sur 23 participants »), nothing borrowed from a competitor's titles or pages.
  */
 
+import { site } from '@/lib/site'
+
 /** The session the form registers for. `slug` is the one `api/webinaire.ts` writes. */
 export const SESSION = {
   slug: '2026-12-03',
@@ -31,6 +33,7 @@ export const PATHS = {
   merci: '/webinaire/merci',
   apresReservation: '/webinaire/apres-reservation',
   questionnaire: '/webinaire/questionnaire',
+  kit: '/webinaire/kit',
 } as const
 
 export const CONTACT_EMAIL = 'brice@sablia.io'
@@ -430,3 +433,94 @@ export const NEXT_WEBINAR_BANNER = {
   cta: "S'inscrire",
   href: '/webinaire',
 }
+
+// ── /webinaire/kit ────────────────────────────────────────────────────────────
+
+/**
+ * `/webinaire/kit`: where the QR code of the closing slide lands (Brice, 02/12). The same single door
+ * as the deck (the 30-minute call, its own `utm_content=kit`), then, visible and honest, the skip
+ * link to the documents: no form, no email gate, no price, no programme, no other offer. The four
+ * prompts are the text of the hub's `session/chat-fin-de-seance.md`, the four rules slide 13 of the
+ * deck. The PDFs are copies of the hub's `session/doc-*.pdf`, served from `public/webinaire/kit/`.
+ */
+export const KIT_BOOKING_URL = `${site.formationBookingUrl}?utm_source=webinaire&utm_medium=qr&utm_campaign=webinaire-2026-12-03&utm_content=kit`
+
+export const KIT = {
+  meta: {
+    title: 'Le kit de la séance · Webinaire Sablia',
+    description:
+      'Les quatre documents fictifs, les quatre consignes et les quatre règles du webinaire du 3 décembre 2026.',
+  },
+  eyebrow: 'Webinaire du 3 décembre',
+  title: 'Le kit de la séance',
+  lede: 'Les quatre documents fictifs des démonstrations, les quatre consignes à copier et les quatre règles pour votre équipe.',
+  booking: 'Parler de mon projet avec Brice (30 min, gratuit)',
+  skip: { label: 'Passer, je veux juste les documents', href: '#documents' },
+  documents: {
+    title: 'Les quatre documents',
+    note: "Documents fictifs, écrits pour la séance : la commune, l'opération, les entreprises, les personnes et les montants sont inventés.",
+    download: 'Télécharger le PDF',
+    items: [
+      {
+        key: 'note-vocale',
+        title: 'Note vocale après une réunion de chantier',
+        file: '/webinaire/kit/doc-1-note-vocale-chantier.pdf',
+      },
+      {
+        key: 'dce',
+        title: 'Extrait de DCE : règlement, CCAP, CCTP général',
+        file: '/webinaire/kit/doc-2-dce-extrait.pdf',
+      },
+      {
+        key: 'cctp-dpgf',
+        title: 'CCTP et DPGF du lot 05, menuiseries intérieures',
+        file: '/webinaire/kit/doc-3-cctp-dpgf-lot-05.pdf',
+      },
+      {
+        key: 'offres',
+        title: 'Les cinq offres reçues pour le lot 05',
+        file: '/webinaire/kit/doc-4-offres-lot-05.pdf',
+      },
+    ],
+  },
+  prompts: {
+    title: 'Les quatre consignes',
+    line: 'À copier telles quelles dans votre outil, avec le document.',
+    copy: 'Copier',
+    copied: 'Copié',
+    items: [
+      {
+        key: 'compte-rendu',
+        title: "Compte rendu d'une note vocale",
+        text: 'Voici la transcription de ma note vocale après la réunion de chantier. Fais-en un compte rendu par lot, puis un tableau des actions : qui, quoi, pour quand. S\'il manque un responsable ou une date, écris "à préciser". N\'ajoute rien qui ne soit pas dans la note.',
+      },
+      {
+        key: 'synthese-dce',
+        title: "Synthèse d'un DCE",
+        text: "Voici un extrait de DCE. Fais-en une synthèse d'une page pour décider si on répond : dates limites, délais, visite, pièces à remettre, critères de jugement, pénalités. Chaque point cite sa pièce et son article. Signale les contradictions entre pièces et ce qui n'est pas précisé. N'ajoute rien.",
+      },
+      {
+        key: 'ecarts',
+        title: 'Écarts CCTP et DPGF',
+        text: "Voici le CCTP et la DPGF du lot 05. Compare-les : ce qui est décrit au CCTP sans poste dans la DPGF, ce qui est dans la DPGF sans description au CCTP, ce qui diffère entre les deux. Pour chaque écart, cite l'article et le poste, et la question à trancher. Aucun avis technique.",
+      },
+      {
+        key: 'offres',
+        title: 'Tableau des offres',
+        text: "Voici cinq offres pour le lot 05. Fais un tableau poste par poste selon la DPGF, en recopiant les montants tels qu'ils sont écrits, sans les recalculer. Pour chaque offre, signale les postes manquants, les réserves, les options, HT ou TTC, et le délai. Ne classe pas les offres, ne recommande personne.",
+      },
+    ],
+  },
+  rules: {
+    title: 'Quatre règles pour commencer',
+    items: [
+      "Relire les noms, les dates et les responsables avant d'envoyer un compte rendu.",
+      "Chaque point d'une synthèse cite sa pièce et son article, et on en ouvre quelques-uns.",
+      "Un écart entre CCTP et DPGF devient une question pour la maîtrise d'œuvre.",
+      "Les montants se vérifient dans l'offre, et une vraie offre ne part jamais dans un outil public.",
+    ],
+  },
+  ownership: 'Avant de coller un vrai document : à qui appartient ce fichier ?',
+  again: 'Pour appliquer ces règles à vos propres dossiers :',
+  home: "Retour à l'accueil",
+} as const
