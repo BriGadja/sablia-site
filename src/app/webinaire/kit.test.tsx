@@ -44,13 +44,30 @@ describe('/webinaire/kit: the static HTML', () => {
     expect(html).toContain('id="documents"')
   })
 
-  it('carries the four PDFs, the four prompts with a copy button each, the four rules and the ownership line', () => {
-    const pdfs = html.match(/href="\/webinaire\/kit\/doc-[1-4][a-z0-9-]*\.pdf"/g) ?? []
-    expect(new Set(pdfs).size).toBe(4)
+  it('carries every file grouped by demo, the four prompts with a copy button each, the four rules and the ownership line', () => {
+    const groups = KIT.documents.groups
+    expect(groups.map((g) => g.key)).toEqual(['demo-1', 'demo-2', 'demo-3', 'demo-4'])
+    for (const g of groups) {
+      expect(body).toContain(text(g.title))
+      expect(body).toContain(text(g.line))
+      for (const f of g.files) expect(html).toContain(`href="${f.file}" download=""`)
+    }
+    expect(html).not.toMatch(/doc-3-cctp-dpgf-lot-05|doc-4-offres-lot-05/)
+    expect(groups[2].files.map((f) => f.file.split('.').pop())).toEqual(['docx', 'pdf', 'xlsx'])
+    expect(groups[3].files).toHaveLength(6)
     for (const p of KIT.prompts.items) expect(body).toContain(text(p.text))
     expect(html.match(/class="wbn-copy"/g)).toHaveLength(4)
     for (const r of KIT.rules.items) expect(body).toContain(text(r))
     expect(body).toContain('à qui appartient ce fichier ?')
+  })
+
+  it('updates prompts 3 and 4 to the rebuilt demos (slides 8 and 10)', () => {
+    const [, , third, fourth] = KIT.prompts.items
+    expect(third.text).toMatch(
+      /Écris une ligne par écart dans l'onglet Questions à la maîtrise d'œuvre\.$/,
+    )
+    expect(fourth.text).toMatch(/^Voici cinq offres pour le lot 05, dans cinq formats différents\./)
+    expect(fourth.text).toContain('critères du dossier de consultation')
   })
 
   it('has no form, no email field, no price and no other offer', () => {
@@ -58,10 +75,16 @@ describe('/webinaire/kit: the static HTML', () => {
     expect(body).not.toMatch(/€|\bprix\b|tarif|programme|formation|responsable IA/i)
   })
 
-  it('serves the four PDFs as real files under public/', () => {
-    for (const d of KIT.documents.items) {
-      const bytes = readFileSync(join(process.cwd(), 'public', d.file))
-      expect(bytes.subarray(0, 5).toString()).toBe('%PDF-')
+  it('serves every file as a real file under public/: PDF magic for .pdf, zip magic for .docx and .xlsx', () => {
+    for (const g of KIT.documents.groups) {
+      for (const f of g.files) {
+        const bytes = readFileSync(join(process.cwd(), 'public', f.file))
+        const magic = f.file.endsWith('.pdf') ? '%PDF-' : 'PK\u0003\u0004'
+        expect([f.file, bytes.subarray(0, magic.length).toString('latin1')]).toEqual([
+          f.file,
+          magic,
+        ])
+      }
     }
   })
 })

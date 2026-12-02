@@ -960,11 +960,10 @@
       list-style: none;
     }
     .wbn-card.wbn-file {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px 16px;
-      padding: 20px 24px;
+      padding: 24px;
+    }
+    .wbn-card .wbn-file-line {
+      margin-top: 10px;
     }
     .wbn-file-num {
       display: inline-flex;
@@ -981,12 +980,13 @@
       font-weight: 400;
       color: #131620;
     }
-    .wbn-file-title {
-      flex: 1 1 14em;
-      min-width: 0;
-      font-size: 17px;
-      line-height: 1.4;
-      color: #131620;
+    .wbn-file-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
     }
     .wbn-card .wbn-file-link {
       display: inline-flex;
