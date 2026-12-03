@@ -451,15 +451,22 @@ export const KIT = {
   meta: {
     title: 'Le kit de la séance · Webinaire Sablia',
     description:
-      'Les documents fictifs, les quatre consignes et les quatre règles du webinaire du 3 décembre 2026.',
+      'Les documents fictifs, les consignes et les quatre règles du webinaire du 3 décembre 2026.',
   },
   eyebrow: 'Webinaire du 3 décembre',
   title: 'Le kit de la séance',
-  lede: 'Les documents fictifs des quatre démonstrations, les quatre consignes à copier et les quatre règles pour votre équipe.',
+  lede: 'Les documents fictifs des quatre démonstrations, les consignes à copier et les quatre règles pour votre équipe.',
   booking: 'Parler de mon projet avec Brice (30 min, gratuit)',
   skip: { label: 'Passer, je veux juste les documents', href: '#documents' },
   documents: {
     title: 'Les documents des quatre démonstrations',
+    all: {
+      line: 'Tout le kit en un fichier : les documents rangés par démo, et les consignes en PDF avec, pour chaque démo, la situation et ce que vous devez obtenir.',
+      files: [
+        { label: 'Tout le kit (zip)', file: '/webinaire/kit/kit-webinaire-bureaux-etudes.zip' },
+        { label: 'Les consignes (PDF)', file: '/webinaire/kit/consignes-kit-webinaire.pdf' },
+      ],
+    },
     note: "Documents fictifs, écrits pour la séance\u00a0: la commune, l'opération, les entreprises, les personnes et les montants sont inventés.",
     groups: [
       {
@@ -472,9 +479,21 @@ export const KIT = {
       },
       {
         key: 'demo-2',
-        title: "Démo 2 · L'extrait de DCE",
-        line: 'Le règlement de la consultation, le CCAP et le CCTP général, en extrait.',
-        files: [{ label: 'Extrait de DCE (PDF)', file: '/webinaire/kit/doc-2-dce-extrait.pdf' }],
+        title: 'Démo 2 · Le projet du bureau',
+        line: "Le dossier de consultation et les quatre fichiers du bureau d'études Calvelle Ingénierie, à réunir dans un projet Claude avec la consigne du projet.",
+        files: [
+          { label: 'Dossier de consultation (PDF)', file: '/webinaire/kit/doc-2-dce-extrait.pdf' },
+          { label: 'Fiche du bureau (PDF)', file: '/webinaire/kit/calvelle-fiche-bureau.pdf' },
+          { label: 'Plan de charge (Excel)', file: '/webinaire/kit/calvelle-plan-de-charge.xlsx' },
+          {
+            label: 'Études en cours (Excel)',
+            file: '/webinaire/kit/calvelle-etudes-en-cours.xlsx',
+          },
+          {
+            label: 'Suivi des honoraires (Excel)',
+            file: '/webinaire/kit/calvelle-suivi-honoraires.xlsx',
+          },
+        ],
       },
       {
         key: 'demo-3',
@@ -492,7 +511,7 @@ export const KIT = {
       {
         key: 'demo-4',
         title: 'Démo 4 · Les cinq offres du lot 05',
-        line: "Cinq entreprises, cinq façons de répondre\u00a0: deux DPGF remplies, un devis, un courrier, un mail. Les critères sont dans l'extrait de DCE de la démo 2.",
+        line: 'Cinq entreprises, cinq façons de répondre\u00a0: deux DPGF remplies, un devis, un courrier, un mail. Les critères sont dans le dossier de consultation de la démo 2.',
         files: [
           {
             label: 'Offre 1, DPGF remplie (Excel)',
@@ -517,8 +536,8 @@ export const KIT = {
     ],
   },
   prompts: {
-    title: 'Les quatre consignes',
-    line: 'À copier telles quelles dans votre outil, avec le document.',
+    title: 'Les consignes des quatre démos',
+    line: 'À copier telles quelles dans votre outil, avec les documents. Pour la démo 2, la consigne du projet va dans les instructions du projet, puis les deux questions dans une conversation.',
     copy: 'Copier',
     copied: 'Copié',
     items: [
@@ -528,9 +547,19 @@ export const KIT = {
         text: 'Voici la transcription de ma note vocale après la réunion de chantier. Fais-en un compte rendu par lot, puis un tableau des actions\u00a0: qui, quoi, pour quand. S\'il manque un responsable ou une date, écris "à préciser". N\'ajoute rien qui ne soit pas dans la note.',
       },
       {
-        key: 'synthese-dce',
-        title: "Synthèse d'un DCE",
-        text: "Voici un extrait de DCE. Fais-en une synthèse d'une page pour décider si on répond\u00a0: dates limites, délais, visite, pièces à remettre, critères de jugement, pénalités. Chaque point cite sa pièce et son article. Signale les contradictions entre pièces et ce qui n'est pas précisé. N'ajoute rien.",
+        key: 'projet-instructions',
+        title: 'Démo 2 · La consigne du projet',
+        text: "Tu aides la direction de Calvelle Ingénierie, bureau d'études, à piloter ses missions. Tu t'appuies uniquement sur les fichiers du projet. 1. Chaque information cite sa source : le nom du fichier et l'onglet. Pour le dossier de consultation, la pièce et l'article (exemple : RC, article 1.4). 2. Tu ne fais aucun calcul : ni addition, ni soustraction, ni pourcentage, ni estimation. Les charges, heures, marges et montants se lisent dans les fichiers, tels qu'ils y sont écrits. Si un chiffre utile n'y est pas, tu le dis. 3. Ce qui n'est pas dans les fichiers, y compris un article cité par une pièce mais absent du dossier, s'écrit \"non fourni\", mot pour mot. Tu ne le complètes jamais avec ce que tu sais par ailleurs, et tu dis ce qu'il faudrait demander pour l'avoir. 4. Tu signales les contradictions entre pièces, sans choisir laquelle a raison. 5. Tu ne décides pas à la place du gérant. Tu présentes ce qui tient, ce qui coince, les options possibles et ce qui manque. La décision lui revient. Réponds en français, directement dans la conversation, sans créer de document. Court et lisible sur un écran partagé.",
+      },
+      {
+        key: 'projet-consultation',
+        title: 'Démo 2 · La fiche de la consultation',
+        text: "Fais la fiche de la consultation de la salle des Tilleuls, pour l'équipe et pour la commune : dates limites, délais, visite, pièces à remettre, critères de jugement, pénalités. Puis liste ce qui cloche dans notre dossier avant que les entreprises le trouvent.",
+      },
+      {
+        key: 'projet-mission',
+        title: 'Démo 2 · La mission tient-elle ?',
+        text: "Le chantier de Valmorin démarre en janvier : qui on met dessus pour l'analyse des offres (décembre) puis le visa et le suivi de chantier (janvier à mai), est-ce que ça tient avec nos études en cours, la mission reste-t-elle rentable avec les heures prévues, faut-il un renfort ou décaler une étude ?",
       },
       {
         key: 'ecarts',

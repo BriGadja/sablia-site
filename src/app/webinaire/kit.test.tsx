@@ -56,27 +56,30 @@ describe('/webinaire/kit: the static HTML', () => {
     expect(groups[2].files.map((f) => f.file.split('.').pop())).toEqual(['docx', 'pdf', 'xlsx'])
     expect(groups[3].files).toHaveLength(6)
     for (const p of KIT.prompts.items) expect(body).toContain(text(p.text))
-    expect(html.match(/class="wbn-copy"/g)).toHaveLength(4)
+    expect(html.match(/class="wbn-copy"/g)).toHaveLength(KIT.prompts.items.length)
+    expect(KIT.prompts.items).toHaveLength(6)
+    for (const f of KIT.documents.all.files) expect(html).toContain(`href="${f.file}" download=""`)
     for (const r of KIT.rules.items) expect(body).toContain(text(r))
     expect(body).toContain('à qui appartient ce fichier ?')
   })
 
   it('updates prompts 3 and 4 to the rebuilt demos (slides 8 and 10)', () => {
-    const [, , third, fourth] = KIT.prompts.items
-    expect(third.text).toMatch(
+    const third = KIT.prompts.items.find((p) => p.key === 'ecarts')
+    const fourth = KIT.prompts.items.find((p) => p.key === 'offres')
+    expect(third?.text).toMatch(
       /Écris une ligne par écart dans l'onglet Questions à la maîtrise d'œuvre\.$/,
     )
-    expect(fourth.text).toMatch(/^Voici cinq offres pour le lot 05, dans cinq formats différents\./)
-    expect(fourth.text).toContain('critères du dossier de consultation')
+    expect(fourth?.text).toMatch(/^Voici cinq offres pour le lot 05, dans cinq formats différents\./)
+    expect(fourth?.text).toContain('critères du dossier de consultation')
   })
 
   it('has no form, no email field, no price and no other offer', () => {
     expect(html).not.toMatch(/<form|type="email"|<input/)
-    expect(body).not.toMatch(/€|\bprix\b|tarif|programme|formation|responsable IA/i)
+    expect(body).not.toMatch(/€|\bprix\b|tarif|programme|\bformations?\b|responsable IA/i)
   })
 
   it('serves every file as a real file under public/: PDF magic for .pdf, zip magic for .docx and .xlsx', () => {
-    for (const g of KIT.documents.groups) {
+    for (const g of [...KIT.documents.groups, KIT.documents.all]) {
       for (const f of g.files) {
         const bytes = readFileSync(join(process.cwd(), 'public', f.file))
         const magic = f.file.endsWith('.pdf') ? '%PDF-' : 'PK\u0003\u0004'
