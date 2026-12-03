@@ -19,9 +19,9 @@ afterEach(() => {
 })
 
 const STEPS = [
-  "Demi-journée 1, avec la direction : vos cas d'usage et vos règles sur les données.",
-  'Demi-journées 2 à 5, par métier : chaque équipe travaille sur ses dossiers réels.',
-  'Demi-journée 6 : la mesure « après » et le plan de formation.',
+  "Demi-journée 1, avec la direction\u00a0: vos cas d'usage et vos règles sur les données.",
+  'Demi-journées 2 à 5, par métier\u00a0: chaque équipe travaille sur ses dossiers réels.',
+  'Demi-journée 6\u00a0: la mesure « après » et le plan de formation.',
 ]
 
 describe('static HTML (SSR content rule)', () => {

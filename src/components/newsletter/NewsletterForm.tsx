@@ -188,7 +188,7 @@ export default function NewsletterForm({ announceFirstIssue }: { announceFirstIs
   ) {
     const message =
       view.kind === 'pending'
-        ? "Si cette adresse n'est pas déjà inscrite, un mail vient de partir : cliquez sur son lien pour confirmer."
+        ? "Si cette adresse n'est pas déjà inscrite, un mail vient de partir\u00a0: cliquez sur son lien pour confirmer."
         : view.kind === 'queued'
           ? QUEUED
           : view.kind === 'subscribed'
@@ -288,7 +288,7 @@ export default function NewsletterForm({ announceFirstIssue }: { announceFirstIs
 
         {view.kind === 'error' && (
           <p role="alert" className="nl-err">
-            L&apos;inscription n&apos;a pas abouti : écrivez à{' '}
+            L&apos;inscription n&apos;a pas abouti&nbsp;: écrivez à{' '}
             <a href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
         )}

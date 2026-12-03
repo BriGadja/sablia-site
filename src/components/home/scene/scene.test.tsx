@@ -46,11 +46,11 @@ describe('content', () => {
   it('writes the « 40 s » line per case, with no figure for the call case', () => {
     expect(CALL_LINES[0]).toEqual({
       figure: null,
-      text: 'Appel passé sur votre téléphonie (Ringover, Aircall) : Claude lit la transcription, rien à dicter.',
+      text: 'Appel passé sur votre téléphonie (Ringover, Aircall)\u00a0: Claude lit la transcription, rien à dicter.',
     })
     expect(CALL_LINES[1]?.figure).toBe('40 s')
     expect(CALL_LINES[1]?.text).toBe(
-      'Note vocale dictée, fiche remplie 40 secondes plus tard : mesuré sur notre démo HubSpot.',
+      'Note vocale dictée, fiche remplie 40 secondes plus tard\u00a0: mesuré sur notre démo HubSpot.',
     )
   })
 
@@ -63,7 +63,7 @@ describe('content', () => {
     const z = derive(0, callFinal())
     expect(z.fields.every((f) => f.on)).toBe(true)
     expect(z.taskOn).toBe(true)
-    expect(z.claudeStatus).toBe('Fait : fiche à jour')
+    expect(z.claudeStatus).toBe('Fait\u00a0: fiche à jour')
     expect(z.steps.map((s) => s.cls)).toEqual(['done', 'done', 'done', 'done'])
   })
 
@@ -164,7 +164,7 @@ describe('Scene', () => {
     await tick(1500)
     expect(container.querySelectorAll('.pp-q').length).toBeGreaterThan(0)
     await tick(14000)
-    expect(container.textContent).toContain('Fait : fiche à jour')
+    expect(container.textContent).toContain('Fait\u00a0: fiche à jour')
     expect(container.querySelectorAll('.st4.done').length).toBe(4)
     await tick(4100)
     expect(container.querySelector('.pp.fade')).not.toBeNull()
@@ -193,7 +193,7 @@ describe('Scene', () => {
     const { container } = mountInView()
     await tick(3000)
     fireEvent.click(screen.getByRole('button', { name: 'Pause' }))
-    expect(container.textContent).toContain('Fait : fiche à jour')
+    expect(container.textContent).toContain('Fait\u00a0: fiche à jour')
     fireEvent.click(screen.getByRole('button', { name: 'Reprendre' }))
     await tick(10)
     expect(container.textContent).toContain("En attente de l'appel")

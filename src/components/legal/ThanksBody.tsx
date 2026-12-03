@@ -15,8 +15,8 @@ export function ThanksBody() {
       <div className="v2-thanks-next">
         <h2>Prochaine étape</h2>
         <p>
-          Réservez un échange gratuit de 30 minutes : vous nous parlez de votre CRM et de ce que
-          vous avez déjà essayé, nous vous disons par où commencer.
+          Réservez un échange gratuit de 30 minutes&nbsp;: vous nous parlez de votre CRM et de ce
+          que vous avez déjà essayé, nous vous disons par où commencer.
         </p>
         <Cta size="lg" arrow />
       </div>

@@ -28,8 +28,8 @@ export default function AudienceStrip() {
           <div className="case">
             <h3>Vous n'en avez pas</h3>
             <p>
-              Nous le construisons avec vous : un tableur bien tenu, un CRM du marché configuré, ou
-              un outil sur mesure. Chiffré sous 24 heures, hors de cette offre.
+              Nous le construisons avec vous&nbsp;: un tableur bien tenu, un CRM du marché
+              configuré, ou un outil sur mesure. Chiffré sous 24 heures, hors de cette offre.
             </p>
           </div>
         </div>

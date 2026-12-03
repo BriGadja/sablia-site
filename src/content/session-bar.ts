@@ -17,12 +17,12 @@ export function barShownOn(pathname: string | null): boolean {
 
 const day = SESSION.date.replace(/\s+\d{4}$/, '') // « Jeudi 3 décembre »
 const hour = /\d{1,2} h/.exec(SESSION.hours)?.[0] ?? '' // « 12 h »
-const sector = SESSION.title.split(' : ')[0] // « Bureaux d'études »
+const sector = SESSION.title.split('\u00a0: ')[0] // « Bureaux d'études »
 
 export const BAR = {
   aria: 'Prochain webinaire',
   label: 'Webinaire gratuit',
-  text: `${day} à ${hour} : « ${SESSION.title} »`,
+  text: `${day} à ${hour}\u00a0: « ${SESSION.title} »`,
   textShort: `${day}, ${hour} · ${sector.charAt(0).toLowerCase()}${sector.slice(1)}`,
   cta: "Je m'inscris",
   href: PATHS.page,

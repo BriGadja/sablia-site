@@ -24,7 +24,7 @@ export default function ProofStrip() {
         <Eyebrow>Ce qui vous protège</Eyebrow>
         <h2 className="h2">Vous seriez le premier client de cette offre.</h2>
         <p className="sub">
-          À la place d'une liste de références : trois points sur lesquels vous appuyer.
+          À la place d'une liste de références&nbsp;: trois points sur lesquels vous appuyer.
         </p>
         <dl className="proof-list">
           {PROOF_ITEMS.map((item) => (
@@ -38,8 +38,8 @@ export default function ProofStrip() {
           <div className="proof-demo">
             <Eyebrow>La chaîne, filmée</Eyebrow>
             <p className="sub">
-              Quarante-cinq secondes : une note vocale dictée depuis un téléphone, et la fiche du
-              CRM qui se remplit.
+              Quarante-cinq secondes&nbsp;: une note vocale dictée depuis un téléphone, et la fiche
+              du CRM qui se remplit.
             </p>
             <a className="quiet-link" href={PROOF_DEMO_URL} rel="noreferrer" target="_blank">
               Voir la démonstration

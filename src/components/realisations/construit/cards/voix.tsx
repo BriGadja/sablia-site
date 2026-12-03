@@ -3,7 +3,7 @@ import { type CardProps, outline, panel } from '../types'
 const BARS = [10, 22, 30, 16, 34, 24, 12, 28, 36, 18, 14, 30, 26, 10, 20, 32, 16, 12]
 const QUOTES = [
   '« Je vous propose mardi à 10 h. »',
-  '« Mercredi 14 h 30, ça vous va ? »',
+  '« Mercredi 14 h 30, ça vous va\u00a0? »',
   "« Jeudi 9 h, c'est noté. »",
 ]
 const SLOTS = ['Mar. 10:00', 'Mer. 14:30', 'Jeu. 09:00']

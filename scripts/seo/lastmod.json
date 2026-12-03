@@ -1,51 +1,51 @@
 {
   "/": {
     "lastmod": "2026-12-02",
-    "hash": "sha256:078ab308f88b3cc46ac9a77ce3bbbcec413f3ff35fea46be82535359b55d8edd"
+    "hash": "sha256:28bc8eb853a4899de25879b0d89b58b36c578eca0a16c0f45bf83ae682af220f"
   },
   "/mentions-legales": {
-    "lastmod": "2026-11-12",
-    "hash": "sha256:bbf1f6c08f1ecccda260fbce579e1c00d8b2521938ebdebc7a94843c5d198986"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:eef18f87a1b7fd09bb0b5f23bfff8c9fe56f1b33fb37d267d0a8a94a167739dc"
   },
   "/politique-confidentialite": {
     "lastmod": "2026-12-02",
-    "hash": "sha256:cc5d116906c9995189df3ee15878ed928b1a375a95fe56172fb5f0e14697c584"
+    "hash": "sha256:b24452e3b1ce0ff4dda495c1baa8dedbe218279c1d7c79d977cac8511eeaa20a"
   },
   "/cgv": {
     "lastmod": "2026-12-02",
-    "hash": "sha256:b1ec5b34949da388abecb0b3f42675f8d438ad9206ae556bd8b5ae9932cadcbe"
+    "hash": "sha256:c43cf022a4ca16153dfd7a17cceca08b229d7e79320554f7bf0a4b58383f220f"
   },
   "/guides/integrer-l-ia-dans-votre-entreprise": {
-    "lastmod": "2026-11-12",
-    "hash": "sha256:e2e8e5e9140cfba37d27c1b23c9051984033b92b37586ac4aa174183767ff0f7"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:eebeff96acd46d8cc8f2659d24733172a59b1a22eb5bf4e8face18ab2d830de1"
   },
   "/offres/compte-rendu-appel": {
-    "lastmod": "2026-11-01",
-    "hash": "sha256:838a94ef1cd9a039d86856e70c3fbffea7f3252bc35d809a3c83230172c2e4ff"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:8f02def1015cd71e1a370707f9eea57ba087d660eff02970794dcd9c612aa835"
   },
   "/ressources": {
     "lastmod": "2026-12-02",
-    "hash": "sha256:b7992172e267c3dc15daa7160e957bbf0ef6149f31a98e0af13e52c6d068a509"
+    "hash": "sha256:dfa35605c550c94f29e341399fd765064f91d01e4cfbab5d931eb4527d73f1ab"
   },
   "/offres/compte-rendu-appel/zoho": {
-    "lastmod": "2026-10-26",
-    "hash": "sha256:a0055481f99826b7d2878860ab743d61ac28a7cf6d9ffe077e9a9a06f9b4cbd2"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:dd3098c787f4a3f355190c581495170edc250ab231821e5d533aee86a77972a5"
   },
   "/offres/compte-rendu-appel/pipedrive": {
-    "lastmod": "2026-10-26",
-    "hash": "sha256:3c9ed2de0c618d51c53cec979210144fbfcfee4d8d14ddd7426f13fe990a1ab8"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:1b9191789ec51724e538c21adce9f5a6ed9b9faf2753e746d183dd5e418b0ed7"
   },
   "/offres/compte-rendu-appel/salesforce": {
-    "lastmod": "2026-10-26",
-    "hash": "sha256:208dbf6e46f32e75cfc7c8a92526a7f28b4944a8357052bc4bc46b4e8688e9a1"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:24ff2a127835ae7e3720bb462ffca875a3eb5df74fb7679b689a7ef5e03bf4ab"
   },
   "/offres/compte-rendu-appel/hubspot": {
-    "lastmod": "2026-10-26",
-    "hash": "sha256:abea29fa3293ea0a92e07de0943fccd8c9c7986478f87899581abb60a190dfac"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:983aaf23fa226e0cb62befb5fdd7b5283cd410b2fce3f7abd42a5d2b30abb884"
   },
   "/formations": {
-    "lastmod": "2026-11-13",
-    "hash": "sha256:249547c93f5c25fa9d1b2b1e2672a2be220cf2b84910e657fd87ba4d484f2702"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:00f442b8ea3ec6ddf1badbd4ee182c369e40961455a916902823347cb258d244"
   },
   "/offres/compte-rendu-appel/google-sheets": {
     "lastmod": "2026-10-26",
@@ -56,23 +56,23 @@
     "hash": "sha256:a9e1d10f0eee2e41fd0fcfa06efef6af4da26ba87b6edbb8056e75ab9fd1ce2e"
   },
   "/newsletter": {
-    "lastmod": "2026-11-17",
-    "hash": "sha256:cefbf084791afb04b31d046c25c2c87d8a6f38c6668ff8cb9846a8e7d6f87ab9"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:1f27225c71368c85721174ca0ba01607662e91e176f236d013a1b2ee10b8ebf7"
   },
   "/webinaire": {
     "lastmod": "2026-12-02",
-    "hash": "sha256:fec82c17579a80fd85fc6c8917e7fef2383617dc047dd4030b67b88eda4e5fb0"
+    "hash": "sha256:0d21293eff1dce51f2ce023d452326093db13affee04bc5914c1b64a0e4853d7"
   },
   "/realisations": {
-    "lastmod": "2026-11-13",
-    "hash": "sha256:60825675ddc40bb88ec9461a16704d50b1c74a12a997fb43dd678d63479a6aba"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:69ccb3e1dfd0c5641e8a6469fc2c1ef58a41f01612f5aab3f843a139de826039"
   },
   "/responsable-ia-externalise": {
-    "lastmod": "2026-11-13",
-    "hash": "sha256:339cca1330154937da69509e71f118dfe3c2f8d33f94aa636f5c73cf28e5cfd4"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:183b26a8b48a0a4bc2ba0682e772f6c5dd148a8eba82187328f0474996d0f040"
   },
   "/conferences": {
-    "lastmod": "2026-11-13",
-    "hash": "sha256:62830a29f45a1edc2fb9da3b14d356ddd432d93d3cbc21cb067a3d21016d0006"
+    "lastmod": "2026-12-02",
+    "hash": "sha256:edb0b85af5dbb8ac703d78b0454220ca31f014eb9c0282bdbd88db80992bc3e0"
   }
 }

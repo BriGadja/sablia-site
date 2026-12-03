@@ -134,7 +134,7 @@ describe('Top, hero of the site', () => {
     expect(rest).toHaveLength(0)
     expect(first.tagName).toBe('A')
     expect(first.getAttribute('href')).toBe('/webinaire')
-    expect(first.textContent).toBe('Prochain webinaire : jeudi 3 décembre')
+    expect(first.textContent).toBe('Prochain webinaire\u00a0: jeudi 3 décembre')
     expect(second.matches('button[data-cta-book]')).toBe(true)
     expect(second.textContent).toBe('Réserver 30 min')
     fireEvent.click(second)
@@ -147,7 +147,7 @@ describe('Top, hero of the site', () => {
     at(BEFORE)
     const day = SESSION.date.replace(/\s+\d{4}$/, '')
     expect(content.HERO.cta.webinaire).toBe(
-      `Prochain webinaire : ${day.charAt(0).toLowerCase()}${day.slice(1)}`,
+      `Prochain webinaire\u00a0: ${day.charAt(0).toLowerCase()}${day.slice(1)}`,
     )
   })
 

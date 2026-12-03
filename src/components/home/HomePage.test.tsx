@@ -46,7 +46,7 @@ const ORDER = [
   'fin',
 ]
 const ANCHORS = ['top', 'offre', 'derriere', 'videos', 'faq', 'fin']
-const WEBINAR_LINK = 'Pas encore prêt ? Le webinaire gratuit du jeudi 3 décembre.'
+const WEBINAR_LINK = 'Pas encore prêt\u00a0? Le webinaire gratuit du jeudi 3 décembre.'
 
 function at(now: Date) {
   vi.useFakeTimers({ now, toFake: ['Date'] })
@@ -171,7 +171,7 @@ function textNodes(node: Node, out: string[] = []): string[] {
 }
 
 const SAYS_PRICE = /\bprix\b|tarif/i
-const PRICE_FAQ = FAQS.find((f) => f.q === 'Combien ça coûte ?')
+const PRICE_FAQ = FAQS.find((f) => f.q === 'Combien ça coûte\u00a0?')
 /** The price answer's text nodes: its words around the link to the offer page (K6 review, tel-6). */
 const PRICE_FAQ_NODES = (() => {
   const a = PRICE_FAQ?.a ?? 'missing FAQ answer'

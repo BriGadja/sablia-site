@@ -32,7 +32,7 @@ export const PROOF_DEMO_URL: string | null = null
  * switches everywhere at once. Any divergent wording on a single surface fails the hub guard.
  */
 export const DOGFOODING_LINE =
-  'La chaîne que nous vendons, nous sommes en train de la brancher sur nos propres rendez-vous : nos comptes rendus commerciaux seront écrits par elle, pas à la main.'
+  'La chaîne que nous vendons, nous sommes en train de la brancher sur nos propres rendez-vous\u00a0: nos comptes rendus commerciaux seront écrits par elle, pas à la main.'
 
 /** Canonical wording of the founder's background. Never "DSI" as a job title. */
 export const FOUNDER_LINE =

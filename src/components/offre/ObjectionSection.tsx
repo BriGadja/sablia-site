@@ -8,7 +8,7 @@ import { of1 } from '@/content/of1'
  * Brice kept this line as it stands on 2026-09-07. No figure, no implied study.
  */
 const CLOSING_LINE =
-  "Ce n'est pas le prix du modèle qui bloque : c'est la peur de l'installer, et l'inconnu qui va avec."
+  "Ce n'est pas le prix du modèle qui bloque\u00a0: c'est la peur de l'installer, et l'inconnu qui va avec."
 
 export default function ObjectionSection() {
   return (

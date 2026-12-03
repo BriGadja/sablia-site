@@ -27,6 +27,10 @@ if (!existsSync(OF1_PATH)) {
 
 const RAW = readFileSync(OF1_PATH, 'utf8')
 
+/** The site sets French typography (a no-break space before : ; ? !); the hub file keeps plain spaces. */
+const fr = (text: string): string =>
+  text.replace(/(\S) ([:;?!])(?=$|[\s»"'’)\].,]|[:;?!])/g, '$1\u00a0$2')
+
 /** Minimal `key: value` frontmatter reader : no new dependency for ten flat lines. */
 function frontmatter(source: string): Record<string, string> {
   const block = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)
@@ -162,7 +166,7 @@ describe('OF-1 parity: body', () => {
       .map((line) => line.trim())
       .filter((line) => line.length > 0)
       .join(' ')
-    expect(paragraph).toBe(of1.guarantee)
+    expect(fr(paragraph)).toBe(of1.guarantee)
   })
 
   it('lists the same number of included items', () => {
@@ -198,11 +202,11 @@ function bullets(body: string): string[] {
 
 describe('OF-1 parity: the prose the page displays', () => {
   it('renders the included items word for word', () => {
-    expect(bullets(section(RAW, 'Ce qui est inclus'))).toEqual([...of1.included])
+    expect(bullets(section(RAW, 'Ce qui est inclus')).map(fr)).toEqual([...of1.included])
   })
 
   it('renders the excluded items word for word', () => {
-    expect(bullets(section(RAW, 'Ce qui est EXCLU'))).toEqual([...of1.excluded])
+    expect(bullets(section(RAW, 'Ce qui est EXCLU')).map(fr)).toEqual([...of1.excluded])
   })
 
   /**
@@ -310,7 +314,7 @@ describe('OF-1 parity: the paragraphs the page displays', () => {
   it('renders the promise word for word', () => {
     // The hero subtitle spells OF-1's « recap + tâche » out as « recap et tâche ». That is the
     // only licence: any other rewriting of the promise turns this RED.
-    expect(paragraphs(section(RAW, 'Promesse'))[0].replace(' + ', ' et ')).toBe(of1.promise)
+    expect(fr(paragraphs(section(RAW, 'Promesse'))[0].replace(' + ', ' et '))).toBe(of1.promise)
   })
 
   it('renders the audience sentence word for word', () => {
@@ -325,7 +329,7 @@ describe('OF-1 parity: the paragraphs the page displays', () => {
     )
     if (found === undefined)
       throw new Error(`OF-1 no longer carries the « Dans les deux cas » consent paragraph`)
-    expect(found).toBe(of1.noRecording)
+    expect(fr(found)).toBe(of1.noRecording)
   })
 
   it('renders the recurring coverage bullets word for word', () => {

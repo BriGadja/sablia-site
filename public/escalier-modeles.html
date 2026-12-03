@@ -123,7 +123,7 @@
 
   <section class="devoirs">
     <h2>Vos devoirs</h2>
-    <p>Collez ce prompt dans Claude Code pour que chacun de vos skills lance le bon modèle par défaut — et arrêtez de faire tourner Opus pour de la recherche web.</p>
+    <p>Collez ce prompt dans Claude Code pour que chacun de vos skills lance le bon modèle par défaut, et arrêtez de faire tourner Opus pour de la recherche web.</p>
     <pre id="promptText"></pre>
     <button class="copy-btn" id="copyBtn">Copier le prompt</button>
   </section>
@@ -133,12 +133,12 @@
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="r-name">
     <div class="modal-card">
       <button class="modal-close" id="modalClose" aria-label="Fermer">✕</button>
-      <h3 id="r-name">—</h3>
-      <p class="r-desc" id="r-desc">—</p>
-      <span class="r-price" id="r-price">—</span>
+      <h3 id="r-name">…</h3>
+      <p class="r-desc" id="r-desc">…</p>
+      <span class="r-price" id="r-price">…</span>
       <svg id="radar-svg" viewBox="-46 0 352 268" role="img" aria-label="Radar du modèle"></svg>
       <p class="r-note" id="r-note" hidden></p>
-      <p class="disclaimer">Estimation pédagogique — pas un benchmark officiel</p>
+      <p class="disclaimer">Estimation pédagogique, pas un benchmark officiel</p>
     </div>
   </div>
 
@@ -162,9 +162,9 @@
   /* ---------- données ---------- */
   const AXES = ['Raisonnement','Vitesse','Économie','Contexte','Autonomie'];
   const MODELS = [
-    { key:'fable', order:4, name:'Fable 5', desc:'le plus capable — théorique',
+    { key:'fable', order:4, name:'Fable 5', desc:'le plus capable, théorique',
       price:'10$ / 50$ par M tokens · entrée / sortie', mult:'×10', fill:100, dashed:true, ribbon:true,
-      note:"Suspendu le 12 juin 2026 — directive d'export US visant les ressortissants étrangers (risque de jailbreak). Coupé pour tous les clients par conformité. Inaccessible en France aujourd'hui. On suit l'actu.",
+      note:"Suspendu le 12 juin 2026 : directive d'export US visant les ressortissants étrangers (risque de jailbreak). Coupé pour tous les clients par conformité. Inaccessible en France aujourd'hui. On suit l'actu.",
       values:[5,3,1,4,5],
       acts:[['plan','planification complexe'],['marathon','exécution longue durée']] },
     { key:'opus', order:3, name:'Opus 4.8', desc:'le raisonneur · cheval de trait agentique',
@@ -188,7 +188,7 @@
     const acts=m.acts.map(([ic,lab])=>`<div class="act"><svg viewBox="0 0 24 24">${ICONS[ic]}</svg><span>${lab}</span></div>`).join('');
     const btn=document.createElement('button');
     btn.className='step'; btn.dataset.key=m.key; btn.dataset.order=m.order;
-    btn.setAttribute('aria-label', m.name+' — voir la fiche');
+    btn.setAttribute('aria-label', m.name+', voir la fiche');
     btn.innerHTML=`
       <div class="cost"><div class="track"><div class="fill" style="height:${m.fill}%"></div></div><div class="mult">${m.mult}</div></div>
       <div class="body">
@@ -240,7 +240,7 @@
   let step=4;
   const stepBtn=document.getElementById('stepBtn'),allBtn=document.getElementById('allBtn');
   const apply=()=>steps.forEach(t=>t.classList.toggle('hidden',(+t.dataset.order)>step));
-  const label=()=>stepBtn.textContent= step>=4?'Révéler marche par marche':`Révéler — ${step}/4`;
+  const label=()=>stepBtn.textContent= step>=4?'Révéler marche par marche':`Révéler : ${step}/4`;
   stepBtn.addEventListener('click',()=>{step=(step>=4)?1:step+1;apply();label();});
   allBtn.addEventListener('click',()=>{step=4;apply();label();});
 
@@ -251,7 +251,7 @@
 2. Pour chaque skill, classe la tâche : MÉCANIQUE (lecture, recherche web, résumé, classification, extraction, statut, parking de notes) ou RAISONNEMENT (planification, architecture, debug de cause racine, écriture/revue de code, décisions stratégiques).
 3. Propose pour chacun :
    - model: → "haiku" pour les skills purement mécaniques. Laisse SANS champ model (= hérite du modèle de session) pour les skills de raisonnement. N'épingle JAMAIS un gros modèle vers le haut : ça se périme à chaque nouvelle sortie.
-   - effort: → "low" pour les skills mécaniques (verrouillé bas, quelle que soit la session). Laisse SANS champ effort pour le raisonnement : le skill hérite alors de l'effort de la session (xhigh si tu lances ta session en xhigh). N'écris un effort en dur que pour forcer un niveau coûte que coûte — y compris "medium", qui paraît neutre mais écrase en réalité un effort de session relevé à la main.
+   - effort: → "low" pour les skills mécaniques (verrouillé bas, quelle que soit la session). Laisse SANS champ effort pour le raisonnement : le skill hérite alors de l'effort de la session (xhigh si tu lances ta session en xhigh). N'écris un effort en dur que pour forcer un niveau coûte que coûte, y compris "medium", qui paraît neutre mais écrase en réalité un effort de session relevé à la main.
 4. Montre-moi d'abord un TABLEAU récap (skill | type de tâche | model proposé | effort proposé | pourquoi) AVANT toute modification.
 5. Après ma validation seulement, applique les changements dans les frontmatters.`;
   document.getElementById('promptText').textContent=PROMPT;

@@ -101,7 +101,7 @@ export function LeadScene({ s }: { s: FlowState }) {
         {s.lMsg < 0 && <span style={{ color: '#61677A' }}>En attente d'un nouveau lead…</span>}
         {s.lMsg >= 0 && (
           <span key={s.lMsg} className="rise">
-            <b>{TEAM[LEADS[s.lMsg].m].name} reçoit</b> : {msgText(s.lMsg)}. Rien à ressaisir.
+            <b>{TEAM[LEADS[s.lMsg].m].name} reçoit</b>&nbsp;: {msgText(s.lMsg)}. Rien à ressaisir.
           </span>
         )}
       </div>

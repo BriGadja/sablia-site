@@ -63,7 +63,7 @@ const TIMEOUT_MS = 4000
 export const TAILLES = ['1', '2-9', '10-49', '50-249', '250+'] as const
 export const USAGES_IA = ['jamais', 'essai', 'chaque_semaine', 'tous_les_jours'] as const
 
-const PHONE_ERROR = 'Numéro de téléphone invalide (exemple : 06 12 34 56 78)'
+const PHONE_ERROR = 'Numéro de téléphone invalide (exemple\u00a0: 06 12 34 56 78)'
 
 const RequestSchema = z
   .object({
@@ -157,7 +157,7 @@ export function leadRow(value: WebinaireRequest, now = new Date()) {
     intention: value.rappel_consent ? 'veut_un_echange' : 'ressource_seule',
     relance_date: null,
     lead_date: now.toISOString().slice(0, 10),
-    project_details: `Webinaire ${SESSION_SLUG} : ${value.fonction}, taille ${value.taille}, IA : ${value.usage_ia}`,
+    project_details: `Webinaire ${SESSION_SLUG}\u00a0: ${value.fonction}, taille ${value.taille}, IA\u00a0: ${value.usage_ia}`,
     next_action: value.rappel_consent
       ? 'Inscrit au webinaire, a accepté d’être rappelé(e)'
       : 'Inscrit au webinaire, aucun rappel demandé',

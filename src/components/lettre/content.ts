@@ -18,5 +18,5 @@ export const LETTRE = {
 export const NUMEROS = {
   eyebrow: 'Les numéros',
   title: 'Les lettres déjà parues',
-  empty: "Aucun numéro n'est encore paru : je publie ici chaque lettre le mardi de son envoi.",
+  empty: "Aucun numéro n'est encore paru\u00a0: je publie ici chaque lettre le mardi de son envoi.",
 } as const

@@ -25,13 +25,13 @@ export const SPREADSHEET_PAGES: Record<SpreadsheetSlug, SpreadsheetPage> = {
     tool: 'Google Sheets',
     path: crmPath('google-sheets'),
     seo: {
-      title: "Compte rendu d'appel dans Google Sheets : fiche et relance automatiques",
+      title: "Compte rendu d'appel dans Google Sheets\u00a0: fiche et relance automatiques",
       description:
-        'Votre suivi commercial vit dans un Google Sheets ? Chaque appel y laisse son compte rendu et sa relance, sans que le commercial ouvre la feuille.',
+        'Votre suivi commercial vit dans un Google Sheets\u00a0? Chaque appel y laisse son compte rendu et sa relance, sans que le commercial ouvre la feuille.',
     },
     hero: {
       title: 'Google Sheets rempli après chaque appel.',
-      lead: "Votre CRM est un Google Sheets ? L'offre le couvre, au même prix qu'un CRM du marché. La chaîne écrit le compte rendu de l'appel et la relance dans votre feuille, et le commercial n'a pas à l'ouvrir.",
+      lead: "Votre CRM est un Google Sheets\u00a0? L'offre le couvre, au même prix qu'un CRM du marché. La chaîne écrit le compte rendu de l'appel et la relance dans votre feuille, et le commercial n'a pas à l'ouvrir.",
     },
     blocks: [
       {
@@ -40,29 +40,29 @@ export const SPREADSHEET_PAGES: Record<SpreadsheetSlug, SpreadsheetPage> = {
       },
       {
         heading: 'Deux façons de téléphoner, une seule feuille',
-        body: "Vos commerciaux appellent depuis une téléphonie d'entreprise comme Ringover ou Aircall : la variante A lit le transcript que cette téléphonie produit déjà. Ils appellent depuis un portable classique : la variante B leur demande trente secondes de note vocale en raccrochant. Dans les deux cas, nous ne faisons jamais enregistrer un appel à votre place.",
+        body: "Vos commerciaux appellent depuis une téléphonie d'entreprise comme Ringover ou Aircall\u00a0: la variante A lit le transcript que cette téléphonie produit déjà. Ils appellent depuis un portable classique\u00a0: la variante B leur demande trente secondes de note vocale en raccrochant. Dans les deux cas, nous ne faisons jamais enregistrer un appel à votre place.",
       },
       {
         heading: 'Une feuille qui existe et qui vit',
-        body: "Nous ne vendons pas le CRM, nous le remplissons : la feuille doit déjà être tenue par votre équipe. Les accès nous sont confiés au cadrage de 30 minutes. Reprendre vos données existantes dans une autre structure ne fait pas partie de l'offre.",
+        body: "Nous ne vendons pas le CRM, nous le remplissons\u00a0: la feuille doit déjà être tenue par votre équipe. Les accès nous sont confiés au cadrage de 30 minutes. Reprendre vos données existantes dans une autre structure ne fait pas partie de l'offre.",
       },
       {
-        heading: 'Pas de feuille tenue, pas de CRM ?',
-        body: 'Nous pouvons le construire avec vous : un tableur bien tenu, un CRM du marché configuré pour vous, ou un outil sur mesure. Cela ne fait pas partie de cette offre et se chiffre à part, sous 24 heures.',
+        heading: 'Pas de feuille tenue, pas de CRM\u00a0?',
+        body: 'Nous pouvons le construire avec vous\u00a0: un tableur bien tenu, un CRM du marché configuré pour vous, ou un outil sur mesure. Cela ne fait pas partie de cette offre et se chiffre à part, sous 24 heures.',
         warn: true,
       },
     ],
     faq: [
       {
-        q: 'Mon CRM est un Google Sheets : est-ce couvert ?',
-        a: `Oui. Google Sheets figure parmi les outils couverts, aux conditions de l'offre : ${price}, livré en ${of1.delay.days} jours, remboursé si cela ne tourne pas sur vos 5 appels de test.`,
+        q: 'Mon CRM est un Google Sheets\u00a0: est-ce couvert\u00a0?',
+        a: `Oui. Google Sheets figure parmi les outils couverts, aux conditions de l'offre\u00a0: ${price}, livré en ${of1.delay.days} jours, remboursé si cela ne tourne pas sur vos 5 appels de test.`,
       },
       {
-        q: "Et si mon outil n'est ni un tableur ni un CRM de la liste ?",
+        q: "Et si mon outil n'est ni un tableur ni un CRM de la liste\u00a0?",
         a: 'Un autre outil ouvert aux intégrations, par API ou par MCP, peut convenir. Nous confirmons la faisabilité sous 24 heures, sans engagement de votre part.',
       },
       {
-        q: 'Qui garde la main sur mon fichier ?',
+        q: 'Qui garde la main sur mon fichier\u00a0?',
         a: "Vous. Le flux tourne sur votre n8n, à votre nom, et la feuille reste dans votre compte. Même sans supervision, le flux garde sa place chez vous et ne s'éteint pas.",
       },
     ],
@@ -72,22 +72,22 @@ export const SPREADSHEET_PAGES: Record<SpreadsheetSlug, SpreadsheetPage> = {
     tool: 'Excel 365',
     path: crmPath('excel-365'),
     seo: {
-      title: "Compte rendu d'appel dans Excel 365 : fiche et relance automatiques",
+      title: "Compte rendu d'appel dans Excel 365\u00a0: fiche et relance automatiques",
       description:
-        'Votre suivi commercial est un classeur Excel 365 dans OneDrive ou SharePoint ? Chaque appel y dépose le compte rendu et la tâche de relance, automatiquement.',
+        'Votre suivi commercial est un classeur Excel 365 dans OneDrive ou SharePoint\u00a0? Chaque appel y dépose le compte rendu et la tâche de relance, automatiquement.',
     },
     hero: {
       title: 'Excel 365 à jour après chaque appel.',
-      lead: "Votre CRM est un classeur Excel 365 ? L'offre le couvre, à une condition : que le fichier vive dans OneDrive ou SharePoint. Le compte rendu et la relance s'y écrivent seuls.",
+      lead: "Votre CRM est un classeur Excel 365\u00a0? L'offre le couvre, à une condition\u00a0: que le fichier vive dans OneDrive ou SharePoint. Le compte rendu et la relance s'y écrivent seuls.",
     },
     blocks: [
       {
-        heading: 'La condition : OneDrive ou SharePoint',
+        heading: 'La condition\u00a0: OneDrive ou SharePoint',
         body: "Excel 365 est joignable par la chaîne seulement si le classeur se trouve dans OneDrive ou SharePoint. Un fichier posé sur un seul poste n'est pas joignable. C'est la première vérification de notre cadrage de 30 minutes.",
       },
       {
         heading: 'Ce que votre classeur reçoit',
-        body: 'Après chaque appel, une synthèse structurée est ajoutée au classeur : vos étapes de vente, vos objections, vos champs. La relance part datée, au nom du bon commercial. Aucun besoin de rouvrir Excel pour recopier une note.',
+        body: 'Après chaque appel, une synthèse structurée est ajoutée au classeur\u00a0: vos étapes de vente, vos objections, vos champs. La relance part datée, au nom du bon commercial. Aucun besoin de rouvrir Excel pour recopier une note.',
       },
       {
         heading: 'Téléphonie ou note vocale, même classeur',
@@ -95,21 +95,21 @@ export const SPREADSHEET_PAGES: Record<SpreadsheetSlug, SpreadsheetPage> = {
       },
       {
         heading: 'Le fichier est sur un seul poste',
-        body: "Alors la chaîne ne peut pas l'atteindre. Deux issues : le déplacer dans OneDrive ou SharePoint, ou passer à un CRM, que nous pouvons construire ou configurer avec vous. Ce chantier-là est hors de cette offre et chiffré sous 24 heures.",
+        body: "Alors la chaîne ne peut pas l'atteindre. Deux issues\u00a0: le déplacer dans OneDrive ou SharePoint, ou passer à un CRM, que nous pouvons construire ou configurer avec vous. Ce chantier-là est hors de cette offre et chiffré sous 24 heures.",
         warn: true,
       },
     ],
     faq: [
       {
-        q: 'Excel 365 est-il vraiment couvert ?',
-        a: `Oui, sous réserve de l'emplacement du fichier. Les conditions sont celles de l'offre : ${price} une fois, une livraison sous ${of1.delay.days} jours, et le remboursement intégral si la recette échoue.`,
+        q: 'Excel 365 est-il vraiment couvert\u00a0?',
+        a: `Oui, sous réserve de l'emplacement du fichier. Les conditions sont celles de l'offre\u00a0: ${price} une fois, une livraison sous ${of1.delay.days} jours, et le remboursement intégral si la recette échoue.`,
       },
       {
-        q: 'Mon classeur Excel est sur mon ordinateur : est-ce possible ?',
-        a: "Pas en l'état : un fichier posé sur un seul poste n'est pas joignable. Placé dans OneDrive ou SharePoint, il l'est. Nous regardons cela ensemble pendant le cadrage.",
+        q: 'Mon classeur Excel est sur mon ordinateur\u00a0: est-ce possible\u00a0?',
+        a: "Pas en l'état\u00a0: un fichier posé sur un seul poste n'est pas joignable. Placé dans OneDrive ou SharePoint, il l'est. Nous regardons cela ensemble pendant le cadrage.",
       },
       {
-        q: 'Où reste mon classeur pendant et après ?',
+        q: 'Où reste mon classeur pendant et après\u00a0?',
         a: "Dans votre compte Microsoft, à votre nom. Le flux tourne sur votre n8n, et il ne s'arrête pas le jour où la supervision prend fin.",
       },
     ],

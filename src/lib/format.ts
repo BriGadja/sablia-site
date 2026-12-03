@@ -7,7 +7,11 @@ export function eurHt(amount: number): string {
   return `${amount.toLocaleString('fr-FR').replace(/ /g, ' ')} € HT`
 }
 
-/** French typography: a no-break space before « : » and « % », so « 89 % » never splits. */
+/**
+ * French typography: a no-break space before « : ; ? ! » and « % », so « 89 % » or « Excel : »
+ * never splits. For text written outside this repo (the hub's resources and letters); this
+ * repo's own strings carry the no-break space already (content-gates.sh `fr-space`).
+ */
 export function frenchSpacing(text: string): string {
-  return text.replace(/ ([:%])/g, ' $1')
+  return text.replace(/ ([:;?!%])/g, '\u00a0$1')
 }

@@ -51,6 +51,6 @@ describe('VideoFacade without a poster', () => {
     )
     expect(container.querySelector('img')).toBeNull()
     expect(container.querySelector('.is-generic')).not.toBeNull()
-    expect(screen.getByRole('button', { name: 'Lire la vidéo : La démo' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Lire la vidéo\u00a0: La démo' })).toBeTruthy()
   })
 })

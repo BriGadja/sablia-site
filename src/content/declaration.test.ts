@@ -10,6 +10,6 @@ describe('declaration', () => {
   })
 
   it('PHOTO_CREDIT is the exact credit', () => {
-    expect(PHOTO_CREDIT).toBe('Photos : école Noésia, 9 octobre 2026')
+    expect(PHOTO_CREDIT).toBe('Photos\u00a0: école Noésia, 9 octobre 2026')
   })
 })

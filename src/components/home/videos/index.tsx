@@ -4,6 +4,7 @@ import { posterPath } from '@/components/ressources/poster'
 import { Dune } from '@/components/shell/Dune'
 import { Eyebrow } from '@/components/shell/Eyebrow'
 import type { RessourceSummary } from '@/lib/contenu'
+import { frenchSpacing } from '@/lib/format'
 import {
   ALL_HREF,
   ALL_LABEL,
@@ -133,7 +134,7 @@ export function VideosView({ tiles }: { tiles: readonly Tile[] }) {
                       <path d="M8 5v14l11-7z" />
                     </svg>
                   </span>
-                  <span>{tile.title}</span>
+                  <span>{frenchSpacing(tile.title)}</span>
                 </div>
               </>
             )

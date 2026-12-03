@@ -21,7 +21,11 @@ const text = (html: string) =>
     .replace(/<[^>]+>/g, ' ')
     .replace(/&#x27;|&#39;/g, "'")
     .replace(/&amp;/g, '&')
-    .replace(/\s+/g, ' ')
+    .replace(/&nbsp;/g, '\u00a0')
+    .replace(/[ \t\r\n]+/g, ' ')
+
+/** Testing Library folds every whitespace, the no-break space included, before matching. */
+const plain = (s: string) => s.replaceAll('\u00a0', ' ')
 
 type Answer = { status: number; body?: unknown }
 
@@ -118,7 +122,7 @@ describe('/webinaire/questionnaire: answering', () => {
     expect(screen.getByText(progress(0))).toBeTruthy()
     expect(submit()).toHaveProperty('disabled', true)
 
-    await user.type(screen.getByLabelText(QUESTIONS[0]?.label ?? ''), 'Comptes rendus')
+    await user.type(screen.getByLabelText(plain(QUESTIONS[0]?.label ?? '')), 'Comptes rendus')
     expect(screen.getByText(progress(1))).toBeTruthy()
     await user.click(within(group(QUESTIONS[1]?.label ?? '')).getByLabelText('Claude'))
     expect(screen.getByText(progress(2))).toBeTruthy()
@@ -129,14 +133,14 @@ describe('/webinaire/questionnaire: answering', () => {
     const spy = stubApi({ status: 200, body: { prenom: 'Claire' } })
     const { user } = await open(`?t=${TOKEN}`)
     await screen.findByText('Bonjour Claire,')
-    await user.type(screen.getByLabelText(QUESTIONS[0]?.label ?? ''), 'Comptes rendus')
+    await user.type(screen.getByLabelText(plain(QUESTIONS[0]?.label ?? '')), 'Comptes rendus')
     const tools = group(QUESTIONS[1]?.label ?? '')
     await user.click(within(tools).getByLabelText('ChatGPT'))
     await user.click(within(tools).getByLabelText('Claude'))
     await user.click(within(group(QUESTIONS[2]?.label ?? '')).getByLabelText('6 à 12'))
     const q8 = QUESTIONS[7]
     await user.click(within(group(q8?.label ?? '')).getByLabelText('Trois jours étalés'))
-    await user.type(screen.getByLabelText(q8?.detail ?? ''), 'janvier')
+    await user.type(screen.getByLabelText(plain(q8?.detail ?? '')), 'janvier')
     await user.click(submit())
 
     const call = posts(spy)[0]
@@ -197,7 +201,7 @@ describe('/webinaire/questionnaire: answering', () => {
     )
     const { user } = await open(`?t=${TOKEN}`)
     await screen.findByText('Bonjour Claire,')
-    await user.type(screen.getByLabelText(QUESTIONS[4]?.label ?? ''), 'Les plannings')
+    await user.type(screen.getByLabelText(plain(QUESTIONS[4]?.label ?? '')), 'Les plannings')
     await user.click(submit())
     expect(await paragraph(QUESTIONNAIRE.already)).toBeTruthy()
     expect(screen.queryByRole('button', { name: QUESTIONNAIRE.submit })).toBeNull()
@@ -207,7 +211,7 @@ describe('/webinaire/questionnaire: answering', () => {
     stubApi({ status: 200, body: { prenom: 'Claire' } }, { status: 204 })
     const { user } = await open(`?t=${TOKEN}`)
     await screen.findByText('Bonjour Claire,')
-    await user.type(screen.getByLabelText(QUESTIONS[0]?.label ?? ''), 'x')
+    await user.type(screen.getByLabelText(plain(QUESTIONS[0]?.label ?? '')), 'x')
     await user.click(submit())
     expect(await screen.findByText(/Merci, Claire\./)).toBeTruthy()
   })
@@ -223,7 +227,7 @@ describe('/webinaire/questionnaire: answering', () => {
       )
       const { user, view } = await open(`?t=${TOKEN}`)
       await screen.findByText('Bonjour Claire,')
-      const q1 = screen.getByLabelText(QUESTIONS[0]?.label ?? '') as HTMLTextAreaElement
+      const q1 = screen.getByLabelText(plain(QUESTIONS[0]?.label ?? '')) as HTMLTextAreaElement
       await user.type(q1, 'Comptes rendus')
       await user.click(submit())
       expect((await screen.findByRole('alert')).textContent).toBe(message)

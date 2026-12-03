@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import VideoFacade from '@/components/VideoFacade'
 import type { RessourceSummary } from '@/lib/contenu'
+import { frenchSpacing } from '@/lib/format'
 import { posterPath } from './poster'
 
 function formatDate(iso: string | null): string | null {
@@ -39,8 +40,8 @@ export function RessourceCard({ row }: { row: RessourceSummary }) {
         />
       )}
       <Link href={`/ressources/${row.slug}`} className="v2-ressources-card-text">
-        <h2>{row.titre}</h2>
-        {row.resume && <p>{row.resume}</p>}
+        <h2>{frenchSpacing(row.titre)}</h2>
+        {row.resume && <p>{frenchSpacing(row.resume)}</p>}
         <span className="v2-ressources-meta">
           {date && <span className="v2-ressources-date">{date}</span>}
           <span className="v2-ressources-more">Voir la ressource</span>

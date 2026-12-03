@@ -25,9 +25,9 @@ const textOf = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/[\s ]+/
 
 /** Copy deck B5 of run 2026-11-12-structure-site-offre: `real.meta.title`, `real.meta.description`, `real.head.intro` (US-108). */
 const NEW = {
-  title: 'Réalisations : automatisations, sites, formations et conférences · Sablia',
+  title: 'Réalisations\u00a0: automatisations, sites, formations et conférences · Sablia',
   description:
-    'Ce que Sablia a construit depuis 2025 : automatisations, sites, applications, formations et conférences.',
+    'Ce que Sablia a construit depuis 2025\u00a0: automatisations, sites, applications, formations et conférences.',
   h1: 'Réalisations',
   intro:
     'Automatisations, sites, applications, formations et conférences, réalisés pour des clients depuis 2025.',

@@ -102,7 +102,7 @@ describe('politique de confidentialité', () => {
     expect(t).toMatch(/3 ans à compter de votre inscription ou du dernier contact venu de vous/)
     expect(t).toMatch(/déclinez l'invitation ou répondez à l'un de nos mails/)
     expect(t).toMatch(/retirer votre accord au rappel[^.]*brice@sablia\.io/)
-    expect(t).toMatch(/Dernière mise à jour : 01\/11\/2026\./)
+    expect(t).toMatch(/Dernière mise à jour\s: 01\/11\/2026\./)
   })
 
   it('Webinaire: Google is listed among the processors, Resend sends the reminders', () => {
@@ -131,7 +131,7 @@ describe('mentions légales', () => {
     expect(t).not.toMatch(/déclaration d'activité/i)
   })
   it('credits the photos and dates the update', () => {
-    expect(t).toContain(`Crédits ${PHOTO_CREDIT}.`)
+    expect(t).toContain(`Crédits ${PHOTO_CREDIT.replaceAll('\u00a0', ' ')}.`)
     expect(t).toContain('Dernière mise à jour : 01/11/2026.')
   })
 })

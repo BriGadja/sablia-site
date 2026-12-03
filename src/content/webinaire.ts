@@ -14,7 +14,7 @@ import { site } from '@/lib/site'
 /** The session the form registers for. `slug` is the one `api/webinaire.ts` writes. */
 export const SESSION = {
   slug: '2026-12-03',
-  title: "Bureaux d'études : votre équipe utilise déjà l'IA. Avec quelles règles ?",
+  title: "Bureaux d'études\u00a0: votre équipe utilise déjà l'IA. Avec quelles règles\u00a0?",
   date: 'Jeudi 3 décembre 2026',
   hours: 'de 12 h à 13 h',
   place: 'En visio, sur Google Meet',
@@ -42,9 +42,9 @@ export const CONTACT_EMAIL = 'brice@sablia.io'
 
 export const PAGE_META = {
   title:
-    "Bureaux d'études : votre équipe utilise déjà l'IA. Avec quelles règles ? · Webinaire Sablia",
+    "Bureaux d'études\u00a0: votre équipe utilise déjà l'IA. Avec quelles règles\u00a0? · Webinaire Sablia",
   description:
-    "Webinaire gratuit le jeudi 3 décembre 2026 de 12 h à 13 h, sur Google Meet : l'IA à l'œuvre sur des documents fictifs de bureau d'études, et les règles à poser dans votre équipe. Animé par Brice Gachadoat.",
+    "Webinaire gratuit le jeudi 3 décembre 2026 de 12 h à 13 h, sur Google Meet\u00a0: l'IA à l'œuvre sur des documents fictifs de bureau d'études, et les règles à poser dans votre équipe. Animé par Brice Gachadoat.",
 } as const
 
 export const HERO = {
@@ -77,7 +77,7 @@ export const CONSTAT = {
     },
   ],
   source:
-    "Source : étude de la branche Betic (bureaux d'études, ingénierie, conseil, numérique), publiée par la Fédération Cinov en février 2025 ; 628 salariés et 477 dirigeants interrogés.",
+    "Source\u00a0: étude de la branche Betic (bureaux d'études, ingénierie, conseil, numérique), publiée par la Fédération Cinov en février 2025\u00a0; 628 salariés et 477 dirigeants interrogés.",
   sourceLink: 'Lire le communiqué',
   sourceHref:
     'https://pressclub.fr/wp-content/uploads/2025/02/CP_20250221_Etude-IAG_Federation-Cinov.pdf',
@@ -120,7 +120,7 @@ export const PROGRAMME = {
       line: 'Vérifier chaque référence citée, et savoir ce qui ne sort jamais du bureau.',
     },
   ],
-  note: 'Tous les documents sont fictifs, et les démonstrations ne touchent ni aux calculs ni au dimensionnement : la décision technique reste à vos ingénieurs.',
+  note: 'Tous les documents sont fictifs, et les démonstrations ne touchent ni aux calculs ni au dimensionnement\u00a0: la décision technique reste à vos ingénieurs.',
 } as const
 
 /** The client of October stays anonymous until its written agreement; R05 needs the base right here. */
@@ -146,7 +146,7 @@ export const INTERVENANT = {
  */
 export const SESSION_PASSEE = {
   title: 'La session du 3 décembre a eu lieu',
-  line: 'La prochaine date sera annoncée dans la newsletter. Vous voulez parler de votre équipe sans attendre ? Réservons 30 minutes.',
+  line: 'La prochaine date sera annoncée dans la newsletter. Vous voulez parler de votre équipe sans attendre\u00a0? Réservons 30 minutes.',
   newsletter: { label: 'Recevoir la newsletter', href: '/newsletter?via=webinaire-passe' },
   booking: { label: 'Réserver 30 min' },
 } as const
@@ -189,7 +189,7 @@ export const FORM = {
   },
   placeholders: {
     telephone: '06 12 34 56 78',
-    fonction: 'Ex. : gérant, associée, chef de projet',
+    fonction: 'Ex.\u00a0: gérant, associée, chef de projet',
   },
   /** The callback box: UNTICKED by default (`rappel_consent` false), with its information line. */
   rappel: {
@@ -213,7 +213,7 @@ export const FORM = {
   busy: "Trop d'inscriptions depuis cette connexion aujourd'hui. Réessayez demain, ou écrivez à brice@sablia.io.",
   error: "L'inscription n'a pas abouti. Réessayez dans un instant, ou écrivez à brice@sablia.io.",
   /** Same text as `PHONE_ERROR` of `api/webinaire.ts`. */
-  phoneError: 'Numéro de téléphone invalide (exemple : 06 12 34 56 78)',
+  phoneError: 'Numéro de téléphone invalide (exemple\u00a0: 06 12 34 56 78)',
   /** `{champ}` = the field's label above. */
   fieldError: 'Vérifiez le champ « {champ} ».',
 } as const
@@ -238,17 +238,17 @@ export const MERCI = {
     { key: 'h0', when: 'Jeudi 3 décembre, 11 h 30', what: 'Le dernier rappel, avec le lien.' },
     { key: 'debut', when: '12 h', what: 'La session commence.' },
   ],
-  spam: 'Rien reçu dans dix minutes ? Regardez dans les courriers indésirables, puis écrivez-moi à brice@sablia.io.',
+  spam: 'Rien reçu dans dix minutes\u00a0? Regardez dans les courriers indésirables, puis écrivez-moi à brice@sablia.io.',
   leave:
-    "Un empêchement : déclinez l'invitation. Pour ne plus rien recevoir sur cette session, répondez à un rappel ou écrivez-moi.",
+    "Un empêchement\u00a0: déclinez l'invitation. Pour ne plus rien recevoir sur cette session, répondez à un rappel ou écrivez-moi.",
   /** One line toward the letter, shown to every registrant: `before` + link (`href`). */
   lettre: {
-    before: "Une idée concrète d'IA au travail, chaque mardi matin : ",
+    before: "Une idée concrète d'IA au travail, chaque mardi matin\u00a0: ",
     link: 'recevoir ma newsletter',
     href: '/newsletter?via=webinaire-merci',
   },
   booking: {
-    line: 'Vous préférez en parler sans attendre la session ?',
+    line: 'Vous préférez en parler sans attendre la session\u00a0?',
     cta: 'Réserver un échange de 30 minutes',
   },
   home: "Retour à l'accueil",
@@ -293,7 +293,7 @@ export const APRES = {
       line: 'Selon les conditions écrites dans la convention.',
     },
   ],
-  move: "Besoin de déplacer l'appel ? Le lien est dans le mail de confirmation de la réservation.",
+  move: "Besoin de déplacer l'appel\u00a0? Le lien est dans le mail de confirmation de la réservation.",
   home: "Retour à l'accueil",
 } as const
 
@@ -315,13 +315,13 @@ export interface Question {
 export const QUESTIONS: readonly Question[] = [
   {
     key: 'q1',
-    label: "Quelles tâches votre équipe confierait-elle volontiers à l'IA ?",
+    label: "Quelles tâches votre équipe confierait-elle volontiers à l'IA\u00a0?",
     kind: 'long',
-    hint: "Ex. : comptes rendus, relecture de pièces écrites, réponses aux appels d'offres.",
+    hint: "Ex.\u00a0: comptes rendus, relecture de pièces écrites, réponses aux appels d'offres.",
   },
   {
     key: 'q2',
-    label: "Quels outils d'IA sont déjà utilisés chez vous ?",
+    label: "Quels outils d'IA sont déjà utilisés chez vous\u00a0?",
     kind: 'multi',
     options: [
       'ChatGPT',
@@ -336,13 +336,13 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     key: 'q3',
-    label: 'Combien de personnes seraient concernées par la formation ?',
+    label: 'Combien de personnes seraient concernées par la formation\u00a0?',
     kind: 'single',
     options: ['1 à 5', '6 à 12', '13 à 25', 'Plus de 25'],
   },
   {
     key: 'q4',
-    label: 'Quelles données sensibles votre équipe manipule-t-elle ?',
+    label: 'Quelles données sensibles votre équipe manipule-t-elle\u00a0?',
     kind: 'multi',
     options: [
       'Dossiers clients',
@@ -355,37 +355,37 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     key: 'q5',
-    label: "Qu'aimeriez-vous ne plus faire à la main ?",
+    label: "Qu'aimeriez-vous ne plus faire à la main\u00a0?",
     kind: 'long',
   },
   {
     key: 'q6',
-    label: "Existe-t-il déjà des règles sur l'usage de l'IA chez vous ?",
+    label: "Existe-t-il déjà des règles sur l'usage de l'IA chez vous\u00a0?",
     kind: 'single',
     options: ['Oui, écrites', "Oui, à l'oral", 'Pas encore', 'Je ne sais pas'],
   },
   {
     key: 'q7',
-    label: 'Qui décide d’une formation dans votre entreprise ?',
+    label: 'Qui décide d’une formation dans votre entreprise\u00a0?',
     kind: 'single',
     options: ['Moi', 'Un associé ou la direction', 'Les ressources humaines', 'À plusieurs'],
   },
   {
     key: 'q8',
-    label: 'Pour les trois jours de formation, quel format et quelle période ?',
+    label: 'Pour les trois jours de formation, quel format et quelle période\u00a0?',
     kind: 'single',
     options: ["Trois jours d'affilée", 'Trois jours étalés', 'À voir ensemble'],
-    detail: 'Période souhaitée (ex. : janvier, avant l’été)',
+    detail: 'Période souhaitée (ex.\u00a0: janvier, avant l’été)',
   },
   {
     key: 'q9',
-    label: 'Des contraintes sur place ?',
+    label: 'Des contraintes sur place\u00a0?',
     kind: 'long',
     hint: 'Salle, ordinateurs, accès à internet, horaires.',
   },
   {
     key: 'q10',
-    label: "Une question ou un sujet à aborder pendant l'appel ?",
+    label: "Une question ou un sujet à aborder pendant l'appel\u00a0?",
     kind: 'long',
   },
 ]
@@ -398,7 +398,7 @@ export const QUESTIONNAIRE = {
   eyebrow: 'Avant notre échange',
   title: 'Dix questions sur votre équipe',
   hello: 'Bonjour {prenom},',
-  lede: "Vos réponses me servent à arriver à l'appel en connaissant déjà votre situation. Comptez cinq minutes ; aucune question n'est obligatoire.",
+  lede: "Vos réponses me servent à arriver à l'appel en connaissant déjà votre situation. Comptez cinq minutes\u00a0; aucune question n'est obligatoire.",
   loading: 'Ouverture du questionnaire…',
   /** `{n}` answered questions. */
   progress: '{n} sur 10',
@@ -407,13 +407,13 @@ export const QUESTIONNAIRE = {
   sending: 'Envoi en cours…',
   needOne: 'Répondez à au moins une question pour envoyer.',
   unknown:
-    "Ce lien n'est pas reconnu. Il a peut-être été copié en partie : rouvrez le lien du mail, ou écrivez à brice@sablia.io.",
+    "Ce lien n'est pas reconnu. Il a peut-être été copié en partie\u00a0: rouvrez le lien du mail, ou écrivez à brice@sablia.io.",
   already:
     'Vos réponses sont déjà enregistrées. Pour ajouter quelque chose, répondez au mail ou écrivez à brice@sablia.io.',
   /** `{prenom}` may be empty: the comma goes with it. */
   done: "Merci{prenom}. Vos réponses sont enregistrées, on en parle pendant l'appel.",
   error:
-    "L'envoi n'a pas abouti. Vos réponses sont toujours là : réessayez, ou écrivez à brice@sablia.io.",
+    "L'envoi n'a pas abouti. Vos réponses sont toujours là\u00a0: réessayez, ou écrivez à brice@sablia.io.",
   unreachable:
     "Le questionnaire ne s'ouvre pas pour le moment. Réessayez dans un instant, ou écrivez à brice@sablia.io.",
   invalid:
@@ -429,7 +429,7 @@ export const QUESTIONNAIRE = {
 export const NEXT_WEBINAR_BANNER = {
   enabled: false as boolean,
   label: 'Prochain webinaire',
-  text: "Jeudi 3 décembre à 12 h : « Bureaux d'études : votre équipe utilise déjà l'IA. Avec quelles règles ? »",
+  text: "Jeudi 3 décembre à 12 h\u00a0: « Bureaux d'études\u00a0: votre équipe utilise déjà l'IA. Avec quelles règles\u00a0? »",
   cta: "S'inscrire",
   href: '/webinaire',
 }
@@ -460,7 +460,7 @@ export const KIT = {
   skip: { label: 'Passer, je veux juste les documents', href: '#documents' },
   documents: {
     title: 'Les documents des quatre démonstrations',
-    note: "Documents fictifs, écrits pour la séance : la commune, l'opération, les entreprises, les personnes et les montants sont inventés.",
+    note: "Documents fictifs, écrits pour la séance\u00a0: la commune, l'opération, les entreprises, les personnes et les montants sont inventés.",
     groups: [
       {
         key: 'demo-1',
@@ -492,7 +492,7 @@ export const KIT = {
       {
         key: 'demo-4',
         title: 'Démo 4 · Les cinq offres du lot 05',
-        line: "Cinq entreprises, cinq façons de répondre : deux DPGF remplies, un devis, un courrier, un mail. Les critères sont dans l'extrait de DCE de la démo 2.",
+        line: "Cinq entreprises, cinq façons de répondre\u00a0: deux DPGF remplies, un devis, un courrier, un mail. Les critères sont dans l'extrait de DCE de la démo 2.",
         files: [
           {
             label: 'Offre 1, DPGF remplie (Excel)',
@@ -525,17 +525,17 @@ export const KIT = {
       {
         key: 'compte-rendu',
         title: "Compte rendu d'une note vocale",
-        text: 'Voici la transcription de ma note vocale après la réunion de chantier. Fais-en un compte rendu par lot, puis un tableau des actions : qui, quoi, pour quand. S\'il manque un responsable ou une date, écris "à préciser". N\'ajoute rien qui ne soit pas dans la note.',
+        text: 'Voici la transcription de ma note vocale après la réunion de chantier. Fais-en un compte rendu par lot, puis un tableau des actions\u00a0: qui, quoi, pour quand. S\'il manque un responsable ou une date, écris "à préciser". N\'ajoute rien qui ne soit pas dans la note.',
       },
       {
         key: 'synthese-dce',
         title: "Synthèse d'un DCE",
-        text: "Voici un extrait de DCE. Fais-en une synthèse d'une page pour décider si on répond : dates limites, délais, visite, pièces à remettre, critères de jugement, pénalités. Chaque point cite sa pièce et son article. Signale les contradictions entre pièces et ce qui n'est pas précisé. N'ajoute rien.",
+        text: "Voici un extrait de DCE. Fais-en une synthèse d'une page pour décider si on répond\u00a0: dates limites, délais, visite, pièces à remettre, critères de jugement, pénalités. Chaque point cite sa pièce et son article. Signale les contradictions entre pièces et ce qui n'est pas précisé. N'ajoute rien.",
       },
       {
         key: 'ecarts',
         title: 'Écarts CCTP et DPGF',
-        text: "Voici le CCTP et la DPGF du lot 05. Compare-les : ce qui est décrit au CCTP sans poste dans la DPGF, ce qui est dans la DPGF sans description au CCTP, ce qui diffère entre les deux. Pour chaque écart, cite l'article et le poste, et la question à trancher. Aucun avis technique. Écris une ligne par écart dans l'onglet Questions à la maîtrise d'œuvre.",
+        text: "Voici le CCTP et la DPGF du lot 05. Compare-les\u00a0: ce qui est décrit au CCTP sans poste dans la DPGF, ce qui est dans la DPGF sans description au CCTP, ce qui diffère entre les deux. Pour chaque écart, cite l'article et le poste, et la question à trancher. Aucun avis technique. Écris une ligne par écart dans l'onglet Questions à la maîtrise d'œuvre.",
       },
       {
         key: 'offres',
@@ -553,7 +553,7 @@ export const KIT = {
       "Les montants se vérifient dans l'offre, et une vraie offre ne part jamais dans un outil public.",
     ],
   },
-  ownership: 'Avant de coller un vrai document : à qui appartient ce fichier ?',
-  again: 'Pour appliquer ces règles à vos propres dossiers :',
+  ownership: 'Avant de coller un vrai document\u00a0: à qui appartient ce fichier\u00a0?',
+  again: 'Pour appliquer ces règles à vos propres dossiers\u00a0:',
   home: "Retour à l'accueil",
 } as const

@@ -38,26 +38,26 @@ describe('content', () => {
       row(
         'Op67YSG7T84',
         'pipedrive',
-        "Brancher Pipedrive à n'importe quelle appli : le workflow",
+        "Brancher Pipedrive à n'importe quelle appli\u00a0: le workflow",
         '2026-10-01T09:00:00Z',
       ),
       row(null, 'guide-sans-video', 'Un guide sans vidéo', '2026-11-20T09:00:00Z'),
       row(
         'NEWEST00001',
         'claude-dans-excel',
-        'Claude dans Excel : les fichiers de la vidéo',
+        'Claude dans Excel\u00a0: les fichiers de la vidéo',
         '2026-11-16T15:06:57Z',
       ),
       row(
         'V2VLG4alRxI',
         'skill-devis',
-        'Le skill de devis pour Claude : vos prix',
+        'Le skill de devis pour Claude\u00a0: vos prix',
         '2026-10-10T09:00:00Z',
       ),
       row(
         'wbQ6yCKLy3I',
         'veille',
-        'Créer ses routines dans Claude : le guide',
+        'Créer ses routines dans Claude\u00a0: le guide',
         '2026-10-20T09:00:00Z',
       ),
       row('OLDEST00001', 'oldest', 'La plus ancienne', '2026-09-01T09:00:00Z'),
@@ -73,7 +73,7 @@ describe('content', () => {
     expect(tiles[0]).toMatchObject({
       youtubeId: 'NEWEST00001',
       title: 'Claude dans Excel',
-      alt: 'Miniature : Claude dans Excel',
+      alt: 'Miniature\u00a0: Claude dans Excel',
     })
   })
 
@@ -151,10 +151,10 @@ describe('VideosView', () => {
   // US-104 (plan sablia-site-structure-offre E7, copy deck B2 `home.videos.*`): the band also opens
   // the Réalisations door and says custom builds exist; the YouTube channel link stays on the home
   // (the analytics end-to-end clicks it).
-  it('opens /realisations from its head, in the same tab, with the line « Un besoin précis ? »', () => {
+  it('opens /realisations from its head, in the same tab, with the line « Un besoin précis\u00a0? »', () => {
     const { container } = render(<VideosView tiles={tiles} />)
     const head = container.querySelector('#videos .vd-head') as HTMLElement
-    expect(head.textContent).toContain('Un besoin précis ? Je construis aussi à la demande.')
+    expect(head.textContent).toContain('Un besoin précis\u00a0? Je construis aussi à la demande.')
     const real = head.querySelector('a[href="/realisations"]')
     expect(real?.textContent).toContain('Voir les réalisations')
     expect(real?.getAttribute('target')).toBeNull()
@@ -166,7 +166,7 @@ describe('VideosView', () => {
     const strings = (Object.values(content) as unknown[]).filter(
       (v): v is string => typeof v === 'string',
     )
-    expect(strings).toContain('Un besoin précis ? Je construis aussi à la demande.')
+    expect(strings).toContain('Un besoin précis\u00a0? Je construis aussi à la demande.')
     for (const s of strings) expect(s).not.toMatch(/\d[\d\s\u00a0.,]*\s?(€|euros?)/i)
   })
 })

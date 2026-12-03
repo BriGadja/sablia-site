@@ -324,7 +324,7 @@ afterEach(() => {
 })
 
 describe('POST /api/newsletter: request (public form)', () => {
-  it('demande : purge, then the pending INSERT, then Resend, in that order; the CRM is never written', async () => {
+  it('demande\u00a0: purge, then the pending INSERT, then Resend, in that order; the CRM is never written', async () => {
     const r = await post(REQUEST)
     expect(r.status).toBe(200)
     expect(await r.json()).toEqual({ ok: true, state: 'pending' })
@@ -367,7 +367,7 @@ describe('POST /api/newsletter: request (public form)', () => {
     }
   })
 
-  it('demande : the purge deletes expired unconfirmed rows (ancre de péremption) and keeps the confirmed proofs', async () => {
+  it('demande\u00a0: the purge deletes expired unconfirmed rows (ancre de péremption) and keeps the confirmed proofs', async () => {
     fake.pending.push(
       pendingRow({ token: 'old-unconfirmed', email: 'a@exemple.fr', created_at: ago(8 * DAY) }),
       pendingRow({
@@ -399,7 +399,7 @@ describe('POST /api/newsletter: request (public form)', () => {
     expect(fake.pending.map((p) => p.token)).not.toContain('old-unconfirmed')
   })
 
-  it('demande : a second request for the same address within the hour sends no second mail', async () => {
+  it('demande\u00a0: a second request for the same address within the hour sends no second mail', async () => {
     fake.pending.push(pendingRow({ created_at: ago(20 * 60 * 1000) }))
     const r = await post(REQUEST)
     expect(r.status).toBe(200)
@@ -410,7 +410,7 @@ describe('POST /api/newsletter: request (public form)', () => {
     )
   })
 
-  it('plafond : the 31st request of the UTC day → 429 busy with Retry-After, no write, no mail, one log line', async () => {
+  it('plafond\u00a0: the 31st request of the UTC day → 429 busy with Retry-After, no write, no mail, one log line', async () => {
     for (let i = 0; i < 30; i++) {
       fake.pending.push(
         pendingRow({
@@ -436,7 +436,7 @@ describe('POST /api/newsletter: request (public form)', () => {
     )
   })
 
-  it('plafond : the 4th request from one IP in the UTC day → 429, no write; yesterday does not count', async () => {
+  it('plafond\u00a0: the 4th request from one IP in the UTC day → 429, no write; yesterday does not count', async () => {
     fake.pending.push(
       pendingRow({ token: 'y-1', email: 'old@exemple.fr', created_at: ago(11 * HOUR) }),
       ...[1, 2, 3].map((i) =>
@@ -460,7 +460,7 @@ describe('POST /api/newsletter: request (public form)', () => {
     expect(fake.mails()).toHaveLength(1)
   })
 
-  it('déjà abonné : 200 pending like a new address, zero write, zero mail', async () => {
+  it('déjà abonné\u00a0: 200 pending like a new address, zero write, zero mail', async () => {
     fake.leads.push(
       lead({
         id: 'lead-a',
@@ -478,7 +478,7 @@ describe('POST /api/newsletter: request (public form)', () => {
     expect(fake.mails()).toHaveLength(0)
   })
 
-  it('opposé : 200 pending like a new address, zero write, zero mail (an opposition on any row counts)', async () => {
+  it('opposé\u00a0: 200 pending like a new address, zero write, zero mail (an opposition on any row counts)', async () => {
     fake.leads.push(
       lead({ id: 'lead-a', email: 'lea@exemple.fr', created_at: '2026-05-01T09:00:00.000Z' }),
       lead({
@@ -498,7 +498,7 @@ describe('POST /api/newsletter: request (public form)', () => {
     expect(fake.mails()).toHaveLength(0)
   })
 
-  it('demande : a person who unsubscribed may ask again and gets a confirmation mail', async () => {
+  it('demande\u00a0: a person who unsubscribed may ask again and gets a confirmation mail', async () => {
     fake.leads.push(
       lead({
         email: 'lea@exemple.fr',
@@ -511,7 +511,7 @@ describe('POST /api/newsletter: request (public form)', () => {
     expect(fake.mails()).toHaveLength(1)
   })
 
-  it('demande : the person lookup escapes the LIKE wildcards and percent-encodes « + »', async () => {
+  it('demande\u00a0: the person lookup escapes the LIKE wildcards and percent-encodes « + »', async () => {
     fake.leads.push(
       lead({ id: 'lead-plus', email: 'Jean_Paul+News@Exemple.fr', opted_out_at: NOW_ISO }),
     )
@@ -525,19 +525,19 @@ describe('POST /api/newsletter: request (public form)', () => {
     expect(fake.mails()).toHaveLength(0)
   })
 
-  it('honeypot : 204 and zero fetch', async () => {
+  it('honeypot\u00a0: 204 and zero fetch', async () => {
     const r = await post({ ...REQUEST, website: 'http://spam.example' })
     expect(r.status).toBe(204)
     expect(fake.calls).toHaveLength(0)
   })
 
-  it('too fast : a form sent under 3 seconds → 204 and zero fetch', async () => {
+  it('too fast\u00a0: a form sent under 3 seconds → 204 and zero fetch', async () => {
     const r = await post({ ...REQUEST, elapsedMs: 1200 })
     expect(r.status).toBe(204)
     expect(fake.calls).toHaveLength(0)
   })
 
-  it('env missing : 500 not_configured with zero I/O', async () => {
+  it('env missing\u00a0: 500 not_configured with zero I/O', async () => {
     vi.stubEnv('RESEND_API_KEY', '')
     vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', '')
     vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -550,7 +550,7 @@ describe('POST /api/newsletter: request (public form)', () => {
   // Rewritten (S2, plan sablia-newsletter-circuit-croissance): it was « 502 mail_failed, and the pending
   // row is removed so a retry can mail again ». A deleted row was a lost sign-up; the hub's reminder
   // pass now sends the confirmation of a row carrying mail_failed_at.
-  it('échec du mail garde la ligne : 202 queued, the row stays with mail_failed_at, no DELETE of it, and a retry within the hour sends no second mail', async () => {
+  it('échec du mail garde la ligne\u00a0: 202 queued, the row stays with mail_failed_at, no DELETE of it, and a retry within the hour sends no second mail', async () => {
     fake.resend = () => json({ message: 'boom' }, 500)
     vi.spyOn(console, 'error').mockImplementation(() => {})
     const r = await post(REQUEST)
@@ -578,7 +578,7 @@ describe('POST /api/newsletter: request (public form)', () => {
     expect(fake.pending).toHaveLength(1)
   })
 
-  it('échec du mail garde la ligne : a failed mark is logged and the answer is still 202 queued', async () => {
+  it('échec du mail garde la ligne\u00a0: a failed mark is logged and the answer is still 202 queued', async () => {
     fake.resend = () => json({ message: 'boom' }, 500)
     const respond = fake.respond.bind(fake)
     fake.respond = (call: Call) =>
@@ -594,7 +594,7 @@ describe('POST /api/newsletter: request (public form)', () => {
     expect(JSON.stringify(log.mock.calls)).not.toContain('lea@exemple.fr')
   })
 
-  it('Resend 409 on the idempotency key : already sent, 200 pending', async () => {
+  it('Resend 409 on the idempotency key\u00a0: already sent, 200 pending', async () => {
     fake.resend = () => json({ name: 'invalid_idempotent_request' }, 409)
     const r = await post(REQUEST)
     expect(r.status).toBe(200)
@@ -620,7 +620,7 @@ describe('POST /api/newsletter: request (public form)', () => {
 })
 
 describe('POST /api/newsletter: confirm (?c= link)', () => {
-  it('confirme : a new person → one INSERT newsletter_seule with the C1 fields, then the pending row keeps only the proof', async () => {
+  it('confirme\u00a0: a new person → one INSERT newsletter_seule with the C1 fields, then the pending row keeps only the proof', async () => {
     fake.pending.push(pendingRow({}))
     const r = await post({ kind: 'confirm', token: TOKEN })
     expect(r.status).toBe(200)
@@ -661,7 +661,7 @@ describe('POST /api/newsletter: confirm (?c= link)', () => {
     expect(fake.mails()[0]?.headers['Idempotency-Key']).toBe(`newsletter-welcome-${TOKEN}`)
   })
 
-  it('confirme : an existing person stored with an uppercase email → PATCH of the oldest row, no INSERT', async () => {
+  it('confirme\u00a0: an existing person stored with an uppercase email → PATCH of the oldest row, no INSERT', async () => {
     fake.pending.push(pendingRow({ email: 'achille@exemple.fr', prenom: 'Achille' }))
     fake.leads.push(
       lead({
@@ -696,7 +696,7 @@ describe('POST /api/newsletter: confirm (?c= link)', () => {
     expect(fake.pending[0]).toMatchObject({ lead_id: 'lead-old', email: null })
   })
 
-  it('jeton périmé : an unconfirmed token older than 7 days → 404, no write', async () => {
+  it('jeton périmé\u00a0: an unconfirmed token older than 7 days → 404, no write', async () => {
     fake.pending.push(pendingRow({ created_at: ago(7 * DAY + 60 * 1000) }))
     const r = await post({ kind: 'confirm', token: TOKEN })
     expect(r.status).toBe(404)
@@ -704,7 +704,7 @@ describe('POST /api/newsletter: confirm (?c= link)', () => {
     expect(fake.calls.filter((c) => c.method !== 'GET')).toHaveLength(0)
   })
 
-  it('jeton inconnu : 404 unknown_token, no write, for an unknown uuid and for a malformed token', async () => {
+  it('jeton inconnu\u00a0: 404 unknown_token, no write, for an unknown uuid and for a malformed token', async () => {
     const unknown = await post({ kind: 'confirm', token: TOKEN })
     expect(unknown.status).toBe(404)
     expect((await unknown.json()).code).toBe('unknown_token')
@@ -716,7 +716,7 @@ describe('POST /api/newsletter: confirm (?c= link)', () => {
     expect(fake.calls.filter((c) => c.method !== 'GET')).toHaveLength(0)
   })
 
-  it('double confirmation : two concurrent clicks → both 200, ONE lead write', async () => {
+  it('double confirmation\u00a0: two concurrent clicks → both 200, ONE lead write', async () => {
     fake.pending.push(pendingRow({}))
     const [a, b] = await Promise.all([
       post({ kind: 'confirm', token: TOKEN }),
@@ -735,7 +735,7 @@ describe('POST /api/newsletter: confirm (?c= link)', () => {
     expect(fake.leads).toHaveLength(1)
   })
 
-  it('confirme : a link already used → 200 subscribed again, no write', async () => {
+  it('confirme\u00a0: a link already used → 200 subscribed again, no write', async () => {
     fake.pending.push(
       pendingRow({
         email: null,
@@ -751,7 +751,7 @@ describe('POST /api/newsletter: confirm (?c= link)', () => {
     expect(fake.calls.filter((c) => c.method !== 'GET')).toHaveLength(0)
   })
 
-  it('confirme : a person who opposed since the request → 410 opposed, no write', async () => {
+  it('confirme\u00a0: a person who opposed since the request → 410 opposed, no write', async () => {
     fake.pending.push(pendingRow({}))
     fake.leads.push(lead({ email: 'lea@exemple.fr', opted_out_at: ago(HOUR) }))
     const r = await post({ kind: 'confirm', token: TOKEN })
@@ -760,7 +760,7 @@ describe('POST /api/newsletter: confirm (?c= link)', () => {
     expect(fake.calls.filter((c) => c.method !== 'GET')).toHaveLength(0)
   })
 
-  it('confirme : a refused lead write releases the claim, so the same link works on the next click', async () => {
+  it('confirme\u00a0: a refused lead write releases the claim, so the same link works on the next click', async () => {
     fake.pending.push(pendingRow({}))
     const respond = fake.respond.bind(fake)
     let failures = 1
@@ -785,7 +785,7 @@ describe('POST /api/newsletter: invite (?t= link of the invitation)', () => {
   const OLD_TOKEN = '33333333-0000-4000-8000-000000000001'
   const YOUNG_TOKEN = '33333333-0000-4000-8000-000000000002'
 
-  it('invite : PATCH the oldest row of the person even when the token belongs to a younger row; no INSERT', async () => {
+  it('invite\u00a0: PATCH the oldest row of the person even when the token belongs to a younger row; no INSERT', async () => {
     fake.leads.push(
       lead({
         id: 'lead-old',
@@ -825,7 +825,7 @@ describe('POST /api/newsletter: invite (?t= link of the invitation)', () => {
     expect(fake.mails()).toHaveLength(0)
   })
 
-  it('invite : a person who opposed → 410, no write', async () => {
+  it('invite\u00a0: a person who opposed → 410, no write', async () => {
     fake.leads.push(
       lead({ id: 'lead-old', email: 'sophie@exemple.fr', optout_token: OLD_TOKEN }),
       lead({
@@ -842,7 +842,7 @@ describe('POST /api/newsletter: invite (?t= link of the invitation)', () => {
     expect(fake.writes('sabcrm_leads')).toHaveLength(0)
   })
 
-  it('invite : a forged token → 404, no write', async () => {
+  it('invite\u00a0: a forged token → 404, no write', async () => {
     fake.leads.push(lead({ optout_token: OLD_TOKEN }))
     const r = await post({ kind: 'invite', token: YOUNG_TOKEN })
     expect(r.status).toBe(404)
@@ -855,7 +855,7 @@ describe('POST /api/newsletter: via (P1, the source tag of a sign-up)', () => {
   const pendingInserts = () =>
     fake.writes('site_newsletter_pending').filter((c) => c.method === 'POST')
 
-  it('via : a valid tag is stored on the pending row', async () => {
+  it('via\u00a0: a valid tag is stored on the pending row', async () => {
     const r = await post({ ...REQUEST, via: 'ressource-veille-du-matin' })
     expect(r.status).toBe(200)
     expect(await r.json()).toEqual({ ok: true, state: 'pending' })
@@ -864,7 +864,7 @@ describe('POST /api/newsletter: via (P1, the source tag of a sign-up)', () => {
     expect(fake.mails()).toHaveLength(1)
   })
 
-  it('via : an invalid tag is dropped, never a refusal; an absent one writes no key', async () => {
+  it('via\u00a0: an invalid tag is dropped, never a refusal; an absent one writes no key', async () => {
     for (const via of ['Ressource!', '-x', 'a'.repeat(61), 42, '', 'été', undefined]) {
       fake = new Fake().install()
       const r = await post({ ...REQUEST, via })
@@ -875,14 +875,14 @@ describe('POST /api/newsletter: via (P1, the source tag of a sign-up)', () => {
     }
   })
 
-  it('via : the tag stays on the proof row after the confirmation', async () => {
+  it('via\u00a0: the tag stays on the proof row after the confirmation', async () => {
     fake.pending.push(pendingRow({ via: 'webinaire-merci' }))
     const r = await post({ kind: 'confirm', token: TOKEN })
     expect(r.status).toBe(200)
     expect(fake.pending[0]).toMatchObject({ via: 'webinaire-merci', email: null, prenom: null })
   })
 
-  it('via absent de la base : a refusal naming the column via → ONE retry without it, the visitor gets the mail', async () => {
+  it('via absent de la base\u00a0: a refusal naming the column via → ONE retry without it, the visitor gets the mail', async () => {
     fake.refusePendingInsert = (body) =>
       'via' in body
         ? json(
@@ -905,7 +905,7 @@ describe('POST /api/newsletter: via (P1, the source tag of a sign-up)', () => {
     expect(fake.mails()).toHaveLength(1)
   })
 
-  it('via absent de la base : a refusal naming only found_via is not read as via (no retry)', async () => {
+  it('via absent de la base\u00a0: a refusal naming only found_via is not read as via (no retry)', async () => {
     fake.refusePendingInsert = () =>
       json({ message: "Could not find the 'found_via' column of 'site_newsletter_pending'" }, 400)
     vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -933,7 +933,7 @@ const VECTORS = JSON.parse(
 describe('POST /api/newsletter: ancre de péremption (Q2-A, shared expiry vectors)', () => {
   const AT = new Date(VECTORS.now)
 
-  it('ancre de péremption : expiredOnSite answers the expired_site column of every vector', () => {
+  it('ancre de péremption\u00a0: expiredOnSite answers the expired_site column of every vector', () => {
     expect(VECTORS.vectors.length).toBeGreaterThanOrEqual(10)
     for (const v of VECTORS.vectors) {
       expect({ name: v.name, expired: expiredOnSite(v, AT) }).toEqual({
@@ -943,7 +943,7 @@ describe('POST /api/newsletter: ancre de péremption (Q2-A, shared expiry vector
     }
   })
 
-  it('ancre de péremption : the purge filter is exactly the planned one and deletes exactly the expired_site vectors', async () => {
+  it('ancre de péremption\u00a0: the purge filter is exactly the planned one and deletes exactly the expired_site vectors', async () => {
     vi.setSystemTime(AT)
     for (const [i, v] of VECTORS.vectors.entries()) {
       fake.pending.push(
@@ -972,7 +972,7 @@ describe('POST /api/newsletter: ancre de péremption (Q2-A, shared expiry vector
     }
   })
 
-  it('ancre de péremption : a request reminded yesterday confirms though created 12 days ago', async () => {
+  it('ancre de péremption\u00a0: a request reminded yesterday confirms though created 12 days ago', async () => {
     fake.pending.push(pendingRow({ created_at: ago(12 * DAY), reminded_at: ago(DAY) }))
     const r = await post({ kind: 'confirm', token: TOKEN })
     expect(r.status).toBe(200)
@@ -981,7 +981,7 @@ describe('POST /api/newsletter: ancre de péremption (Q2-A, shared expiry vector
     expect(new URL(String(read?.url)).searchParams.get('select')).toContain('reminded_at')
   })
 
-  it('ancre de péremption : a request reminded 8 days ago answers 404, no write', async () => {
+  it('ancre de péremption\u00a0: a request reminded 8 days ago answers 404, no write', async () => {
     fake.pending.push(pendingRow({ created_at: ago(12 * DAY), reminded_at: ago(8 * DAY) }))
     const r = await post({ kind: 'confirm', token: TOKEN })
     expect(r.status).toBe(404)
@@ -1003,7 +1003,7 @@ describe('POST /api/newsletter: bienvenue (D4, the welcome mail at the first con
       { slug: '2026-11-24-brouillon', published: false, published_at: null },
     )
 
-  it('bienvenue : the first confirmation sends ONE welcome mail with its own key and the last issue link, after the scrub', async () => {
+  it('bienvenue\u00a0: the first confirmation sends ONE welcome mail with its own key and the last issue link, after the scrub', async () => {
     issues()
     fake.pending.push(pendingRow({}))
     const r = await post({ kind: 'confirm', token: TOKEN })
@@ -1035,7 +1035,7 @@ describe('POST /api/newsletter: bienvenue (D4, the welcome mail at the first con
     expect(writes.slice(-2)).toEqual(['PATCH site_newsletter_pending', 'POST emails'])
   })
 
-  it('bienvenue : no published issue, or an unreadable register → the link to /newsletter#numeros', async () => {
+  it('bienvenue\u00a0: no published issue, or an unreadable register → the link to /newsletter#numeros', async () => {
     fake.pending.push(pendingRow({}))
     await post({ kind: 'confirm', token: TOKEN })
     expect(String((fake.mails()[0]?.body as Record<string, unknown>).text)).toContain(
@@ -1058,7 +1058,7 @@ describe('POST /api/newsletter: bienvenue (D4, the welcome mail at the first con
     )
   })
 
-  it('bienvenue : a second click, two concurrent clicks, an opposed person or a refused lead write send none (or one)', async () => {
+  it('bienvenue\u00a0: a second click, two concurrent clicks, an opposed person or a refused lead write send none (or one)', async () => {
     fake.pending.push(pendingRow({ email: null, prenom: null, confirmed_at: ago(HOUR) }))
     await post({ kind: 'confirm', token: TOKEN })
     expect(fake.mails()).toHaveLength(0)
@@ -1089,7 +1089,7 @@ describe('POST /api/newsletter: bienvenue (D4, the welcome mail at the first con
     expect(fake.mails()).toHaveLength(0)
   })
 
-  it('bienvenue : a failed welcome mail is logged and the answer stays 200 subscribed', async () => {
+  it('bienvenue\u00a0: a failed welcome mail is logged and the answer stays 200 subscribed', async () => {
     fake.pending.push(pendingRow({}))
     fake.resend = () => json({ message: 'boom' }, 500)
     const log = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -1101,7 +1101,7 @@ describe('POST /api/newsletter: bienvenue (D4, the welcome mail at the first con
     expect(JSON.stringify(log.mock.calls)).not.toContain('lea@exemple.fr')
   })
 
-  it('bienvenue : without RESEND_API_KEY the confirmation still subscribes; the welcome is skipped and logged', async () => {
+  it('bienvenue\u00a0: without RESEND_API_KEY the confirmation still subscribes; the welcome is skipped and logged', async () => {
     vi.stubEnv('RESEND_API_KEY', '')
     fake.pending.push(pendingRow({}))
     const log = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -1113,7 +1113,7 @@ describe('POST /api/newsletter: bienvenue (D4, the welcome mail at the first con
     expect(log.mock.calls.some((c) => String(c[0]).includes('welcome'))).toBe(true)
   })
 
-  it('bienvenue : welcomeMail() — short subject, Tuesday morning, the last issue, the question, how to leave, escaped prénom', () => {
+  it('bienvenue\u00a0: welcomeMail() — short subject, Tuesday morning, the last issue, the question, how to leave, escaped prénom', () => {
     const m = welcomeMail('Léa <b>', 'lea@exemple.fr', LAST)
     expect(m.subject).toBe("Bienvenue dans L'IA au travail")
     expect(m.subject.length).toBeLessThanOrEqual(40)
@@ -1127,7 +1127,7 @@ describe('POST /api/newsletter: bienvenue (D4, the welcome mail at the first con
       expect(part).toContain('mardi matin')
       expect(part).toContain(LAST)
       expect(part).toContain(
-        "Qu'est-ce qui vous fait perdre le plus de temps au bureau en ce moment ?",
+        "Qu'est-ce qui vous fait perdre le plus de temps au bureau en ce moment\u00a0?",
       )
       expect(part).toMatch(/répondez simplement à ce mail/i)
       expect(part).toContain('un lien en bas de chaque lettre')

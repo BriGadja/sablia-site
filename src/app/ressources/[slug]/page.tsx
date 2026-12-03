@@ -10,6 +10,7 @@ import VideoFacade from '@/components/VideoFacade'
 import '@/components/ressources/ressources.css'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { VideoObjectJsonLd } from '@/components/seo/VideoObjectJsonLd'
+import { frenchSpacing } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 
 /** Only the slugs published at build time exist; any other one is a real 404 until the next build. */
@@ -81,8 +82,8 @@ export default async function RessourcePage({ params }: Props) {
           <Link href="/ressources" className="v2-ressources-crumb">
             Ressources
           </Link>
-          <h1>{row.titre}</h1>
-          {row.resume && <p className="v2-ressources-lead">{row.resume}</p>}
+          <h1>{frenchSpacing(row.titre)}</h1>
+          {row.resume && <p className="v2-ressources-lead">{frenchSpacing(row.resume)}</p>}
         </div>
 
         <div className="v2-ressources-col">
