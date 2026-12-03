@@ -69,7 +69,9 @@ describe('/webinaire/kit: the static HTML', () => {
     expect(third?.text).toMatch(
       /Écris une ligne par écart dans l'onglet Questions à la maîtrise d'œuvre\.$/,
     )
-    expect(fourth?.text).toMatch(/^Voici cinq offres pour le lot 05, dans cinq formats différents\./)
+    expect(fourth?.text).toMatch(
+      /^Voici cinq offres pour le lot 05, dans cinq formats différents\./,
+    )
     expect(fourth?.text).toContain('critères du dossier de consultation')
   })
 
