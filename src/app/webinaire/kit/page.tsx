@@ -42,6 +42,18 @@ export default function KitPage() {
         <div className="wrap wbn-after-in">
           <h2>{KIT.documents.title}</h2>
           <p className="wbn-kit-note">{KIT.documents.note}</p>
+          <div className="wbn-card wbn-file">
+            <p className="wbn-file-line">{KIT.documents.all.line}</p>
+            <ul className="wbn-file-links">
+              {KIT.documents.all.files.map((doc) => (
+                <li key={doc.file}>
+                  <a className="wbn-file-link" href={doc.file} download>
+                    {doc.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
           <ol className="wbn-files">
             {KIT.documents.groups.map((group, index) => (
               <li key={group.key} className="wbn-card wbn-file">
