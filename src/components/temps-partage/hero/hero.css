@@ -93,12 +93,12 @@
     .tph-facts {
       grid-area: facts;
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr) minmax(0, 0.95fr) minmax(0, 1.3fr);
       grid-template-rows: auto auto;
       margin: 56px 0 0;
       border-top: 1.5px solid #131620;
     }
-    /* Each fact spans the two rows of the strip (labels, values) as a subgrid, so the three values
+    /* Each fact spans the two rows of the strip (labels, values) as a subgrid, so the four values
        share one baseline although the price is set larger. */
     .tph-fact {
       display: grid;

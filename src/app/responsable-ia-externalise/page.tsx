@@ -2,6 +2,7 @@ import { FinBand } from '@/components/shell/FinBand'
 import { ChaqueMois } from '@/components/temps-partage/chaque-mois'
 import { Conditions } from '@/components/temps-partage/conditions'
 import { FIN, META } from '@/components/temps-partage/content'
+import { Exemples } from '@/components/temps-partage/exemples'
 import { Gardez } from '@/components/temps-partage/gardez'
 import { TempsPartageHero } from '@/components/temps-partage/hero'
 import { PremierMois } from '@/components/temps-partage/premier-mois'
@@ -26,6 +27,7 @@ export default function TempsPartagePage() {
   return (
     <main id="contenu" tabIndex={-1}>
       <TempsPartageHero />
+      <Exemples />
       <Role />
       <PremierMois />
       <ChaqueMois />

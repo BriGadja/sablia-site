@@ -79,6 +79,18 @@
       white-space: nowrap;
       font-weight: 600;
     }
+    .tpr-fde {
+      margin: 18px 0 0;
+      max-width: 40em;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #3a3f4d;
+    }
+    .tpr-fde-term {
+      font-weight: 400;
+      font-style: italic;
+      color: #131620;
+    }
     .tpr-place {
       display: flex;
       align-items: flex-start;

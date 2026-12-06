@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   CHAQUE_MOIS,
   CONDITIONS,
+  EXEMPLES,
   FIN,
   GARDEZ,
   HERO,
@@ -58,9 +59,10 @@ describe('/responsable-ia-externalise static HTML (SSR content rule)', () => {
   const html = decode(renderToString(<Page />))
   const text = textOf(html)
 
-  it('carries the nine sections in the copy order, then the shell #fin', () => {
+  it('carries the ten sections in the copy order, then the shell #fin', () => {
     const ids = [
       'top',
+      'exemples',
       'role',
       'premier-mois',
       'chaque-mois',
@@ -201,6 +203,7 @@ describe('/responsable-ia-externalise static HTML (SSR content rule)', () => {
   it('renders every visitor string of the copy module (nothing left to an effect)', () => {
     const copy = {
       HERO,
+      EXEMPLES,
       ROLE,
       PREMIER_MOIS,
       PARCOURS,
@@ -212,6 +215,41 @@ describe('/responsable-ia-externalise static HTML (SSR content rule)', () => {
       FIN,
     }
     for (const s of strings(copy)) expect(text, s).toContain(fold(s))
+  })
+
+  // t-20261123-18 (Brice, 05/12): three real cases right under the hero, sector only, the counted
+  // proof line, a link to the full list; the first month « à l'essai » in the facts; Normandy in the
+  // eyebrow; one line on « forward deployed », in #role.
+  it('opens on three real cases under the hero, sector only, with the proof line and the list link', () => {
+    const at = html.indexOf('id="exemples"')
+    const block = html.slice(at, html.indexOf('</section>', at))
+    expect(block.match(/<li[\s>]/g) ?? []).toHaveLength(3)
+    expect(textOf(block)).toContain('Plus de 10 clients accompagnés depuis 2025.')
+    expect(block).toMatch(/<a[^>]*href="\/realisations"[^>]*>Voir toutes les réalisations<\/a>/)
+    expect(block.match(/<blockquote[\s>]/g) ?? []).toHaveLength(2)
+  })
+
+  it("puts the first month « à l'essai » in the hero facts and under the booking button", () => {
+    const top = html.slice(html.indexOf('id="top"'), html.indexOf('id="exemples"'))
+    const dl = textOf(top.match(/<dl[\s>][\s\S]*?<\/dl>/)?.[0] ?? '')
+    expect(dl).toContain('Premier mois')
+    expect(dl).toContain("À l'essai")
+    expect(textOf(top)).toContain("Le premier mois est à l'essai.")
+  })
+
+  it('names Normandy in the eyebrow, the tab title and the description', () => {
+    const top = html.slice(html.indexOf('id="top"'), html.indexOf('id="exemples"'))
+    expect(textOf(top.slice(0, top.indexOf('<h1')))).toContain('Normandie')
+    expect(META.title).toContain('Normandie')
+    expect(META.description).toContain('Normandie')
+  })
+
+  it('says « forward deployed » on one line only, in #role', () => {
+    expect(text.match(/forward deployed/g) ?? []).toHaveLength(1)
+    const at = html.indexOf('id="role"')
+    expect(textOf(html.slice(at, html.indexOf('</section>', at)))).toContain(
+      'forward deployed engineer',
+    )
   })
 
   it("labels the journey drawing an example, never the reader's own journey", () => {
@@ -268,7 +306,7 @@ describe('/responsable-ia-externalise metadata', () => {
   it('title and description from the copy, canonical on the path (outside /offres/**)', () => {
     expect(metadata.title).toEqual({ absolute: META.title })
     expect(metadata.title).toEqual({
-      absolute: 'Responsable IA externalisé pour PME, à Rouen · Sablia',
+      absolute: 'Responsable IA externalisé pour PME, Rouen et Normandie · Sablia',
     })
     expect(metadata.description).toBe(META.description)
     expect(metadata.alternates?.canonical).toBe('/responsable-ia-externalise')
@@ -305,6 +343,7 @@ describe('/responsable-ia-externalise section edges', () => {
   const html = renderToString(<Page />)
   const SHEETS: readonly (readonly [string, string])[] = [
     ['top', '../../components/temps-partage/hero/hero.css'],
+    ['exemples', '../../components/temps-partage/exemples/exemples.css'],
     ['role', '../../components/temps-partage/role/role.css'],
     ['premier-mois', '../../components/temps-partage/premier-mois/premier-mois.css'],
     ['chaque-mois', '../../components/temps-partage/chaque-mois/chaque-mois.css'],

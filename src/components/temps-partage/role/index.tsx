@@ -44,6 +44,9 @@ export function Role() {
         <p className="tpr-pillars">
           <Emphasis text={typo(ROLE.pillars)} terms={ROLE.verbs} className="tpr-verb" />
         </p>
+        <p className="tpr-fde">
+          <Emphasis text={typo(ROLE.fde.text)} terms={[ROLE.fde.term]} className="tpr-fde-term" />
+        </p>
         <p className="tpr-place">
           <Pin />
           <span>{typo(ROLE.place)}</span>
