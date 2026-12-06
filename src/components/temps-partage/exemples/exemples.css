@@ -1,0 +1,114 @@
+@layer theme, base, components, utilities;
+
+/* #exemples of /responsable-ia-externalise, on rose (the hero's floor dune lands on it): the title,
+   three cases as cards on sand, then the counted proof line with the link to /realisations. */
+@layer components {
+  .v2-tp-exemples {
+    position: relative;
+    background: #f2e3df;
+    padding: 56px 0 24px;
+    color: #131620;
+
+    .tpe-head {
+      max-width: 760px;
+    }
+    h2 {
+      margin: 14px 0 0;
+      font-size: 36px;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+    .tpe-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin: 36px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tpe-card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px 24px 22px;
+      border: 1px solid #e8cfc8;
+      border-radius: 14px;
+      background: #f4ecdd;
+    }
+    .tpe-tag {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #835a0c;
+    }
+    h3 {
+      margin: 10px 0 0;
+      font-size: 21px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      font-weight: 600;
+    }
+    .tpe-text {
+      margin: 10px 0 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: #3a3f4d;
+      text-wrap: pretty;
+    }
+    .tpe-quote {
+      margin: auto 0 0;
+      padding-top: 18px;
+
+      blockquote {
+        margin: 0;
+        padding-left: 14px;
+        border-left: 2px solid #b9852a;
+        font-size: 16px;
+        line-height: 1.5;
+        font-style: italic;
+        color: #131620;
+      }
+      figcaption {
+        margin-top: 8px;
+        padding-left: 16px;
+        font-size: 14px;
+        color: #3a3f4d;
+      }
+    }
+    .tpe-proof {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 20px;
+      margin: 28px 0 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .tpe-more {
+      font-weight: 400;
+      font-size: 15px;
+      color: #835a0c;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      padding: 40px 0 16px;
+
+      h2 {
+        font-size: 28px;
+      }
+      .tpe-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        margin-top: 28px;
+      }
+      .tpe-card {
+        padding: 20px;
+      }
+    }
+  }
+}

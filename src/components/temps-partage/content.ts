@@ -61,21 +61,26 @@ export interface InlineLink {
 }
 
 export const META = {
-  title: 'Responsable IA externalisé pour PME, à Rouen · Sablia',
-  description: `Responsable IA externalisé à Rouen\u00a0: je construis vos outils d'IA, je forme votre équipe, j'entretiens ce qui tourne. ${MONTHLY}.`,
+  title: 'Responsable IA externalisé pour PME, Rouen et Normandie · Sablia',
+  description: `Responsable IA externalisé à Rouen et en Normandie\u00a0: je construis vos outils d'IA, je forme votre équipe, j'entretiens ce qui tourne. ${MONTHLY}.`,
 } as const
 
 const FACTS: readonly Fact[] = [
   { key: 'prix', label: 'Prix', value: MONTHLY },
   { key: 'engagement', label: 'Engagement', value: 'Trois mois, puis résiliable chaque mois' },
   { key: 'pour-qui', label: 'Pour qui', value: 'PME de 10 à 50 personnes' },
+  {
+    key: 'essai',
+    label: 'Premier mois',
+    value: "À l'essai\u00a0: s'il ne vous convient pas, vous arrêtez là",
+  },
 ]
 
 /** The opening words of offre.md § Qui je suis: the hero's byline and the title of `#qui`. */
 const WHO = 'Brice Gachadoat, fondateur de Sablia, à Rouen.'
 
 export const HERO = {
-  eyebrow: 'Responsable IA externalisé · offre mensuelle',
+  eyebrow: 'Responsable IA externalisé · Rouen et Normandie',
   /** The offer's title (line 1 of offre.md); Rouen is in the byline and the tab title. */
   h1: 'Votre responsable IA, sans le recruter',
   lede: "Chaque mois, un outil de plus en service dans votre entreprise, une équipe qui sait s'en servir, et quelqu'un qui veille à ce que tout continue de tourner.",
@@ -84,7 +89,7 @@ export const HERO = {
   audience:
     "Pour les PME de 10 à 50 personnes qui savent que l'IA peut leur faire gagner du temps, et qui n'ont personne en interne pour la mettre en place.",
   cta: 'Réserver 30 min',
-  reassure: "L'échange de 30 minutes est gratuit.",
+  reassure: "L'échange de 30 minutes est gratuit. Le premier mois est à l'essai.",
   facts: FACTS,
 } as const
 
@@ -109,8 +114,67 @@ export const ROLE = {
     "Concrètement, je construis l'outil qui débloque l'étape la plus faible de votre parcours client, je forme votre équipe pour qu'elle s'en serve vraiment, et j'entretiens ce qui tourne en passant chaque mois à l'étape suivante.",
   /** The three verbs of `pillars` (script-rdv.md § 4), emphasised in place. */
   verbs: ['je construis', 'je forme', "j'entretiens"],
+  /** One line at most on the term (Brice, t-20261123-18): read by recruiters, harmless to a manager. */
+  fde: {
+    text: 'Les grandes entreprises de la tech appellent ce rôle «\u00a0forward deployed engineer\u00a0»\u00a0: un ingénieur qui construit directement chez le client.',
+    term: 'forward deployed engineer',
+  },
   place: "Je suis basé à Rouen, en Normandie, et j'interviens dans toute la France.",
 } as const
+
+export interface Exemple {
+  readonly key: string
+  readonly tag: string
+  readonly who: string
+  readonly text: string
+  /** A fragment of the client's own published words (hub proof dossier), never retouched. */
+  readonly quote?: { readonly text: string; readonly by: string }
+}
+
+/**
+ * `#exemples`, right under the hero (t-20261123-18, Brice 05/12): three real cases, sector only (the
+ * site never names a client), each traced to the hub proof dossier: the restaurant P-18, the
+ * psychopractitioner the « helene » card of /realisations, the engineering firm P-19. The proof line
+ * is P-15. Same words as offre.md § Trois exemples.
+ */
+export const EXEMPLES: Section<Exemple> & {
+  readonly proof: string
+  readonly more: InlineLink
+} = {
+  eyebrow: 'Trois exemples',
+  title: 'Ce que ça donne, concrètement.',
+  items: [
+    {
+      key: 'restaurant',
+      tag: 'Outil',
+      who: 'Un restaurant',
+      text: "Une application pour le comptage de chaque semaine, avec l'analyse des chiffres collectés.",
+      quote: { text: 'Elle facilite le comptage et évite les erreurs.', by: 'Le restaurateur' },
+    },
+    {
+      key: 'seances',
+      tag: 'Automatisation',
+      who: 'Une psychopraticienne',
+      text: 'Le compte rendu de chaque séance et le mail de suivi du jeudi soir, préparés par un outil construit pour elle.',
+    },
+    {
+      key: 'formation',
+      tag: 'Formation',
+      who: 'Un cabinet de conseil en ingénierie',
+      text: "Une matinée de formation à l'IA pour toute l'équipe.",
+      quote: {
+        text: 'Chacun est reparti avec des usages applicables dès le lendemain.',
+        by: "Le responsable d'activités",
+      },
+    },
+  ],
+  proof: 'Plus de 10 clients accompagnés depuis 2025.',
+  more: {
+    text: 'Voir toutes les réalisations',
+    link: 'Voir toutes les réalisations',
+    href: '/realisations',
+  },
+}
 
 export const PREMIER_MOIS: Section & { readonly crm: InlineLink } = {
   eyebrow: 'Le premier mois',
@@ -229,7 +293,7 @@ export const PHOTOS = {
 export const QUI = {
   eyebrow: 'Qui je suis',
   title: WHO,
-  text: "Je construis des automatisations et des outils d'IA pour des PME, et je forme des équipes à l'IA, notamment dans l'école Noésia. Références et avis sur demande.",
+  text: "Six ans au sein de la DSI du groupe LVMH, dont cinq comme Product Owner, puis deux ans consultant senior en BI. Depuis 2025, je construis des automatisations et des outils d'IA pour des PME, et je forme des équipes à l'IA, notamment dans l'école Noésia, qui compte plus de 1\u00a0400 élèves.",
   /** The part of `text` that links to the school, as on the home (`#derriere`). */
   school: { link: 'école Noésia', href: 'https://noesia.school' },
 } as const
@@ -257,6 +321,10 @@ export const QUESTIONS: Section<Question> = {
     {
       q: 'À qui appartiennent les outils et les données\u00a0?',
       a: 'À vous. Tout est installé dans vos propres comptes\u00a0: vous restez propriétaire des outils, et vos données restent chez vous.',
+    },
+    {
+      q: 'Vous intervenez où\u00a0?',
+      a: 'Je suis basé à Rouen. Je viens chez vous en Normandie, et je travaille à distance partout en France.',
     },
     {
       q: 'Combien ça coûte\u00a0?',
