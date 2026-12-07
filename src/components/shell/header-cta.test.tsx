@@ -83,8 +83,15 @@ describe('headerCtaFor: the route map', () => {
     expect(headerCtaFor('/webinaires', AFTER)).toEqual({ kind: 'book-formation' })
   })
 
+  // The form (and its anchor) only renders before the session: pinned there, like the header tests.
   it('targets an anchor that exists on /webinaire', () => {
-    expect(renderToString(<WebinairePage />)).toContain('id="inscription"')
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(BEFORE)
+    try {
+      expect(renderToString(<WebinairePage />)).toContain('id="inscription"')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 

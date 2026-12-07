@@ -1,6 +1,7 @@
 // @vitest-environment node
 /** Hardening of the production app (plan Decision 1): headers, no crash on a thrown error, quiet logs. */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { SESSION_STARTS_AT } from '../api/webinaire'
 import { createApp } from './app'
 import { listen, makeDist } from './test-helpers'
 
@@ -49,12 +50,16 @@ describe('createApp', () => {
     expect((await fetch(`${srv.url}/api/newsletter`)).status).toBe(405)
   })
 
+  // Registration closes at the session start (410), so the payload check is only reached before it:
+  // the clock is pinned there, or the test turns red the day the session begins (03/12/2026).
   it('POST /api/webinaire reaches the handler (mounted explicitly in DEFAULT_API)', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(Date.parse(SESSION_STARTS_AT) - 1000))
     const r = await fetch(`${srv.url}/api/webinaire`, {
       method: 'POST',
       body: '{}',
       headers: { 'content-type': 'application/json' },
-    })
+    }).finally(() => vi.useRealTimers())
     expect(r.status).toBe(400)
     expect((await r.json()).code).toBe('invalid_payload')
     expect((await fetch(`${srv.url}/api/webinaire`)).status).toBe(405)
