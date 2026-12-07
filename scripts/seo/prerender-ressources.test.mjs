@@ -305,7 +305,7 @@ describe('extractFromHtml', () => {
 })
 
 describe('routes manifest', () => {
-  it('lists the 23 routes (v2: /formations, Google Sheets and Excel 365 pages added; /newsletter on 27/10; /webinaire and its three noindex pages on 01/11; /realisations on 01/11; the monthly offer on 11/11, at /responsable-ia-externalise and without /accompagnement since 12/11; /conferences on 12/11) with page-specific sources only', () => {
+  it('lists the 25 routes (v2: /formations, Google Sheets and Excel 365 pages added; /newsletter on 27/10; /webinaire and its three noindex pages on 01/11; /realisations on 01/11; the monthly offer on 11/11, at /responsable-ia-externalise and without /accompagnement since 12/11; /conferences on 12/11; /expert-ia-rouen on 07/12, US-117) with page-specific sources only', () => {
     assert.deepEqual(
       PAGE_ROUTES.map((r) => r.path),
       [
@@ -314,6 +314,7 @@ describe('routes manifest', () => {
         '/formations',
         '/conferences',
         '/responsable-ia-externalise',
+        '/expert-ia-rouen',
         '/mentions-legales',
         '/politique-confidentialite',
         '/cgv',

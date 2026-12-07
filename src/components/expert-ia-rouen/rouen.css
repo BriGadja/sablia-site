@@ -1,0 +1,367 @@
+@layer theme, base, components, utilities;
+
+/* /expert-ia-rouen (US-117): every section carries `.v2-rouen` and a modifier. Grounds: sand hero,
+   rose places, sand ways and listings, rose questions, then the shell's #fin. The mark is a radius in
+   gold sand contours (gold-mid strokes on the light grounds, gold-dark dot): large behind the hero on
+   wide screens, small before each place. Nothing animates but the shared dune drift. */
+@layer components {
+  .v2-rouen {
+    position: relative;
+    color: #131620;
+
+    h2 {
+      margin: 0;
+      max-width: 18em;
+      font-size: 36px;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    .rx-dot {
+      fill: #835a0c;
+    }
+
+    /* #top */
+    &.is-top {
+      overflow: hidden;
+      background: #f4ecdd;
+      padding: 72px 0 152px;
+
+      .rx-hero {
+        position: relative;
+      }
+      h1 {
+        margin: 16px 0 0;
+        max-width: 14em;
+        font-size: 52px;
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        font-weight: 600;
+        text-wrap: balance;
+      }
+      .rx-lede {
+        margin: 24px 0 0;
+        max-width: 28em;
+        font-size: 22px;
+        line-height: 1.45;
+        font-weight: 500;
+        color: #131620;
+        text-wrap: pretty;
+      }
+      .rx-intro {
+        margin: 16px 0 0;
+        max-width: 36em;
+        font-size: 17px;
+        line-height: 1.6;
+        color: #3a3f4d;
+        text-wrap: pretty;
+      }
+      .rx-cta {
+        margin-top: 32px;
+      }
+      .rx-radius {
+        position: absolute;
+        top: 50%;
+        right: max(-60px, calc((100vw - 1240px) / 2 - 60px));
+        width: 520px;
+        height: 520px;
+        transform: translateY(-50%);
+        stroke: #b9852a;
+        pointer-events: none;
+      }
+    }
+
+    /* #zones */
+    &.is-zones {
+      background: #f2e3df;
+      padding: 40px 0 152px;
+
+      .rx-zones {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px;
+        margin: 40px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .rx-zone {
+        min-width: 0;
+        padding-top: 20px;
+        border-top: 1px solid #e8cfc8;
+
+        p {
+          margin: 16px 0 0;
+          max-width: 30em;
+          font-size: 17px;
+          line-height: 1.6;
+          color: #3a3f4d;
+          text-wrap: pretty;
+        }
+        strong {
+          font-weight: 600;
+          color: #131620;
+        }
+      }
+      .rx-rings {
+        display: block;
+        width: 56px;
+        height: 56px;
+        stroke: #b9852a;
+      }
+    }
+
+    /* #ensemble */
+    &.is-ensemble {
+      background: #f4ecdd;
+      padding: 72px 0 32px;
+
+      .rx-ways {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin: 40px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .rx-way {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 28px 28px 20px;
+        border: 1px solid #e4d6c0;
+        border-radius: 16px;
+        background: #fbf7f0;
+
+        &:first-child {
+          border-top: 3px solid #b9852a;
+        }
+        h3 {
+          margin: 0;
+          font-size: 23px;
+          line-height: 1.2;
+          letter-spacing: -0.02em;
+          font-weight: 600;
+          text-wrap: balance;
+        }
+        p {
+          margin: 12px 0 20px;
+          font-size: 16px;
+          line-height: 1.6;
+          color: #3a3f4d;
+          text-wrap: pretty;
+        }
+      }
+      .rx-link {
+        margin-top: auto;
+        align-self: flex-start;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #131620;
+        text-decoration: underline;
+        text-decoration-color: #b9852a;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+
+        svg {
+          flex: none;
+          color: #835a0c;
+          transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+      }
+      .rx-link:hover svg {
+        transform: translateX(3px);
+      }
+    }
+
+    /* #trouver */
+    &.is-trouver {
+      background: #f4ecdd;
+      padding: 56px 0 152px;
+
+      .rx-listings {
+        margin: 24px 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid #e4d6c0;
+
+        li {
+          padding: 16px 0;
+          border-bottom: 1px solid #e4d6c0;
+          font-size: 17px;
+          line-height: 1.6;
+          color: #3a3f4d;
+          text-wrap: pretty;
+        }
+      }
+      .rx-out {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 28px;
+        font-weight: 600;
+        color: #131620;
+        text-decoration: underline;
+        text-decoration-color: #b9852a;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+
+        svg {
+          flex: none;
+          color: #835a0c;
+        }
+      }
+    }
+
+    /* #questions */
+    &.is-questions {
+      background: #f2e3df;
+      padding: 72px 0 176px;
+
+      .rx-faq {
+        display: grid;
+        grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+        gap: 64px;
+        align-items: start;
+      }
+      .rx-qa {
+        margin: 0;
+        min-width: 0;
+      }
+      .rx-item {
+        padding: 20px 0 22px;
+        border-top: 1px solid #e8cfc8;
+
+        &:first-child {
+          padding-top: 0;
+          border-top: 0;
+        }
+        dt {
+          font-size: 17px;
+          line-height: 1.4;
+          font-weight: 600;
+        }
+        dd {
+          margin: 8px 0 0;
+          max-width: 58ch;
+          font-size: 16px;
+          line-height: 1.6;
+          color: #3a3f4d;
+          text-wrap: pretty;
+        }
+      }
+    }
+
+    @media (max-width: 1180px) {
+      &.is-top {
+        h1 {
+          font-size: 46px;
+        }
+        .rx-radius {
+          width: 420px;
+          height: 420px;
+          right: -120px;
+          opacity: 0.6;
+        }
+      }
+      &.is-ensemble .rx-way {
+        padding: 24px 22px 18px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      h2 {
+        font-size: 28px;
+      }
+
+      &.is-top {
+        padding: 32px 0 120px;
+
+        h1 {
+          font-size: 36px;
+        }
+        .rx-lede {
+          margin-top: 18px;
+          font-size: 19px;
+        }
+        .rx-intro {
+          font-size: 16px;
+        }
+        .rx-cta {
+          margin-top: 24px;
+        }
+        .rx-radius {
+          display: none;
+        }
+      }
+      &.is-zones {
+        padding: 24px 0 128px;
+
+        .rx-zones {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+          margin-top: 28px;
+        }
+        .rx-zone {
+          display: grid;
+          grid-template-columns: 44px minmax(0, 1fr);
+          column-gap: 16px;
+          align-items: start;
+
+          p {
+            margin: 0;
+            font-size: 16px;
+          }
+        }
+        .rx-rings {
+          width: 44px;
+          height: 44px;
+        }
+      }
+      &.is-ensemble {
+        padding: 56px 0 24px;
+
+        .rx-ways {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 16px;
+          margin-top: 28px;
+        }
+        .rx-way p {
+          font-size: 15px;
+        }
+      }
+      &.is-trouver {
+        padding: 40px 0 128px;
+
+        .rx-listings li {
+          font-size: 16px;
+        }
+      }
+      &.is-questions {
+        padding: 56px 0 144px;
+
+        .rx-faq {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+        }
+        .rx-item dt {
+          font-size: 16px;
+        }
+        .rx-item dd {
+          font-size: 15px;
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &.is-ensemble .rx-link svg {
+        transition: none;
+      }
+    }
+  }
+}

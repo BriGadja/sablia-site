@@ -39,6 +39,13 @@ export function OrganizationJsonLd() {
           "Sablia met l'IA en place dans les PME de 10 à 50 personnes\u00a0: un responsable IA externalisé au mois, qui construit les outils, forme l'équipe et entretient ce qui tourne\u00a0; la formation « L'IA au travail », trois jours dans l'entreprise, jusqu'à 12 personnes, avec Claude (Anthropic)\u00a0; des formats plus courts et des conférences, sur demande.",
         email: 'brice@sablia.io',
         founder: FOUNDER,
+        // US-117: the public listings, also linked in visible text on /expert-ia-rouen, then the
+        // founder's LinkedIn (FOUNDER.url). The Google listing joins once verified.
+        sameAs: [
+          'https://www.francenum.gouv.fr/activateurs/sablia',
+          'https://www.malt.fr/profile/bricegachadoat',
+          FOUNDER.url,
+        ],
         address: {
           '@type': 'PostalAddress',
           addressLocality: site.locality,

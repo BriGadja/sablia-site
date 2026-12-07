@@ -82,6 +82,14 @@ export const PAGE_ROUTES = [
     priority: 0.9,
   },
   {
+    // « Expert IA à Rouen » (US-117): who to call in Rouen and Normandy, linked from the footer.
+    path: '/expert-ia-rouen',
+    sources: [`${A}/expert-ia-rouen/`, 'src/components/expert-ia-rouen/'],
+    indexable: true,
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  {
     path: '/mentions-legales',
     sources: [`${A}/mentions-legales/`, 'src/components/legal/', 'src/content/legal/'],
     indexable: true,

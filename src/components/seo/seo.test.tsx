@@ -4,7 +4,7 @@ import { of1 } from '@/content/of1'
 import { site } from '@/lib/site'
 import { BreadcrumbJsonLd } from './BreadcrumbJsonLd'
 import { JsonLd, serializeJsonLd } from './JsonLd'
-import { OrganizationJsonLd } from './OrganizationJsonLd'
+import { FOUNDER, OrganizationJsonLd } from './OrganizationJsonLd'
 import { VideoObjectJsonLd } from './VideoObjectJsonLd'
 
 const blocks = (html: string) =>
@@ -104,6 +104,17 @@ describe('OrganizationJsonLd', () => {
       priceCurrency: 'EUR',
       valueAddedTaxIncluded: false,
     })
+  })
+
+  // US-117: sameAs ties the site to its public listings (France Num, Malt) and to the founder's
+  // LinkedIn, the same URL as FOUNDER.url; the Google listing joins only once verified.
+  it('sameAs holds exactly the France Num listing, the Malt profile and the LinkedIn profile', () => {
+    expect(org.sameAs).toEqual([
+      'https://www.francenum.gouv.fr/activateurs/sablia',
+      'https://www.malt.fr/profile/bricegachadoat',
+      'https://www.linkedin.com/in/brice-gachadoat-03942795/',
+    ])
+    expect(org.sameAs).toContain(FOUNDER.url)
   })
 
   it('names no client and no headcount', () => {

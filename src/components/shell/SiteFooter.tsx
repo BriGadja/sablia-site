@@ -9,7 +9,7 @@ import './site-footer.css'
 /**
  * Link order (US-103): the four entries of the header menu, same labels and hrefs (`nav-links.ts`;
  * the footer keeps its own list on purpose), the webinar while its session is ahead, the CRM offer
- * page, resources, then the legal row.
+ * page, resources, the Rouen page (US-117), then the legal row.
  * `untilSession`: gone from `SESSION_START` (`/webinaire` is the one session page).
  */
 const LINKS = [
@@ -23,6 +23,7 @@ const LINKS = [
   { href: '/newsletter', label: 'Newsletter' },
   { href: '/#videos', label: 'Vidéos' },
   { href: '/guides/integrer-l-ia-dans-votre-entreprise', label: 'Guide' },
+  { href: '/expert-ia-rouen', label: 'Expert IA à Rouen' },
 ] as const
 
 const LEGAL = [
