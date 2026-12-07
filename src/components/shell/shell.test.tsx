@@ -190,7 +190,8 @@ describe('SiteHeader', () => {
 describe('SiteFooter', () => {
   // US-103: the four menu entries first (same labels and hrefs), then the webinar while it is ahead,
   // the CRM page, resources and the legal row. The footer keeps its own list on purpose.
-  it('lists the four menu entries first, then the webinar, the CRM page, resources and legal links', () => {
+  // US-117: « Expert IA à Rouen » is appended at the end of the main list, after « Guide ».
+  it('lists the four menu entries first, then the webinar, the CRM page, resources, the Rouen page and legal links', () => {
     at(BEFORE)
     const { container } = render(<SiteFooter />)
     expect(screen.getByRole('navigation', { name: 'Pied de page' })).toBeTruthy()
@@ -210,6 +211,7 @@ describe('SiteFooter', () => {
       ['Newsletter', '/newsletter'],
       ['Vidéos', '/#videos'],
       ['Guide', '/guides/integrer-l-ia-dans-votre-entreprise'],
+      ['Expert IA à Rouen', '/expert-ia-rouen'],
       ['Mentions légales', '/mentions-legales'],
       ['Confidentialité', '/politique-confidentialite'],
       ['CGV', '/cgv'],
@@ -232,7 +234,24 @@ describe('SiteFooter', () => {
       '/realisations',
       '/offres/compte-rendu-appel',
     ])
-    expect(hrefs).toHaveLength(12)
+    expect(hrefs).toHaveLength(13)
+  })
+
+  // US-117: the Rouen page is linked from every page, at any date, as the last entry of the main list
+  // (not a door: it carries no `dest`, see src/lib/doors.test.tsx).
+  it.each([
+    ['before', BEFORE],
+    ['from', AFTER],
+  ] as const)('%s the session start, « Expert IA à Rouen » closes the main footer list', (_, d) => {
+    at(d)
+    render(<SiteFooter />)
+    const main = screen.getByRole('navigation', { name: 'Pied de page' })
+    const links = Array.from(main.querySelectorAll('a')).map((a) => [
+      a.textContent,
+      a.getAttribute('href'),
+    ])
+    expect(links.at(-1)).toEqual(['Expert IA à Rouen', '/expert-ia-rouen'])
+    expect(links.filter(([, href]) => href === '/expert-ia-rouen')).toHaveLength(1)
   })
 
   // US-100: the structured data says Rouen, so every page says it in visible text too.

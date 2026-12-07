@@ -59,6 +59,7 @@ test("llms.txt: today's offer first, the training, the conferences, no price, no
     '## Responsable IA externalisé',
     '## Conférences et séminaires',
     'https://sablia.io/responsable-ia-externalise',
+    'https://sablia.io/expert-ia-rouen',
     'https://sablia.io/formations',
     'https://sablia.io/conferences',
     'https://sablia.io/webinaire',

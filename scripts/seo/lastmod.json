@@ -74,5 +74,9 @@
   "/conferences": {
     "lastmod": "2026-12-02",
     "hash": "sha256:edb0b85af5dbb8ac703d78b0454220ca31f014eb9c0282bdbd88db80992bc3e0"
+  },
+  "/expert-ia-rouen": {
+    "lastmod": "2026-12-07",
+    "hash": "sha256:93c9859f487939c8a158b1be0250252d5589fbbf6b074946456d580e61b605f4"
   }
 }
