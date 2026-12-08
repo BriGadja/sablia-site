@@ -57,6 +57,14 @@ function Hourglass() {
   )
 }
 
+/**
+ * Asked live, not through the hook: at hydration the hook still answers the server snapshot (false),
+ * and an effect of that first pass would arm the bar under reduced motion (t-20261115-16).
+ */
+const prefersReduced = () =>
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 export function HourTimeline() {
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
@@ -66,13 +74,14 @@ export function HourTimeline() {
   // Arm only below the fold: a bar already on screen at load keeps its final state.
   useEffect(() => {
     const el = ref.current
-    if (!el || reduced) return
+    if (!el || reduced || prefersReduced()) return
     if (el.getBoundingClientRect().top > window.innerHeight) setPhase('armed')
   }, [reduced])
 
   useEffect(() => {
-    if (phase === 'armed' && inView) setPhase('playing')
-  }, [phase, inView])
+    if (reduced) setPhase('final')
+    else if (phase === 'armed' && inView) setPhase('playing')
+  }, [phase, inView, reduced])
 
   useEffect(() => {
     if (phase !== 'playing') return

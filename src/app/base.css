@@ -54,6 +54,7 @@
   #videos :focus-visible,
   .v2-tp-conditions :focus-visible,
   .v2-consent :focus-visible,
+  #constat :focus-visible,
   #fin :focus-visible {
     outline-color: #D9A441 !important;
   }
