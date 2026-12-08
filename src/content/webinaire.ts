@@ -157,7 +157,7 @@ export const INTERVENANT = {
  */
 export const SESSION_PASSEE = {
   title: 'Prochaine date bientôt',
-  line: 'La date sera annoncée dans la newsletter du mardi. Pour parler de votre équipe sans attendre, réservez un échange de 30 minutes.',
+  line: 'La date sera annoncée dans la newsletter du mardi. Pour parler de votre équipe sans attendre, réservez un échange de 30\u00a0minutes.',
   newsletter: { label: 'Me prévenir de la date', href: '/newsletter?via=webinaire-prochaine' },
   booking: { label: 'Réserver 30 min' },
 } as const

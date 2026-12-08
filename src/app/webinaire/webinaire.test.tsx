@@ -523,6 +523,8 @@ describe('/webinaire from the session start (Brice 02/12: no second session yet)
     const t = text(html)
     // t-20261205-07: no date is decided; the page announces the next one and offers to be told.
     expect(t).toContain('Prochaine date bientôt')
+    // A figure never ends a line apart from its unit.
+    expect(SESSION_PASSEE.line).toContain('30\u00a0minutes')
     expect(t).toContain(SESSION_PASSEE.line)
     expect(t).toContain('Me prévenir de la date')
     expect(t).toContain('Réserver 30 min')
