@@ -34,7 +34,8 @@ export const metadata = pageMetadata({
  * line is in the static HTML (SSR content rule) and comes from `src/content/webinaire.ts`; the
  * motion only stages it (the plan sheet draws itself, the branch figures count up, the hour fills
  * with sand). One action on the page: the form at `#inscription`. From the session start
- * (`WhenUpcoming`), the hero button and the form give way to `SESSION_PASSEE`.
+ * (`WhenUpcoming`), the hero button and the form give way to `SESSION_PASSEE` (« Prochaine date
+ * bientôt ») and the hero facts show their `pastValue`.
  */
 function Byline() {
   return (
@@ -89,7 +90,9 @@ export default function WebinairePage() {
               {HERO.facts.map((fact) => (
                 <div key={fact.key}>
                   <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+                  <dd>
+                    <WhenUpcoming upcoming={fact.value} past={fact.pastValue} />
+                  </dd>
                 </div>
               ))}
             </dl>

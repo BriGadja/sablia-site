@@ -40,20 +40,29 @@ export const CONTACT_EMAIL = 'brice@sablia.io'
 
 // ── /webinaire ────────────────────────────────────────────────────────────────
 
+/**
+ * The description names no day (t-20261205-07): LinkedIn cards and search snippets keep it long after
+ * a session, so it holds before, during and after any session and never moves with the date.
+ */
 export const PAGE_META = {
   title:
     "Bureaux d'études\u00a0: votre équipe utilise déjà l'IA. Avec quelles règles\u00a0? · Webinaire Sablia",
   description:
-    "Webinaire gratuit le jeudi 3 décembre 2026 de 12 h à 13 h, sur Google Meet\u00a0: l'IA à l'œuvre sur des documents fictifs de bureau d'études, et les règles à poser dans votre équipe. Animé par Brice Gachadoat.",
+    "Webinaire gratuit d'une heure en visio pour les bureaux d'études\u00a0: l'IA à l'œuvre sur des documents fictifs, et les règles à poser dans votre équipe. Animé par Brice Gachadoat.",
 } as const
 
 export const HERO = {
   eyebrow: 'Webinaire gratuit · en ligne',
   lede: "Une heure en visio pour voir l'IA travailler sur des documents fictifs de bureau d'études, et repartir avec les règles à poser dans votre équipe.",
   facts: [
-    { key: 'quand', label: 'Quand', value: 'Jeudi 3 décembre, de 12 h à 13 h' },
-    { key: 'ou', label: 'Où', value: 'En visio, sur Google Meet' },
-    { key: 'prix', label: 'Prix', value: 'Gratuit' },
+    {
+      key: 'quand',
+      label: 'Quand',
+      value: 'Jeudi 3 décembre, de 12 h à 13 h',
+      pastValue: 'Date à venir',
+    },
+    { key: 'ou', label: 'Où', value: 'En visio, sur Google Meet', pastValue: 'En visio' },
+    { key: 'prix', label: 'Prix', value: 'Gratuit', pastValue: 'Gratuit' },
   ],
   cta: "Je m'inscris",
   byline: 'Animé par',
@@ -141,13 +150,15 @@ export const INTERVENANT = {
 } as const
 
 /**
- * What `/webinaire` says from the session start on (Brice, 02/12: no second session decided yet). It
- * replaces the hero button and the whole `#inscription` section; the newsletter carries the next date.
+ * What `/webinaire` says from the session start on, until a next date is set (Brice, 02/12; the page
+ * looks ahead since t-20261205-07, LinkedIn visitors land here). It replaces the hero button and the
+ * whole `#inscription` section, and the hero facts switch to their `pastValue`. Being told of the date
+ * is the Tuesday letter (double opt-in, source tag `webinaire-prochaine`), never a list of its own.
  */
 export const SESSION_PASSEE = {
-  title: 'La session du 3 décembre a eu lieu',
-  line: 'La prochaine date sera annoncée dans la newsletter. Vous voulez parler de votre équipe sans attendre\u00a0? Réservons 30 minutes.',
-  newsletter: { label: 'Recevoir la newsletter', href: '/newsletter?via=webinaire-passe' },
+  title: 'Prochaine date bientôt',
+  line: 'La date sera annoncée dans la newsletter du mardi. Pour parler de votre équipe sans attendre, réservez un échange de 30 minutes.',
+  newsletter: { label: 'Me prévenir de la date', href: '/newsletter?via=webinaire-prochaine' },
   booking: { label: 'Réserver 30 min' },
 } as const
 

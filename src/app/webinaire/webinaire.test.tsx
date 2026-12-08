@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderToString } from 'react-dom/server'
@@ -171,10 +173,18 @@ describe('/webinaire: the static HTML (SSR content rule)', () => {
 
   // Literal date pins (US-86, review of 12/11): the dated strings are written by hand in
   // src/content/webinaire.ts, so a test that re-reads the constants would stay green on a forgotten date.
-  it('dates the form title and the description to Thursday 3 December', () => {
+  it('dates the form title to Thursday 3 December', () => {
     expect(t).toContain("S'inscrire à la session du 3 décembre")
-    expect(metadata.description).toContain('le jeudi 3 décembre 2026 de 12 h à 13 h')
     expect(`${t} ${metadata.description}`).not.toMatch(/19 novembre|19\/11/)
+  })
+
+  // t-20261205-07: the description is what a LinkedIn card shows long after the session, and the
+  // export is built once; it names no day, so it holds before, during and after any session.
+  it('keeps the description free of any date, so a shared card never sells a past session', () => {
+    expect(metadata.description).toContain('Webinaire gratuit')
+    expect(metadata.description).not.toMatch(
+      /lundi|mardi|mercredi|jeudi|vendredi|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|\d{1,2} h/i,
+    )
   })
 
   it('is indexable, with its own canonical', () => {
@@ -186,6 +196,16 @@ describe('/webinaire: the static HTML (SSR content rule)', () => {
 // U3d (prod polish, 2026-11-01): the cards follow the session deck's order (webinaire/session/README.md:
 // demo 1 compte rendu 11:00, demo 2 fil de mails 18:00, demo 3 CCTP 26:00, demo 4 sources 39:00), and
 // the form's data line names the privacy policy once, as the link that ends the sentence.
+// t-20261115-17: the source link of #constat sits on the night band; the global ring (#835A0C) is
+// 2.81:1 there, the signal gold is the dark-band override.
+describe('/webinaire: focus ring on the night band', () => {
+  it('draws the #constat focus ring in signal gold', () => {
+    const base = readFileSync(join(__dirname, '../base.css'), 'utf8')
+    const override = /([^{}]*)\{\s*outline-color:\s*#D9A441 !important;\s*\}/.exec(base)
+    expect(override?.[1]).toContain('#constat :focus-visible')
+  })
+})
+
 describe('/webinaire: demo order and data line (U3d)', () => {
   const html = renderToString(<WebinairePage />)
   const t = text(html)
@@ -501,13 +521,15 @@ describe('/webinaire from the session start (Brice 02/12: no second session yet)
     vi.setSystemTime(AT_SESSION_START)
     const html = renderToString(<WebinairePage />)
     const t = text(html)
-    expect(t).toContain('La session du 3 décembre a eu lieu')
-    expect(t).toContain(
-      'La prochaine date sera annoncée dans la newsletter. Vous voulez parler de votre équipe sans attendre\u00a0? Réservons 30 minutes.',
-    )
-    expect(t).toContain('Recevoir la newsletter')
+    // t-20261205-07: no date is decided; the page announces the next one and offers to be told.
+    expect(t).toContain('Prochaine date bientôt')
+    expect(t).toContain(SESSION_PASSEE.line)
+    expect(t).toContain('Me prévenir de la date')
     expect(t).toContain('Réserver 30 min')
-    expect(html).toContain('href="/newsletter?via=webinaire-passe"')
+    expect(html).toContain('href="/newsletter?via=webinaire-prochaine"')
+    expect(t).toContain('Quand Date à venir')
+    expect(t).toContain('Où En visio ')
+    expect(t).not.toMatch(/3 décembre|a eu lieu|Google Meet/)
     expect(html).not.toContain('id="inscription"')
     expect(html).not.toContain('href="#inscription"')
     expect(html).not.toMatch(/<form[\s>]/)
