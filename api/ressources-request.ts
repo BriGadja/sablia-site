@@ -260,7 +260,7 @@ export function mailPayload(
   const promise = contactLine(value)
   const letter =
     newsletter === 'subscribed'
-      ? 'Vous recevrez la lettre du mardi\u00a0: la vidéo de la semaine poussée plus loin.'
+      ? "Vous recevrez la lettre du mardi\u00a0: un mardi sur deux, un sujet concret du travail de bureau avec l'IA."
       : newsletter === 'offer'
         ? `Recevoir la lettre du mardi\u00a0: ${NEWSLETTER_URL}`
         : null

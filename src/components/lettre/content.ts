@@ -8,7 +8,7 @@ export const LETTRE = {
   /** « Par Brice Gachadoat, le 17 novembre 2026 »: the name links to the trainer section of the home. */
   byline: { by: 'Par', on: 'le' },
   abonnement: {
-    text: 'Chaque mardi matin, je reprends la vidéo de la semaine et je la pousse plus loin, dans votre boîte mail.',
+    text: "Un mardi matin sur deux, un sujet concret du travail de bureau avec l'IA, dans votre boîte mail.",
     label: 'Recevoir ma newsletter',
   },
   /** The <title> of a slug that is not a published issue (never built: `dynamicParams = false`). */

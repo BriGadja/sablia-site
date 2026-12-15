@@ -88,7 +88,7 @@ describe('/newsletter: the static HTML (SSR content rule)', () => {
   it('carries the title, the promise, the byline, the form and the consent line', () => {
     expect(t).toContain("L'IA au travail")
     expect(t).toContain(
-      "Chaque mardi, la vidéo de la semaine poussée plus loin : le problème d'entreprise derrière, ce que dix minutes ne disent pas, et mon avis.",
+      "Un mardi sur deux, un sujet concret du travail de bureau avec l'IA : le problème derrière, ce qui coince, et mon avis.",
     )
     expect(t).toContain('Par Brice Gachadoat, Sablia')
     expect(t).toContain('Prénom')

@@ -63,7 +63,7 @@ export default function PolitiqueConfidentialitePage() {
       <LegalSection title="Newsletter">
         <p>
           Finalité&nbsp;: vous envoyer « L&apos;IA au travail », la lettre du mardi de Brice
-          Gachadoat (la vidéo de la semaine poussée plus loin).
+          Gachadoat (un sujet du travail de bureau avec l&apos;IA, un mardi sur deux).
         </p>
         <p>
           Base légale&nbsp;: votre consentement, donné en cochant la case prévue sur un formulaire
