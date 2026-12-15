@@ -153,7 +153,7 @@ describe('/webinaire: the static HTML (SSR content rule)', () => {
 
   it('case newsletter\u00a0: the letter box sits after the callback box, UNTICKED, with its label', () => {
     expect(FORM.newsletter.label).toBe(
-      "Recevoir aussi la lettre du mardi (une idée concrète d'IA au travail, chaque mardi matin)",
+      "Recevoir aussi la lettre du mardi (une idée concrète d'IA au travail, un mardi matin sur deux)",
     )
     expect(t).toContain(FORM.newsletter.label)
     const box = html.match(/<input[^>]*name="newsletter"[^>]*>/)?.[0] ?? ''
@@ -427,11 +427,11 @@ describe('/webinaire/merci', () => {
 
   it('ligne lettre\u00a0: one line toward /newsletter?via=webinaire-merci, shown to every registrant', () => {
     expect(MERCI.lettre.before).toBe(
-      "Une idée concrète d'IA au travail, chaque mardi matin\u00a0: ",
+      "Une idée concrète d'IA au travail, un mardi matin sur deux\u00a0: ",
     )
     expect(MERCI.lettre.link).toBe('recevoir ma newsletter')
     expect(t).toContain(
-      "Une idée concrète d'IA au travail, chaque mardi matin\u00a0: recevoir ma newsletter",
+      "Une idée concrète d'IA au travail, un mardi matin sur deux\u00a0: recevoir ma newsletter",
     )
     const links = html.match(/href="\/newsletter\?via=webinaire-merci"/g) ?? []
     expect(links).toHaveLength(1)

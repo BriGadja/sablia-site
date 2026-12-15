@@ -827,7 +827,8 @@ describe('the newsletter box (US-82, US-84)', () => {
     const calls = stub({ person: [person('lead-new')] })
     await send({ newsletter: true })
     const mail = visitorMail(calls)
-    const line = 'Vous recevrez la lettre du mardi\u00a0: la vidéo de la semaine poussée plus loin.'
+    const line =
+      "Vous recevrez la lettre du mardi\u00a0: un mardi sur deux, un sujet concret du travail de bureau avec l'IA."
     expect(mail.text).toContain(line)
     expect(mail.html).toContain(line)
     expect(mail.text).not.toContain('https://sablia.io/newsletter')

@@ -169,7 +169,7 @@ const escapeHtml = (value: string) =>
 export function confirmMail(prenom: string, email: string, token: string): MailPayload {
   const link = `${CONFIRM_URL}${token}`
   const letter =
-    "L'IA au travail, ma lettre du mardi\u00a0: chaque mardi, la vidéo de la semaine poussée plus loin."
+    "L'IA au travail, ma lettre du mardi\u00a0: un mardi sur deux, un sujet concret du travail de bureau."
   const ignore =
     "Si vous n'avez rien demandé, ignorez ce message\u00a0: sans clic, rien ne se passe et la demande s'efface 7 jours après notre dernier message."
   const text = [
@@ -205,7 +205,8 @@ export function welcomeMail(prenom: string, email: string, lastIssueUrl: string)
   const hello = prenom ? `Bonjour ${prenom},` : 'Bonjour,'
   const who =
     "Je suis Brice Gachadoat. Avec Sablia, j'aide les PME à mettre l'IA au travail, et c'est moi qui écris cette lettre."
-  const rhythm = "Vous la recevrez chaque mardi matin\u00a0: une idée concrète d'IA au travail."
+  const rhythm =
+    "Vous la recevrez un mardi matin sur deux\u00a0: une idée concrète d'IA au travail."
   const last = 'Le dernier numéro est en ligne\u00a0:'
   const question =
     "Qu'est-ce qui vous fait perdre le plus de temps au bureau en ce moment\u00a0? Répondez simplement à ce mail."

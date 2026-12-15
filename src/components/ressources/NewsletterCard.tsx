@@ -6,7 +6,7 @@ import Link from 'next/link'
  * link to `/newsletter?via=ressource-<slug>`, so the sign-up carries its source tag; no client JS.
  */
 export const NEWSLETTER_CARD = {
-  sentence: "Une idée concrète d'IA au travail, chaque mardi matin.",
+  sentence: "Une idée concrète d'IA au travail, un mardi matin sur deux.",
   cta: 'Recevoir ma newsletter',
 } as const
 
