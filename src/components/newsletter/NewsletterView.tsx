@@ -7,11 +7,7 @@ import { IssueList } from './IssueList'
 import NewsletterForm from './NewsletterForm'
 import './newsletter.css'
 
-const PARTS = [
-  "Le problème d'entreprise derrière",
-  'Ce que dix minutes ne disent pas',
-  'Mon avis',
-] as const
+const PARTS = ['Le problème derrière', 'Ce qui coince', 'Mon avis'] as const
 
 /**
  * The form's « Premier numéro mardi 17 novembre. » shows while no issue is published AND the build is
@@ -66,8 +62,8 @@ export default function NewsletterView({ lettres }: { lettres: readonly Lettre[]
               <span className="nl-underline">L&apos;IA au travail</span>
             </h1>
             <p className="nl-lede">
-              Chaque mardi, la vidéo de la semaine poussée plus loin&nbsp;: le problème
-              d&apos;entreprise derrière, ce que dix minutes ne disent pas, et mon avis.
+              Un mardi sur deux, un sujet concret du travail de bureau avec l&apos;IA&nbsp;: le
+              problème derrière, ce qui coince, et mon avis.
             </p>
             <p className="nl-by">
               {/* biome-ignore lint/performance/noImgElement: static export, no image optimizer */}
@@ -86,7 +82,7 @@ export default function NewsletterView({ lettres }: { lettres: readonly Lettre[]
         <div className="wrap nl-band-grid">
           <div>
             <Eyebrow onDark>Dans chaque numéro</Eyebrow>
-            <h2>La vidéo de la semaine, poussée plus loin.</h2>
+            <h2>Un sujet concret du travail de bureau.</h2>
             <ol className="nl-parts">
               {PARTS.map((part, index) => (
                 <li key={part}>
@@ -96,7 +92,8 @@ export default function NewsletterView({ lettres }: { lettres: readonly Lettre[]
               ))}
             </ol>
             <p className="nl-note">
-              Le mardi matin, dans votre boîte mail. Un lien de désinscription dans chaque lettre.
+              Un mardi matin sur deux, dans votre boîte mail. Un lien de désinscription dans chaque
+              lettre.
             </p>
           </div>
           <figure className="nl-figure" aria-hidden="true">

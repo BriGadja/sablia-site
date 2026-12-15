@@ -132,7 +132,9 @@ describe('/ressources/[slug]', () => {
     const cards = container.querySelectorAll('main [data-card="newsletter"]')
     expect(cards).toHaveLength(1)
     const card = cards[0] as Element
-    expect(card.textContent).toContain("Une idée concrète d'IA au travail, chaque mardi matin.")
+    expect(card.textContent).toContain(
+      "Une idée concrète d'IA au travail, un mardi matin sur deux.",
+    )
     const link = card.querySelector('a') as HTMLAnchorElement
     expect(link.textContent?.trim()).toBe('Recevoir ma newsletter')
     expect(link.getAttribute('href')).toBe('/newsletter?via=ressource-pipedrive-nouveau-lead')

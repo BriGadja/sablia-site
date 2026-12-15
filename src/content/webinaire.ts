@@ -210,7 +210,7 @@ export const FORM = {
   /** The newsletter box (`newsletter`): UNTICKED by default; ticked = the Tuesday letter, nothing else. */
   newsletter: {
     label:
-      "Recevoir aussi la lettre du mardi (une idée concrète d'IA au travail, chaque mardi matin)",
+      "Recevoir aussi la lettre du mardi (une idée concrète d'IA au travail, un mardi matin sur deux)",
   },
   /** One sentence whose last words ARE the link (`/politique-confidentialite`): `before` + link + `after`. */
   privacy: {
@@ -254,7 +254,7 @@ export const MERCI = {
     "Un empêchement\u00a0: déclinez l'invitation. Pour ne plus rien recevoir sur cette session, répondez à un rappel ou écrivez-moi.",
   /** One line toward the letter, shown to every registrant: `before` + link (`href`). */
   lettre: {
-    before: "Une idée concrète d'IA au travail, chaque mardi matin\u00a0: ",
+    before: "Une idée concrète d'IA au travail, un mardi matin sur deux\u00a0: ",
     link: 'recevoir ma newsletter',
     href: '/newsletter?via=webinaire-merci',
   },
